@@ -1,0 +1,15 @@
+%% Figure 10 - research positioning (quadrant sketch; the PDF version is a 2-D map)
+flowchart TB
+  subgraph INFRA["Faults at the infrastructure layer"]
+    CM["Chaos Mesh / LitmusChaos / ChAP"]
+    CE["ChaosEater - LLM plans the experiment"]
+  end
+  subgraph API["Faults at the LLM API boundary"]
+    AC["AgentChaos - crash / omission / value"]
+    MF["MAS-FIRE - 15 MAS fault types"]
+    ACB["AgentChaosBench - fault localisation"]
+  end
+  subgraph SUB["Faults in the semantic substrate"]
+    CH["ChaosAI - this proposal: index, embeddings, memory, tools"]
+  end
+  OBS["MAST - observational taxonomy, no injection"]

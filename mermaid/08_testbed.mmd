@@ -1,0 +1,12 @@
+%% Figure 8 - experimental testbed topology
+flowchart LR
+  UA["User Agent"] --> PL["Planner Agent"]
+  PL --> RA["Research Agent"]
+  RA --> TA["Tool Agent"]
+  TA --> VA["Verifier Agent"]
+  VA --> SY["Synthesizer"]
+  SY --> ANS["Final answer"]
+  VDB[("Vector database")] --> RET["Retriever + reranker"]
+  RET --> RA
+  TSV["Tool server / MCP"] --> TA
+  MEM[("Memory store")] --> VA

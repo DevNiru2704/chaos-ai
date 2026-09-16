@@ -1,0 +1,13 @@
+%% Figure 5 - online semantic circuit breaker
+flowchart TB
+  S1["Output embedding drift"] --> RISK
+  S2["Self-consistency variance"] --> RISK
+  S3["Retrieval score distribution shift"] --> RISK
+  S4["Tool-call graph anomaly"] --> RISK
+  S5["Output uncertainty"] --> RISK
+  S6["Context similarity vs known-good"] --> RISK
+  RISK["Semantic risk score (0 to 1)"] --> D{"risk > tau ?"}
+  D -- NO --> OK["Continue normally"]
+  D -- YES --> AB["Abort / degrade"]
+  AB --> FB["Fallback answer"]
+  FB --> HR["Human review"]

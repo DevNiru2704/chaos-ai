@@ -1,0 +1,6 @@
+*.env
+*.env.*
+AGENTS.md
+CLAUDE.md
+PLAN.md
+CONTEXT.md

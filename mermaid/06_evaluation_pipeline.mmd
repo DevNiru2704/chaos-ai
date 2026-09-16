@@ -1,0 +1,8 @@
+%% Figure 6 - experimental evaluation pipeline
+flowchart LR
+  B["Baseline runs (no fault)"] --> CT["Collect traces"]
+  F["Faulted runs (one controlled fault)"] --> CT
+  CT --> CM["Compute metrics"]
+  CM --> PC["Paired comparison"]
+  PC --> SA["Statistical analysis: effect size + CI + repeats"]
+  SA --> RES["Reported result with uncertainty"]

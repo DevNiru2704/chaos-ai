@@ -1,0 +1,10 @@
+%% Figure 4 - semantic blast radius over the agent graph
+flowchart LR
+  VDB[("Vector DB - FAULT SOURCE, d=0")]:::hot --> RR["Reranker d=1"]:::hot
+  RR --> RES["Research Agent d=2"]:::hot
+  TOOL["Tool Agent"] --> RES
+  MEM["Memory Agent"] --> RES
+  RES --> VER["Verifier Agent d=3 - partial containment"]:::hot
+  VER --> SYN["Synthesizer d=4"]:::hot
+  SYN --> ANS["Answer d=5"]:::hot
+  classDef hot fill:#fbeee6,stroke:#b4531f,stroke-width:2px;

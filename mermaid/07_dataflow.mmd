@@ -1,0 +1,18 @@
+%% Figure 7 - end-to-end data flow
+flowchart TB
+  CAT["Fault catalogue"] --> SCH["Experiment scheduler"]
+  SCH --> INJ["Fault injector"]
+  INJ --> SYS["Running agentic system under controlled load"]
+  SYS --> OTEL["OpenTelemetry: spans and metrics"]
+  SYS --> EV["Semantic evaluator: ground-truth scoring"]
+  OTEL --> FE["Feature extraction"]
+  EV --> FE
+  FE --> GNN["GNN prediction"]
+  FE --> CAU["Causal analysis"]
+  FE --> LLM["LLM reasoning"]
+  GNN --> RM["Semantic risk model"]
+  CAU --> RM
+  LLM --> RM
+  RM --> CB["Circuit breaker (deployed online)"]
+  RM -- policy update --> SCH
+  RM -- next experiment --> INJ

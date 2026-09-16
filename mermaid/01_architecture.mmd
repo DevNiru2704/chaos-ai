@@ -1,0 +1,36 @@
+%% Figure 1 - ChaosAI overall system architecture
+flowchart TB
+  U["User / Client request"] --> ORC["Agent Orchestrator"]
+  subgraph SUT["System under test: agentic RAG application"]
+    ORC --> PA["Planner Agent"]
+    ORC --> RA["Research Agent"]
+    ORC --> VA["Verifier Agent"]
+    PA --> FI(["Semantic Fault Injector - transparent proxy"])
+    RA --> FI
+    VA --> FI
+    FI --> RET["Retriever"]
+    FI --> TS["Tool Server"]
+    FI --> MEM["Memory Store"]
+    RET --> VDB[("Vector DB")]
+    TS --> EXT["External APIs"]
+    MEM --> SS[("State Store")]
+  end
+  SUT -- spans --> OTEL["OpenTelemetry Collector"]
+  OTEL --> PROM["Prometheus"]
+  OTEL --> JAE["Jaeger"]
+  SUT --> EVAL["Semantic Evaluator - ground-truth scoring"]
+  PROM --> AN
+  JAE --> AN
+  EVAL --> AN
+  subgraph AN["Analysis layer (offline)"]
+    GNN["GNN blast-radius predictor"]
+    CAU["Causal discovery"]
+    LLM["LLM runtime reasoner - explanation only"]
+  end
+  AN --> RISK["Semantic Risk Model"]
+  RISK --> CB["Semantic Circuit Breaker - online abort"]
+  CB -- observed containment --> SCHED["Adaptive Experiment Scheduler"]
+  CAT["Fault catalogue and campaign"] --> SCHED
+  SCHED -- inject --> FI
+  SCHED --> DS[("Experiment record -> research dataset")]
+  DS -- training data --> AN

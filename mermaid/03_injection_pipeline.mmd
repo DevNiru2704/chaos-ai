@@ -1,0 +1,9 @@
+%% Figure 3 - semantic fault injection pipeline
+flowchart LR
+  R["Original request"] --> AG["Agent issues call"]
+  AG --> RESP["Retrieval / tool / memory response"]
+  RESP --> INJ["Fault injector rewrites payload"]
+  INJ --> COR["Corrupted but schema-valid signal"]
+  COR --> DOWN["Downstream agents"]
+  DOWN --> ANS["Final answer"]
+  ANS --> GT["Ground-truth evaluation - benchmark answer"]
