@@ -1,5 +1,9 @@
+#Credentials
 *.env
 *.env.*
+
+
+# Agentic Documents
 AGENTS.md
 CLAUDE.md
 PLAN.md
