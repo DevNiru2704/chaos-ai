@@ -1,0 +1,26 @@
+# Document toolkit (README.md / scripts/)
+weasyprint==70.0
+Markdown==3.10.3
+
+# Feasibility study (feasibility/)
+numpy==2.5.3
+scipy==1.18.1
+scikit-learn==1.9.1
+networkx==3.6.1
+matplotlib==3.11.2
+
+# Phase A: single-agent semantic-entropy baseline (baseline/)
+# torch is CUDA-build-specific; install separately first if you need a non-default CUDA
+# version, e.g.: pip install torch --index-url https://download.pytorch.org/whl/cu130
+torch==2.14.0
+transformers==5.17.0
+datasets==5.0.1
+accelerate==1.15.0
+sentencepiece==0.2.2
+pandas==3.0.6
+tqdm==4.70.1
+python-dotenv==1.2.3
+PyYAML==6.0.3
+
+# Audio transcription (one-off, for recordings/)
+openai-whisper==20250625

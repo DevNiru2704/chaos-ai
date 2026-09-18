@@ -15,3 +15,15 @@ recordings/
 
 # Research paper deep-dives (working notes, not project deliverables)
 research_papers/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+
+# Baseline run outputs (large, regenerable)
+baseline/results/*.json
+baseline/results/*.csv
+!baseline/results/.gitkeep
