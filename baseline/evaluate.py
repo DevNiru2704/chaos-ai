@@ -20,7 +20,7 @@ from baseline.semantic_entropy import discrete_semantic_entropy, naive_predictiv
 
 
 def run() -> dict:
-    print(f"Loading {config.NUM_QUESTIONS} questions (seed={config.SEED})...")
+    print(f"Loading {config.NUM_QUESTIONS} questions from {config.DATASET} (seed={config.SEED})...")
     questions = load_questions()
 
     print(f"Loading model {config.MODEL_NAME}...")
@@ -68,6 +68,7 @@ def run() -> dict:
     summary = {
         "model": config.MODEL_NAME,
         "nli_model": config.NLI_MODEL_NAME,
+        "dataset": config.DATASET,
         "num_questions": len(records),
         "num_samples_per_question": config.NUM_SAMPLES,
         "accuracy": sum(r["correct"] for r in records) / len(records),
@@ -84,7 +85,7 @@ def run() -> dict:
         )
 
     os.makedirs(config.RESULTS_DIR, exist_ok=True)
-    output_path = os.path.join(config.RESULTS_DIR, "baseline_run.json")
+    output_path = os.path.join(config.RESULTS_DIR, f"baseline_run_{config.DATASET}.json")
     with open(output_path, "w") as f:
         json.dump({"summary": summary, "records": records}, f, indent=2)
 
