@@ -33,6 +33,10 @@ DEVICE = os.environ.get("BASELINE_DEVICE", "auto")
 # (phase-plan issue #1) raises this considerably.
 NUM_QUESTIONS = int(os.environ.get("BASELINE_NUM_QUESTIONS", "8"))
 
+# Which closed-book QA dataset to evaluate against: "trivia_qa" or "nq_open". See
+# baseline/dataset.py. Added for cross-dataset validation, phase-plan issue #5.
+DATASET = os.environ.get("BASELINE_DATASET", "trivia_qa")
+
 # Random seed for reproducibility of the question subset and sampling.
 SEED = int(os.environ.get("BASELINE_SEED", "20260922"))
 

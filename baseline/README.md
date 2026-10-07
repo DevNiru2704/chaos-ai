@@ -40,9 +40,18 @@ Default model is `Qwen/Qwen2.5-1.5B-Instruct` (small, Apache-2.0 licensed, runs 
 hardware); default NLI model is `microsoft/deberta-large-mnli`. Both are swappable via
 `BASELINE_MODEL_NAME` / `BASELINE_NLI_MODEL_NAME` without touching code.
 
+Two closed-book QA datasets are supported, selected via `BASELINE_DATASET`: `trivia_qa`
+(default) and `nq_open`. Each run writes its results to a dataset-specific file, for example:
+
+```bash
+BASELINE_DATASET=nq_open BASELINE_NUM_QUESTIONS=100 python -m baseline.evaluate
+# writes results/baseline_run_nq_open.json
+```
+
 ## Current scope
 
-This first version runs a small smoke test (`BASELINE_NUM_QUESTIONS` defaults to 8) to prove
-the pipeline works end to end and produces `results/baseline_run.json`. AUROC is not meaningful
-at that scale. The full benchmark run, on a much larger question subset, is
-`docs/PHASE_PLAN.md`'s issue #1, not part of this initial push.
+The 100-question run over TriviaQA (`results/baseline_run.json` from the earlier smoke test,
+now superseded by `results/baseline_run_trivia_qa.json`) is documented in
+`results/entropy_comparison_report.md`, addressing `docs/PHASE_PLAN.md` issues #1 and #2. The
+second dataset (`nq_open`) addresses issue #5, cross-dataset validation, so the results are not
+an artifact of one specific benchmark's question distribution.
