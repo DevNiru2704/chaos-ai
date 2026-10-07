@@ -24,4 +24,6 @@ venv/
 *.egg-info/
 
 # Baseline run outputs (large, regenerable)
-baseline/
+baseline/results/*.json
+baseline/results/*.csv
+!baseline/results/.gitkeep
