@@ -48,6 +48,14 @@ BASELINE_DATASET=nq_open BASELINE_NUM_QUESTIONS=100 python -m baseline.evaluate
 # writes results/baseline_run_nq_open.json
 ```
 
+## Reproducibility
+
+Running the same `BASELINE_SEED` twice on the same machine produces identical sampled answers
+and identical entropy values, since the random sampling itself is seeded (not just which
+questions get picked). Exact bit-for-bit reproducibility across different GPU hardware is not
+guaranteed even with a fixed seed, since floating point behavior can differ between devices;
+reproducibility is only claimed for repeated runs on the same machine.
+
 ## Current scope
 
 The 100-question run over TriviaQA (`results/baseline_run.json` from the earlier smoke test,
