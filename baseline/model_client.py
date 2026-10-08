@@ -32,6 +32,17 @@ def resolve_device() -> str:
 
 class ModelClient:
     def __init__(self, model_name: str = config.MODEL_NAME):
+        # Seeds the sampling itself, not just which questions get picked (dataset.py already
+        # seeds that part). Without this, do_sample=True in sample_answers() draws from an
+        # unseeded global generator, so two runs of the same questions produce different
+        # answers and different entropy values every time. This makes the full run
+        # reproducible on a given machine; exact bit-for-bit reproducibility across different
+        # GPU hardware is not guaranteed even with a fixed seed, since kernel-level floating
+        # point behavior can differ between devices.
+        torch.manual_seed(config.SEED)
+        if torch.cuda.is_available():
+            torch.cuda.manual_seed_all(config.SEED)
+
         self.device = resolve_device()
         self.tokenizer = AutoTokenizer.from_pretrained(model_name)
         dtype = torch.float16 if self.device == "cuda" else torch.float32
