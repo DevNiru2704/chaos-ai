@@ -8,6 +8,7 @@ see docs/PHASE_PLAN.md issue #1.
 
 import json
 import os
+import random
 import time
 
 from sklearn.metrics import roc_auc_score
@@ -16,7 +17,29 @@ from baseline import config
 from baseline.dataset import is_correct, load_questions
 from baseline.entailment import EntailmentModel, cluster_answers
 from baseline.model_client import ModelClient
-from baseline.semantic_entropy import discrete_semantic_entropy, naive_predictive_entropy
+from baseline.semantic_entropy import (
+    discrete_semantic_entropy,
+    naive_predictive_entropy,
+    naive_predictive_entropy_unnormalized,
+)
+
+BOOTSTRAP_RESAMPLES = 1000
+
+
+def bootstrap_auroc_ci(labels: list[int], scores: list[float], seed: int = config.SEED) -> list[float]:
+    """95% percentile bootstrap interval for AUROC, resampling questions with replacement.
+    Resamples that contain only one label are skipped, since AUROC is undefined for them."""
+    rng = random.Random(seed)
+    n = len(labels)
+    aurocs = []
+    for _ in range(BOOTSTRAP_RESAMPLES):
+        idx = [rng.randrange(n) for _ in range(n)]
+        resampled = [labels[i] for i in idx]
+        if len(set(resampled)) < 2:
+            continue
+        aurocs.append(roc_auc_score(resampled, [scores[i] for i in idx]))
+    aurocs.sort()
+    return [aurocs[int(0.025 * len(aurocs))], aurocs[int(0.975 * len(aurocs)) - 1]]
 
 
 def run() -> dict:
@@ -37,6 +60,7 @@ def run() -> dict:
 
         se = discrete_semantic_entropy(samples, clusters)
         naive_se = naive_predictive_entropy(samples)
+        naive_se_unnorm = naive_predictive_entropy_unnormalized(samples)
 
         # Correctness label: does the most probable sampled answer match a reference?
         most_probable = max(samples, key=lambda s: s.length_normalized_log_prob)
@@ -51,6 +75,7 @@ def run() -> dict:
                 "num_clusters": len(clusters),
                 "semantic_entropy": se,
                 "naive_predictive_entropy": naive_se,
+                "naive_predictive_entropy_unnormalized": naive_se_unnorm,
                 "top_answer": most_probable.text,
                 "correct": correct,
                 "elapsed_seconds": round(elapsed, 2),
@@ -64,6 +89,8 @@ def run() -> dict:
     labels = [0 if r["correct"] else 1 for r in records]  # 1 = hallucinated/wrong
     se_scores = [r["semantic_entropy"] for r in records]
     naive_scores = [r["naive_predictive_entropy"] for r in records]
+    naive_unnorm_scores = [r["naive_predictive_entropy_unnormalized"] for r in records]
+    cluster_counts = [r["num_clusters"] for r in records]
 
     summary = {
         "model": config.MODEL_NAME,
@@ -77,6 +104,14 @@ def run() -> dict:
     if len(set(labels)) > 1:
         summary["semantic_entropy_auroc"] = roc_auc_score(labels, se_scores)
         summary["naive_entropy_auroc"] = roc_auc_score(labels, naive_scores)
+        summary["naive_entropy_unnormalized_auroc"] = roc_auc_score(labels, naive_unnorm_scores)
+        summary["cluster_count_auroc"] = roc_auc_score(labels, cluster_counts)
+        summary["auroc_95ci"] = {
+            "semantic_entropy": bootstrap_auroc_ci(labels, se_scores),
+            "naive_entropy": bootstrap_auroc_ci(labels, naive_scores),
+            "naive_entropy_unnormalized": bootstrap_auroc_ci(labels, naive_unnorm_scores),
+            "cluster_count": bootstrap_auroc_ci(labels, cluster_counts),
+        }
     else:
         summary["auroc_note"] = (
             "All questions landed on the same correctness label in this small sample, so AUROC "

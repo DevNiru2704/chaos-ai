@@ -15,8 +15,10 @@ answers are placed in the same cluster if each one, read as a claim, logically i
 other, as judged by a separate natural language inference (NLI) model. Semantic entropy is the
 entropy of the resulting probability distribution over clusters, where each cluster's
 probability is the summed, length normalized probability of its member answers. A naive
-predictive entropy is also computed as a weaker comparison point: the same entropy calculation
-without the meaning based clustering step, so wording differences alone can inflate the score.
+predictive entropy is also computed as a comparison point: the mean negative per token
+log-likelihood of the ten sampled answers, which does not group answers by meaning, so wording
+differences alone can inflate the score. The number of meaning clusters alone is reported as an
+additional simple reference score.
 Semantic entropy is evaluated as a hallucination detector by measuring how well it separates
 questions the model answered correctly from questions it answered incorrectly, using the area
 under the receiver operating characteristic curve (AUROC).
@@ -45,33 +47,42 @@ top sampled answer and the dataset's reference answers.
 
 ## Results
 
-| Dataset | Accuracy | Semantic entropy AUROC | Naive entropy AUROC |
-|---|---|---|---|
-| TriviaQA | 0.330 | 0.781 | 0.270 |
-| NQ-Open | 0.230 | 0.766 | 0.321 |
+| Dataset | Accuracy | Semantic entropy AUROC | Naive entropy AUROC | Cluster count AUROC |
+|---|---|---|---|---|
+| TriviaQA | 0.320 | 0.800 (0.68 to 0.89) | 0.804 (0.70 to 0.89) | 0.813 (0.70 to 0.90) |
+| NQ-Open | 0.230 | 0.772 (0.64 to 0.88) | 0.750 (0.61 to 0.86) | 0.764 (0.64 to 0.87) |
+
+Values in parentheses are 95 percent bootstrap confidence intervals over questions. Each
+dataset has only 32 and 23 correctly answered questions respectively, which is why the
+intervals are wide.
 
 Full per-question output is in `baseline/results/baseline_run_trivia_qa.json` and
-`baseline/results/baseline_run_nq_open.json`. A narrative comparison for TriviaQA alone is in
+`baseline/results/baseline_run_nq_open.json`. A narrative comparison is in
 `baseline/results/entropy_comparison_report.md`.
+
+<div class="warn"><p><b>Status: corrected.</b> An earlier version of this section reported
+naive entropy AUROC values of 0.270 and 0.321. Those came from a faulty naive entropy
+implementation (see issue #15) and are superseded by the values above.</p></div>
 
 ## Discussion
 
-Semantic entropy's AUROC of 0.781 on TriviaQA and 0.766 on NQ-Open both sit close to the value
-of approximately 0.79 the original paper reports, averaged across its own thirty model and
-dataset combinations, which used models ranging from 7 billion to 70 billion parameters. This
+Semantic entropy's AUROC of 0.800 on TriviaQA and 0.772 on NQ-Open sit close to the value of
+approximately 0.79 the original paper reports, averaged across its own thirty model and dataset
+combinations, which used models ranging from 7 billion to 70 billion parameters. This
 reproduction uses a single 1.5 billion parameter model, considerably smaller than any model in
-the original study, and the result still holds within a similar range on both datasets tested.
-This is read as evidence that the method reproduces as described and that the result is not an
-artifact of one particular dataset's question distribution.
+the original study. The result is consistent with the method detecting wrong answers on both
+datasets, but with intervals of roughly plus or minus 0.1 it cannot show that the AUROC matches
+the paper's value, or that it is the same on the two datasets.
 
-Naive entropy's AUROC falls below 0.5 on both datasets (0.270 on TriviaQA, 0.321 on NQ-Open),
-meaning that in this setup, higher naive entropy was associated with the model being more
-likely correct rather than less, the opposite of its intended direction. A plausible but
-unconfirmed explanation is that this small model tends to state short, correct factual answers
-in a single consistent pattern, while padding incorrect answers with additional explanatory
-wording, which changes the length normalized log probability in ways unrelated to correctness
-once meaning is ignored. Confirming this would require a targeted follow-up comparing answer
-length against naive entropy directly, which is out of scope for this phase.
+The paper's comparison between semantic entropy and naive entropy is not reproduced at this
+scale. The paper reports naive entropy at about 0.69, roughly 0.10 below semantic entropy. Here
+naive entropy is within 0.02 of semantic entropy on both datasets and slightly higher on
+TriviaQA, with intervals that overlap almost completely, so this data neither confirms nor
+refutes the paper's gap. Counting meaning clusters alone scores as well as semantic entropy
+(0.813 and 0.764). Two explanations are plausible but untested: the short factual answers here
+leave little wording variation for meaning based clustering to correct, and the probability
+weighting used here pushes semantic entropy toward the entropy of cluster frequencies, which the
+cluster count already captures. Testing either would require a targeted follow-up.
 
 ## Limitations
 
@@ -84,9 +95,13 @@ addressed in this phase.</p></div>
   regression method, only naive entropy.
 - Correctness is scored by loose substring match rather than the paper's full evaluation
   pipeline.
-- Accuracy itself is low on both datasets (0.330 and 0.230), consistent with using a small
+- Accuracy itself is low on both datasets (0.320 and 0.230), consistent with using a small
   model with no retrieval or supporting context, and should be read as a property of the model
   chosen for this reproduction, not of the semantic entropy method.
+- Small number of correct answers per dataset (32 and 23), so AUROC differences smaller than
+  about 0.1 should not be treated as real.
+- Sampling is seeded, so runs repeat on the same machine, but bit identical results across
+  different GPUs are not guaranteed.
 
 ## Relation to the multi-agent phase
 
