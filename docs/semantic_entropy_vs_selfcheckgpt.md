@@ -1,0 +1,96 @@
+# Semantic Entropy vs. SelfCheckGPT: comparison note
+
+Addresses `docs/PHASE_PLAN.md` item 3 (GitHub issue #3). Compares the two hallucination
+detection methods the baseline phase draws on: semantic entropy (Farquhar et al., *Nature*,
+2024) and SelfCheckGPT (Manakul, Liusie and Gales, EMNLP, 2023). Both are named in the novelty
+review as the state of the art for cheap-signal hallucination detection.
+
+## What each method measures
+
+Both methods are zero-resource and need no external source of facts: they sample the same
+model several times and treat disagreement between the samples as a warning sign. They differ
+in what "disagreement" means and what unit gets a score.
+
+**Semantic entropy** targets *confabulations*: fluent answers that are wrong and arbitrary, so
+that the answer changes with irrelevant details such as the random seed. For a question, it
+samples several answers (ten in the paper and in our baseline), groups them into clusters by
+meaning using bidirectional entailment (two answers share a cluster if a natural language
+inference, NLI, model judges that each one implies the other), and computes the entropy of the
+probability mass over those clusters. This fixes the weakness of naive entropy, which treats
+"Paris" and "It's Paris" as different outcomes and so confuses uncertainty about wording with
+uncertainty about meaning. High semantic entropy means the answers scatter across different
+meanings. The output is one number per question. For paragraph-length text, the paper first
+splits the passage into factual claims, generates a question for each, and scores each question.
+A discrete variant needs only the sampled text, not token probabilities.
+
+**SelfCheckGPT** scores each sentence of a long generated passage. It draws a main response plus
+extra samples (20 in the main experiments) and checks how well each sentence of the main
+response is supported by the samples. Its five variants are BERTScore similarity, question
+answering (a question generated from the sentence is answered from the response and from each
+sample, and the answers compared), n-gram overlap, NLI (the probability that a sample
+contradicts the sentence), and prompting a language model to judge support. Sentences that the
+samples fail to support get a high hallucination score. The output is one number per sentence,
+which can be aggregated to a passage score.
+
+| | Semantic entropy | SelfCheckGPT |
+|---|---|---|
+| Unit scored | Question, or claim-level questions for long text | Sentence in a long passage |
+| Agreement test | Bidirectional entailment, then entropy over meaning clusters | Per-sentence support from samples (BERTScore, question answering, n-gram, NLI, prompting) |
+| Token probabilities | Used to weight clusters; the discrete variant needs none | None (fully black-box) |
+| Evaluated on | TriviaQA, SQuAD, BioASQ, NQ-Open, SVAMP with 5 open models; FactualBio paragraphs from GPT-4 | 238 GPT-3 Wikipedia-style passages (1,908 sentences) |
+| Headline result | Average AUROC 0.790 over 30 task and model pairs (naive entropy 0.691, P(True) 0.698, embedding regression 0.687) | Prompt variant 93.42 AUC-PR (non-factual sentences), NLI variant 92.50 |
+
+AUROC (area under the receiver operating characteristic curve) and AUC-PR (area under the
+precision-recall curve) are different metrics on different data, so the two result rows cannot
+be compared with each other.
+
+## Why the baseline uses semantic entropy
+
+The supervisor's mandate (see `CONTEXT.md`) was to reproduce an existing single-agent method as
+published and report its results as a benchmark, but did not name the method. Semantic entropy
+was therefore a team choice, and the reasons below are the ones supported by the paper notes and
+by how the baseline is set up.
+
+- **Fit with the evaluation.** The baseline runs short-answer closed-book question answering
+  (TriviaQA, and NQ-Open from issue #5) with a correct or incorrect label per question.
+  Semantic entropy gives one score per question, so AUROC is well defined. SelfCheckGPT's
+  sentence-level scores would need sentence-level factuality labels, which these datasets lack.
+- **A concrete target to reproduce.** The paper reports about 0.79 average AUROC, which gives the
+  reproduction a number to check against. Our seeded 100 question runs (0.800 on TriviaQA, 0.772 on
+  NQ-Open) land close to it, with the caveat that each rests on only 23 to 32 correct answers,
+  so the 95 percent bootstrap intervals are wide (0.68 to 0.89 and 0.64 to 0.88).
+- **Meaning-level uncertainty.** It scores disagreement in meaning rather than wording, which is
+  the closest published analogue to the semantic blast radius idea the multi-agent phase builds
+  on.
+
+## What is worth borrowing from SelfCheckGPT
+
+1. **A second detector for comparison, at almost no cost.** The NLI variant needs only sampled
+   answers and an NLI model. `baseline_run.json` already stores `sampled_answers` for every
+   question, and the baseline already loads an NLI model, so a SelfCheckGPT style score can be
+   computed on the existing runs with no new generation. Two differences to account for: the
+   paper uses a DeBERTa-v3-large model fine-tuned on MNLI, while the baseline uses
+   `microsoft/deberta-large-mnli`, and the paper draws 20 samples per prompt against our 10.
+2. **A plain agreement score.** SelfCheckGPT's consistency scores are unweighted agreement. In
+   the seeded 100 question runs (after the naive entropy fix in issue #15), counting clusters
+   alone gives an AUROC of 0.813 on TriviaQA and 0.764 on NQ-Open, against 0.800 and 0.772 for
+   semantic entropy, with overlapping 95 percent bootstrap intervals (TriviaQA 0.70 to 0.90 vs
+   0.68 to 0.89; NQ-Open 0.64 to 0.87 vs 0.64 to 0.88). These come from the `summary` fields of
+   `baseline_run_trivia_qa.json` and `baseline_run_nq_open.json`. The paper also reports that its
+   own frequency-only discrete variant performs similarly to the probability-weighted one. A
+   frequency-only score is a fair benchmark to run alongside.
+3. **Sentence-level localization.** Messages passed between agents in Phase B will be longer
+   than the short answers used here. SelfCheckGPT points at which sentence is unreliable.
+   Semantic entropy can do the same through claim decomposition, but our baseline does not
+   implement that step.
+4. **Cheap variants.** The n-gram and BERTScore variants need no NLI model, which matters if a
+   detector has to run on every inter-agent message. This ties to the novelty review's emphasis
+   on a cheap signal computed online without an extra language model call.
+
+## Caveats
+
+- The two methods were evaluated on different tasks, data and metrics, so a like for like
+  comparison requires running both on our datasets.
+- Neither method addresses consistent, confident errors. The semantic entropy paper states this
+  limit explicitly: it detects confabulation, not errors the model repeats every time.
+- Both need multiple samples per input, which multiplies inference cost.
