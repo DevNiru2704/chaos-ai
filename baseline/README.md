@@ -18,10 +18,12 @@ For each closed-book QA question:
 3. Compute **discrete semantic entropy**: the entropy of the probability distribution over
    clusters, where each cluster's probability is the summed, length-normalized probability of
    its members (`semantic_entropy.py`). Also compute naive predictive entropy (no clustering) as
-   the weaker baseline the paper compares against.
+   the weaker baseline the paper compares against, the raw cluster count as a simple reference
+   score, and a SelfCheckGPT-style NLI consistency score (`selfcheckgpt.py`) as a fourth
+   comparison point from a different published method.
 4. Score the most probable sampled answer against the question's reference answers, and report
-   semantic entropy's AUROC as a hallucination detector, i.e. how well entropy separates correct
-   answers from wrong ones (`evaluate.py`).
+   each detector's AUROC as a hallucination detector, i.e. how well it separates correct answers
+   from wrong ones (`evaluate.py`).
 
 ## Setup
 
@@ -94,14 +96,24 @@ Rerun it after any new `python -m baseline.evaluate` run.
 
 Running the same `BASELINE_SEED` twice on the same machine produces identical sampled answers
 and identical entropy values, since the random sampling itself is seeded (not just which
-questions get picked). Exact bit-for-bit reproducibility across different GPU hardware is not
-guaranteed even with a fixed seed, since floating point behavior can differ between devices;
-reproducibility is only claimed for repeated runs on the same machine.
+questions get picked). Reproducibility is only claimed for repeated runs on the same machine.
+
+Across different GPU hardware, exact bit-for-bit reproducibility is not guaranteed, and in
+practice the divergence is substantial, not just occasional rounding noise: a same-seed,
+same-question-set 300-question run compared across an RTX 5050 and an RTX 4060 produced
+identical sampled answers on only 50 of 300 TriviaQA questions and 22 of 300 NQ-Open questions.
+The top (most probable) answer still matched more often (246 and 157 questions), and the
+correctness label matched on 291 and 288. Despite that sample-level divergence, every AUROC in
+`results/entropy_comparison_report.md` reproduced within its reported 95 percent interval across
+the two machines, so the run's conclusions hold even though individual answers do not match
+question-by-question across different GPUs.
 
 ## Current scope
 
-The 100-question run over TriviaQA (`results/baseline_run.json` from the earlier smoke test,
-now superseded by `results/baseline_run_trivia_qa.json`) is documented in
-`results/entropy_comparison_report.md`, addressing `docs/PHASE_PLAN.md` issues #1 and #2. The
-second dataset (`nq_open`) addresses issue #5, cross-dataset validation, so AUROC can be
-reported per dataset rather than on a single benchmark.
+The 300-question run over TriviaQA and NQ-Open (`results/baseline_run_trivia_qa.json` and
+`results/baseline_run_nq_open.json`) is documented in `results/entropy_comparison_report.md`,
+addressing `docs/PHASE_PLAN.md` issues #1, #2 and #5 and the full-scale re-run from issue #8.
+AUROC is reported per dataset rather than on a single benchmark. A SelfCheckGPT-style NLI
+consistency score (`selfcheckgpt.py`) is computed alongside semantic entropy, naive entropy and
+cluster count as a fourth comparison score, reusing the same sampled answers and NLI model with
+no extra generation; see `docs/semantic_entropy_vs_selfcheckgpt.md` for the method comparison.

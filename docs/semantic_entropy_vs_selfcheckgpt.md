@@ -56,26 +56,40 @@ by how the baseline is set up.
   Semantic entropy gives one score per question, so AUROC is well defined. SelfCheckGPT's
   sentence-level scores would need sentence-level factuality labels, which these datasets lack.
 - **A concrete target to reproduce.** The paper reports about 0.79 average AUROC, which gives the
-  reproduction a number to check against. Our seeded 100 question runs (0.800 on TriviaQA, 0.772 on
-  NQ-Open) land close to it, with the caveat that each rests on only 23 to 32 correct answers,
-  so the 95 percent bootstrap intervals are wide (0.68 to 0.89 and 0.64 to 0.88).
+  reproduction a number to check against. Our seeded 300 question runs (0.810 on TriviaQA, 0.797 on
+  NQ-Open) land close to it, with 118 and 57 correct answers respectively, giving 95 percent
+  bootstrap intervals of 0.76 to 0.86 and 0.73 to 0.86.
 - **Meaning-level uncertainty.** It scores disagreement in meaning rather than wording, which is
   the closest published analogue to the semantic blast radius idea the multi-agent phase builds
   on.
 
 ## What is worth borrowing from SelfCheckGPT
 
-1. **A second detector for comparison, at almost no cost.** The NLI variant needs only sampled
-   answers and an NLI model. `baseline_run.json` already stores `sampled_answers` for every
-   question, and the baseline already loads an NLI model, so a SelfCheckGPT style score can be
-   computed on the existing runs with no new generation. Two differences to account for: the
-   paper uses a DeBERTa-v3-large model fine-tuned on MNLI, while the baseline uses
-   `microsoft/deberta-large-mnli`, and the paper draws 20 samples per prompt against our 10.
+1. **A second detector for comparison, at almost no cost. Implemented (issue #8).** The NLI
+   variant needs only sampled answers and an NLI model. `baseline/selfcheckgpt.py` scores the
+   most probable sampled answer against the other nine, by mean NLI contradiction probability,
+   reusing the entailment model the baseline already loads for clustering, so no new generation
+   was needed. The contradiction probability follows the paper's formula exactly: softmax over
+   only the entailment and contradiction logits, with neutral dropped, not the full three-class
+   softmax an earlier version of this implementation used (caught in review on PR #19). On a
+   300-question re-run of both datasets, it scores 0.799 AUROC on TriviaQA, in the middle of the
+   other three main detectors (semantic entropy 0.810, naive entropy 0.797, cluster count
+   0.805), and 0.826 on NQ-Open, the highest of the four there (semantic entropy 0.797, naive
+   entropy 0.800, cluster count 0.793) on that run. An independent re-run of the same question
+   set and seed on different GPU hardware reproduced every AUROC within interval but not this
+   ranking: SelfCheckGPT NLI came out lowest of the four on NQ-Open on that hardware (0.777), so
+   which detector ranks highest on NQ-Open looks like GPU-dependent noise rather than a real
+   effect; see `../baseline/results/entropy_comparison_report.md` for the full cross-GPU
+   comparison. Two differences
+   from the paper remain: the paper uses a DeBERTa-v3-large model fine-tuned on MNLI, while the
+   baseline uses `microsoft/deberta-large-mnli`, and the paper checks a separately generated main
+   response against 20 samples, while this implementation checks one sample (the most probable
+   one) against the other 9 for the same question.
 2. **A plain agreement score.** SelfCheckGPT's consistency scores are unweighted agreement. In
-   the seeded 100 question runs (after the naive entropy fix in issue #15), counting clusters
-   alone gives an AUROC of 0.813 on TriviaQA and 0.764 on NQ-Open, against 0.800 and 0.772 for
-   semantic entropy, with overlapping 95 percent bootstrap intervals (TriviaQA 0.70 to 0.90 vs
-   0.68 to 0.89; NQ-Open 0.64 to 0.87 vs 0.64 to 0.88). These come from the `summary` fields of
+   the seeded 300 question runs (after the naive entropy fix in issue #15), counting clusters
+   alone gives an AUROC of 0.805 on TriviaQA and 0.793 on NQ-Open, against 0.810 and 0.797 for
+   semantic entropy, with overlapping 95 percent bootstrap intervals (TriviaQA 0.76 to 0.85 vs
+   0.76 to 0.86; NQ-Open 0.73 to 0.86 vs 0.73 to 0.86). These come from the `summary` fields of
    `baseline_run_trivia_qa.json` and `baseline_run_nq_open.json`. The paper also reports that its
    own frequency-only discrete variant performs similarly to the probability-weighted one. A
    frequency-only score is a fair benchmark to run alongside.

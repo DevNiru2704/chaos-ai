@@ -18,7 +18,11 @@ probability is the summed, length normalized probability of its member answers. 
 predictive entropy is also computed as a comparison point: the mean negative per token
 log-likelihood of the ten sampled answers, which does not group answers by meaning, so wording
 differences alone can inflate the score. The number of meaning clusters alone is reported as an
-additional simple reference score.
+additional simple reference score. A SelfCheckGPT-style NLI consistency score (Manakul,
+Liusie and Gales, EMNLP 2023) is reported as a fourth score: the mean probability that the
+other sampled answers contradict the model's top answer, reusing the same NLI model with no
+extra generation (full method comparison in
+`semantic_entropy_vs_selfcheckgpt.md`).
 Semantic entropy is evaluated as a hallucination detector by measuring how well it separates
 questions the model answered correctly from questions it answered incorrectly, using the area
 under the receiver operating characteristic curve (AUROC).
@@ -36,7 +40,7 @@ not itself a new result.</p></div>
 | Natural language inference model | microsoft/deberta-large-mnli |
 | Samples per question | 10 |
 | Sampling temperature | 1.0 |
-| Questions per dataset | 100 |
+| Questions per dataset | 300 |
 | Random seed | 20260922 |
 
 Two closed book question answering datasets were used, both with no supporting document
@@ -47,42 +51,56 @@ top sampled answer and the dataset's reference answers.
 
 ## Results
 
-| Dataset | Accuracy | Semantic entropy AUROC | Naive entropy AUROC | Cluster count AUROC |
-|---|---|---|---|---|
-| TriviaQA | 0.320 | 0.800 (0.68 to 0.89) | 0.804 (0.70 to 0.89) | 0.813 (0.70 to 0.90) |
-| NQ-Open | 0.230 | 0.772 (0.64 to 0.88) | 0.750 (0.61 to 0.86) | 0.764 (0.64 to 0.87) |
+| Dataset | Accuracy | Semantic entropy AUROC | Naive entropy AUROC | Cluster count AUROC | SelfCheckGPT NLI AUROC |
+|---|---|---|---|---|---|
+| TriviaQA | 0.393 | 0.810 (0.76 to 0.86) | 0.797 (0.74 to 0.84) | 0.805 (0.76 to 0.85) | 0.799 (0.75 to 0.85) |
+| NQ-Open | 0.190 | 0.797 (0.73 to 0.86) | 0.800 (0.74 to 0.86) | 0.793 (0.73 to 0.86) | 0.826 (0.76 to 0.88) |
 
 Values in parentheses are 95 percent bootstrap confidence intervals over questions. Each
-dataset has only 32 and 23 correctly answered questions respectively, which is why the
-intervals are wide.
+dataset has 118 and 57 correctly answered questions respectively.
 
 Full per-question output is in `baseline/results/baseline_run_trivia_qa.json` and
 `baseline/results/baseline_run_nq_open.json`. A narrative comparison is in
 `baseline/results/entropy_comparison_report.md`.
 
-<div class="warn"><p><b>Status: corrected.</b> An earlier version of this section reported
-naive entropy AUROC values of 0.270 and 0.321. Those came from a faulty naive entropy
-implementation (see issue #15) and are superseded by the values above.</p></div>
+<div class="warn"><p><b>Status: corrected and scaled up.</b> An earlier version of this section
+reported naive entropy AUROC values of 0.270 and 0.321, from a faulty naive entropy
+implementation (see issue #15), and a 100-question run per dataset. The values above are from a
+single re-run with the corrected metric at 300 questions per dataset (issue #8), and add the
+SelfCheckGPT NLI score, itself corrected during PR review to match the paper's two-class
+normalization rather than an earlier three-class softmax (see
+`semantic_entropy_vs_selfcheckgpt.md`).</p></div>
 
 ## Discussion
 
-Semantic entropy's AUROC of 0.800 on TriviaQA and 0.772 on NQ-Open sit close to the value of
+Semantic entropy's AUROC of 0.810 on TriviaQA and 0.797 on NQ-Open sit close to the value of
 approximately 0.79 the original paper reports, averaged across its own thirty model and dataset
 combinations, which used models ranging from 7 billion to 70 billion parameters. This
 reproduction uses a single 1.5 billion parameter model, considerably smaller than any model in
-the original study. The result is consistent with the method detecting wrong answers on both
-datasets, but with intervals of roughly plus or minus 0.1 it cannot show that the AUROC matches
-the paper's value, or that it is the same on the two datasets.
+the original study.
 
-The paper's comparison between semantic entropy and naive entropy is not reproduced at this
-scale. The paper reports naive entropy at about 0.69, roughly 0.10 below semantic entropy. Here
-naive entropy is within 0.02 of semantic entropy on both datasets and slightly higher on
-TriviaQA, with intervals that overlap almost completely, so this data neither confirms nor
-refutes the paper's gap. Counting meaning clusters alone scores as well as semantic entropy
-(0.813 and 0.764). Two explanations are plausible but untested: the short factual answers here
-leave little wording variation for meaning based clustering to correct, and the probability
-weighting used here pushes semantic entropy toward the entropy of cluster frequencies, which the
-cluster count already captures. Testing either would require a targeted follow-up.
+The paper's comparison between semantic entropy and naive entropy is still not reproduced at
+this larger scale. The paper reports naive entropy at about 0.69, roughly 0.10 below semantic
+entropy. Here naive entropy is within 0.02 of semantic entropy on both datasets. Tripling the
+question count from 100 to 300 narrowed the 95 percent intervals from roughly 0.2 wide to
+roughly 0.1 wide, but they still overlap almost completely across every score in the table, so
+this data neither confirms nor refutes the paper's gap. Counting meaning clusters alone
+continues to score as well as semantic entropy (0.805 and 0.793). The SelfCheckGPT NLI score,
+which reuses the same sampled answers and NLI model with no extra generation, scored 0.799 on
+TriviaQA and 0.826 on NQ-Open on this run, the highest of the four detectors on that dataset
+here. An independent re-run of the same 300-question set and seed on different GPU hardware
+(RTX 4060 versus this run's RTX 5050) reproduced every AUROC within the intervals reported, but
+not this ranking: SelfCheckGPT NLI was the lowest of the four detectors on NQ-Open on that
+hardware (0.777). With only two runs this is consistent with noise rather than a confirmed
+cause, but at minimum it should not be read as an advantage for SelfCheckGPT NLI; see
+`baseline/results/entropy_comparison_report.md` for the full cross-GPU comparison. All four
+detectors remain, in practice, statistically indistinguishable from each other at this scale and
+with this model, on both GPUs tested. Two explanations are plausible but untested: the short
+factual answers here leave little wording variation for meaning based clustering to correct, and
+the probability weighting used
+here pushes semantic entropy toward the entropy of cluster frequencies, which the cluster count
+and the SelfCheckGPT score already capture in different forms. Testing either would require a
+targeted follow-up.
 
 ## Limitations
 
@@ -92,14 +110,17 @@ addressed in this phase.</p></div>
 - One model only. The original paper's central claim rests on consistency across many model
   families and sizes; this reproduction has tested one 1.5 billion parameter model.
 - No comparison against the paper's other baselines, P(True) or the supervised embedding
-  regression method, only naive entropy.
+  regression method.
 - Correctness is scored by loose substring match rather than the paper's full evaluation
   pipeline.
-- Accuracy itself is low on both datasets (0.320 and 0.230), consistent with using a small
+- Accuracy itself is low on both datasets (0.393 and 0.190), consistent with using a small
   model with no retrieval or supporting context, and should be read as a property of the model
   chosen for this reproduction, not of the semantic entropy method.
-- Small number of correct answers per dataset (32 and 23), so AUROC differences smaller than
-  about 0.1 should not be treated as real.
+- AUROC differences smaller than about 0.05 should not be treated as real, even at 300
+  questions per dataset.
+- The SelfCheckGPT NLI score checks the top sampled answer against the other nine samples for
+  the same question, not against a separately generated main response and twenty samples as in
+  the original paper (see `semantic_entropy_vs_selfcheckgpt.md`).
 - Sampling is seeded, so runs repeat on the same machine, but bit identical results across
   different GPUs are not guaranteed.
 
