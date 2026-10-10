@@ -68,11 +68,13 @@ using the same entailment-checking model already loaded for clustering, so it co
 nothing extra to compute. A high score means the model's own resampled answers disagree with its
 top answer, another sign of a likely hallucination.
 
-The real finding, once the run was scaled from 100 to 300 questions per dataset: every one of
-the five scores above (semantic entropy, naive entropy, cluster count, and the SelfCheckGPT
-score) lands in the same narrow AUROC band, 0.79 to 0.81, with overlapping confidence intervals.
-None of them can be shown to beat the others at this model size and this question count. See
-`baseline_results.md` and `baseline/results/entropy_comparison_report.md` for the full numbers.
+The real finding, once the run was scaled from 100 to 300 questions per dataset: four of the
+five scores above (semantic entropy, naive entropy, cluster count, and the SelfCheckGPT score on
+TriviaQA) land in the same narrow AUROC band, 0.79 to 0.81, with overlapping confidence
+intervals. The SelfCheckGPT score on NQ-Open comes out a bit higher, 0.826, but its confidence
+interval still overlaps the others, so none of them can be shown to beat the others at this
+model size and this question count. See `baseline_results.md` and
+`baseline/results/entropy_comparison_report.md` for the full numbers.
 
 ## What Phase 1 is trying to achieve
 

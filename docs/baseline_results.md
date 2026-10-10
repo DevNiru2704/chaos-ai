@@ -53,8 +53,8 @@ top sampled answer and the dataset's reference answers.
 
 | Dataset | Accuracy | Semantic entropy AUROC | Naive entropy AUROC | Cluster count AUROC | SelfCheckGPT NLI AUROC |
 |---|---|---|---|---|---|
-| TriviaQA | 0.393 | 0.810 (0.76 to 0.86) | 0.797 (0.74 to 0.84) | 0.805 (0.76 to 0.85) | 0.808 (0.76 to 0.86) |
-| NQ-Open | 0.190 | 0.797 (0.73 to 0.86) | 0.800 (0.74 to 0.86) | 0.793 (0.73 to 0.86) | 0.812 (0.75 to 0.86) |
+| TriviaQA | 0.393 | 0.810 (0.76 to 0.86) | 0.797 (0.74 to 0.84) | 0.805 (0.76 to 0.85) | 0.799 (0.75 to 0.85) |
+| NQ-Open | 0.190 | 0.797 (0.73 to 0.86) | 0.800 (0.74 to 0.86) | 0.793 (0.73 to 0.86) | 0.826 (0.76 to 0.88) |
 
 Values in parentheses are 95 percent bootstrap confidence intervals over questions. Each
 dataset has 118 and 57 correctly answered questions respectively.
@@ -67,7 +67,9 @@ Full per-question output is in `baseline/results/baseline_run_trivia_qa.json` an
 reported naive entropy AUROC values of 0.270 and 0.321, from a faulty naive entropy
 implementation (see issue #15), and a 100-question run per dataset. The values above are from a
 single re-run with the corrected metric at 300 questions per dataset (issue #8), and add the
-SelfCheckGPT NLI score.</p></div>
+SelfCheckGPT NLI score, itself corrected during PR review to match the paper's two-class
+normalization rather than an earlier three-class softmax (see
+`semantic_entropy_vs_selfcheckgpt.md`).</p></div>
 
 ## Discussion
 
@@ -83,11 +85,12 @@ entropy. Here naive entropy is within 0.02 of semantic entropy on both datasets.
 question count from 100 to 300 narrowed the 95 percent intervals from roughly 0.2 wide to
 roughly 0.1 wide, but they still overlap almost completely across every score in the table, so
 this data neither confirms nor refutes the paper's gap. Counting meaning clusters alone
-continues to score as well as semantic entropy (0.805 and 0.793), and the newly added
-SelfCheckGPT NLI score, which reuses the same sampled answers and NLI model with no extra
-generation, lands in the same narrow band (0.808 and 0.812). All four detectors are, in
-practice, statistically indistinguishable from each other at this scale and with this model.
-Two explanations are plausible but untested: the short factual answers here leave little
+continues to score as well as semantic entropy (0.805 and 0.793). The SelfCheckGPT NLI score,
+which reuses the same sampled answers and NLI model with no extra generation, is not flat across
+datasets: 0.799 on TriviaQA, in the middle of the other scores, and 0.826 on NQ-Open, the
+highest of the four there, though its interval still overlaps the others. All four detectors
+remain, in practice, statistically indistinguishable from each other at this scale and with this
+model. Two explanations are plausible but untested: the short factual answers here leave little
 wording variation for meaning based clustering to correct, and the probability weighting used
 here pushes semantic entropy toward the entropy of cluster frequencies, which the cluster count
 and the SelfCheckGPT score already capture in different forms. Testing either would require a

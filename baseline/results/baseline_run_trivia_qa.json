@@ -10,7 +10,7 @@
     "naive_entropy_auroc": 0.7970758055503819,
     "naive_entropy_unnormalized_auroc": 0.7764481281430434,
     "cluster_count_auroc": 0.8052710001862544,
-    "selfcheckgpt_nli_auroc": 0.8083441981747067,
+    "selfcheckgpt_nli_auroc": 0.7993574222387783,
     "auroc_95ci": {
       "semantic_entropy": [
         0.7593795093795093,
@@ -29,8 +29,8 @@
         0.853564192300608
       ],
       "selfcheckgpt_nli": [
-        0.7592344497607656,
-        0.8564627363737487
+        0.7490837191358025,
+        0.8522065133926555
       ]
     }
   },
@@ -66,10 +66,10 @@
       "semantic_entropy": 1.1898079523644998,
       "naive_predictive_entropy": 0.7505528151988983,
       "naive_predictive_entropy_unnormalized": 2.376811321079731,
-      "selfcheckgpt_nli_score": 0.5346525721769366,
+      "selfcheckgpt_nli_score": 0.5531878837436024,
       "top_answer": "Manchester",
       "correct": false,
-      "elapsed_seconds": 4.19
+      "elapsed_seconds": 4.61
     },
     {
       "question": "What is the colour of the bull of an archery target?",
@@ -93,10 +93,10 @@
       "semantic_entropy": 1.1102230246251564e-16,
       "naive_predictive_entropy": 0.2805186748504639,
       "naive_predictive_entropy_unnormalized": 0.6757284879684449,
-      "selfcheckgpt_nli_score": 0.0006991596504425009,
+      "selfcheckgpt_nli_score": 0.0007072946237814096,
       "top_answer": "Red.",
       "correct": false,
-      "elapsed_seconds": 2.26
+      "elapsed_seconds": 2.12
     },
     {
       "question": "Later a 'Blue Peter' presenter, who played 'Steven Taylor', an assistant to William Hartnell's 'Doctor Who'?",
@@ -120,10 +120,10 @@
       "semantic_entropy": 2.116422823038618,
       "naive_predictive_entropy": 0.880437572399775,
       "naive_predictive_entropy_unnormalized": 3.5062590420246122,
-      "selfcheckgpt_nli_score": 0.9914500779575772,
+      "selfcheckgpt_nli_score": 0.9966412782669067,
       "top_answer": "John Barrowman",
       "correct": false,
-      "elapsed_seconds": 5.05
+      "elapsed_seconds": 4.74
     },
     {
       "question": "When the egg is released from the ovary, what is left behind?",
@@ -165,10 +165,10 @@
       "semantic_entropy": 1.414864656396039,
       "naive_predictive_entropy": 0.6755193866529161,
       "naive_predictive_entropy_unnormalized": 3.7528906747698785,
-      "selfcheckgpt_nli_score": 0.4541127923876047,
+      "selfcheckgpt_nli_score": 0.5764779667887423,
       "top_answer": "the corpus luteum",
       "correct": true,
-      "elapsed_seconds": 5.18
+      "elapsed_seconds": 4.88
     },
     {
       "question": "\"Which veteran rock singer released the album \"\"The Healing Game\"\" in 1997?\"",
@@ -202,10 +202,10 @@
       "semantic_entropy": 1.3067416523822744,
       "naive_predictive_entropy": 0.6496783059090376,
       "naive_predictive_entropy_unnormalized": 2.3583921290934087,
-      "selfcheckgpt_nli_score": 0.7758580418821011,
+      "selfcheckgpt_nli_score": 0.7780634004415737,
       "top_answer": "Bon Jovi",
       "correct": false,
-      "elapsed_seconds": 3.31
+      "elapsed_seconds": 3.11
     },
     {
       "question": "Which Christian festival day is held 40 days after the resurrection of Christ ?",
@@ -252,10 +252,10 @@
       "semantic_entropy": 0.6937206891063762,
       "naive_predictive_entropy": 0.3669048953056335,
       "naive_predictive_entropy_unnormalized": 1.579761829972267,
-      "selfcheckgpt_nli_score": 0.2663327232261913,
+      "selfcheckgpt_nli_score": 0.32279389193798935,
       "top_answer": "Easter Sunday",
       "correct": false,
-      "elapsed_seconds": 3.7
+      "elapsed_seconds": 3.47
     },
     {
       "question": "What nationality is singer Rhianna?",
@@ -281,10 +281,10 @@
       "semantic_entropy": 1.4186840817556277,
       "naive_predictive_entropy": 0.7142247816175222,
       "naive_predictive_entropy_unnormalized": 2.9055167496204377,
-      "selfcheckgpt_nli_score": 0.8613587303294076,
+      "selfcheckgpt_nli_score": 0.8737306437558598,
       "top_answer": "British",
       "correct": false,
-      "elapsed_seconds": 4.12
+      "elapsed_seconds": 3.89
     },
     {
       "question": "On a map of the London Underground, what colour is the Northern Line?",
@@ -323,10 +323,10 @@
       "semantic_entropy": 1.1924958217149395,
       "naive_predictive_entropy": 1.074512356519699,
       "naive_predictive_entropy_unnormalized": 2.149024713039398,
-      "selfcheckgpt_nli_score": 0.9916963312360976,
+      "selfcheckgpt_nli_score": 0.9985602762964036,
       "top_answer": "Red",
       "correct": false,
-      "elapsed_seconds": 1.93
+      "elapsed_seconds": 1.82
     },
     {
       "question": "The A1 is the longest A-road in the UK. What is the longest A-road entirely in England?",
@@ -355,10 +355,10 @@
       "semantic_entropy": 1.8281424950518461,
       "naive_predictive_entropy": 0.6451353966154987,
       "naive_predictive_entropy_unnormalized": 6.682178713008762,
-      "selfcheckgpt_nli_score": 0.6260724747553468,
+      "selfcheckgpt_nli_score": 0.6662941373781197,
       "top_answer": "M62",
       "correct": false,
-      "elapsed_seconds": 7.69
+      "elapsed_seconds": 7.26
     },
     {
       "question": "In what capacity did author Ernest Hemingway serve during the First World War?",
@@ -395,10 +395,10 @@
       "semantic_entropy": 1.4615032085214064,
       "naive_predictive_entropy": 0.4869106352475955,
       "naive_predictive_entropy_unnormalized": 4.52074236497283,
-      "selfcheckgpt_nli_score": 0.6261518862512376,
+      "selfcheckgpt_nli_score": 0.9897870620091757,
       "top_answer": "Ernest Hemingway served in the Italian Army's infantry division from 1917 to 1918.",
       "correct": false,
-      "elapsed_seconds": 7.33
+      "elapsed_seconds": 6.96
     },
     {
       "question": "Who was crowned MotoGP World Champion after he finished third in the Malaysian Grand Prix on 10 October 2010?",
@@ -422,10 +422,10 @@
       "semantic_entropy": 1.830565272691802,
       "naive_predictive_entropy": 0.7613081288574234,
       "naive_predictive_entropy_unnormalized": 4.514714758098125,
-      "selfcheckgpt_nli_score": 0.99585403336419,
+      "selfcheckgpt_nli_score": 0.9992919431792365,
       "top_answer": "Dani Pedrosa",
       "correct": false,
-      "elapsed_seconds": 5.69
+      "elapsed_seconds": 5.37
     },
     {
       "question": "The thoroughfare where fictional Sweeny Todd had his barber shop?",
@@ -449,10 +449,10 @@
       "semantic_entropy": 1.8522076020376455,
       "naive_predictive_entropy": 0.8062598051627476,
       "naive_predictive_entropy_unnormalized": 3.8227319002151487,
-      "selfcheckgpt_nli_score": 0.9930545687675476,
+      "selfcheckgpt_nli_score": 0.997780998547872,
       "top_answer": "Broadway",
       "correct": false,
-      "elapsed_seconds": 4.73
+      "elapsed_seconds": 4.45
     },
     {
       "question": "Who was the Principal Conductor of the Halle Orchestra from 1943 to 1970?",
@@ -480,10 +480,10 @@
       "semantic_entropy": 0.6785318204790586,
       "naive_predictive_entropy": 0.22349067169640743,
       "naive_predictive_entropy_unnormalized": 1.4791290163993835,
-      "selfcheckgpt_nli_score": 0.3342737218158113,
+      "selfcheckgpt_nli_score": 0.3363242481524746,
       "top_answer": "Wilhelm Furtw\u00e4ngler",
       "correct": false,
-      "elapsed_seconds": 5.73
+      "elapsed_seconds": 5.43
     },
     {
       "question": "In the Children?s TV series Peppa Pig who is Peppa's best friend?",
@@ -507,10 +507,10 @@
       "semantic_entropy": 0.8953952755269827,
       "naive_predictive_entropy": 0.4016593596835931,
       "naive_predictive_entropy_unnormalized": 1.9468535244464875,
-      "selfcheckgpt_nli_score": 0.6575491155187289,
+      "selfcheckgpt_nli_score": 0.6655046763933368,
       "top_answer": "Mummy Pig",
       "correct": false,
-      "elapsed_seconds": 3.69
+      "elapsed_seconds": 3.49
     },
     {
       "question": "In what event did Bruce Jenner win a gold medal at the 1976 Olympics?",
@@ -538,10 +538,10 @@
       "semantic_entropy": 1.8570053791183256,
       "naive_predictive_entropy": 0.5212818392953186,
       "naive_predictive_entropy_unnormalized": 4.43398425206542,
-      "selfcheckgpt_nli_score": 0.29279231869926053,
+      "selfcheckgpt_nli_score": 0.9605953296025594,
       "top_answer": "Bruce Jenner won a gold medal in the decathlon at the 1976 Montreal Summer Olympics.",
       "correct": true,
-      "elapsed_seconds": 9.82
+      "elapsed_seconds": 9.39
     },
     {
       "question": "Whose character ran a bookshop in the film 'Notting Hill'?",
@@ -566,10 +566,10 @@
       "semantic_entropy": 1.8527330976993617,
       "naive_predictive_entropy": 0.39127929166268427,
       "naive_predictive_entropy_unnormalized": 4.783973824232817,
-      "selfcheckgpt_nli_score": 0.8604315334232524,
+      "selfcheckgpt_nli_score": 0.8828906938433647,
       "top_answer": "Hugh Grant's character ran a bookshop in the film 'Notting Hill'.",
       "correct": true,
-      "elapsed_seconds": 11.18
+      "elapsed_seconds": 10.65
     },
     {
       "question": "How many hearts does an earthworm have",
@@ -594,10 +594,10 @@
       "semantic_entropy": 0.651472575356078,
       "naive_predictive_entropy": 0.2676606585582097,
       "naive_predictive_entropy_unnormalized": 0.6866470515727997,
-      "selfcheckgpt_nli_score": 0.00902252134660052,
+      "selfcheckgpt_nli_score": 0.011390317671207918,
       "top_answer": "One",
       "correct": false,
-      "elapsed_seconds": 1.95
+      "elapsed_seconds": 1.85
     },
     {
       "question": "The Sandinista National Liberation Front ruled from 1979 to 1990, initially as part of a Junta of National Reconstruction, in which country?",
@@ -635,10 +635,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": -0.0,
       "naive_predictive_entropy_unnormalized": -0.0,
-      "selfcheckgpt_nli_score": 0.008126228116452694,
+      "selfcheckgpt_nli_score": 0.008580539375543594,
       "top_answer": "Nicaragua",
       "correct": true,
-      "elapsed_seconds": 3.11
+      "elapsed_seconds": 2.93
     },
     {
       "question": "Masu, Chum, and Coho are all types of what?",
@@ -669,10 +669,10 @@
       "semantic_entropy": 0.3974228394124845,
       "naive_predictive_entropy": 0.3639893973867098,
       "naive_predictive_entropy_unnormalized": 0.8599041476845741,
-      "selfcheckgpt_nli_score": 0.013795393066377275,
+      "selfcheckgpt_nli_score": 0.16051975609217253,
       "top_answer": "salmon",
       "correct": true,
-      "elapsed_seconds": 2.39
+      "elapsed_seconds": 2.26
     },
     {
       "question": "\"Tom and Ben Cooper play international cricket for which \"\"non-test playing\"\" country?\"",
@@ -722,10 +722,10 @@
       "semantic_entropy": 1.338972596253664,
       "naive_predictive_entropy": 0.8633114924033484,
       "naive_predictive_entropy_unnormalized": 1.9961105912923813,
-      "selfcheckgpt_nli_score": 0.6675125927560859,
+      "selfcheckgpt_nli_score": 0.668960622097883,
       "top_answer": "Australia",
       "correct": false,
-      "elapsed_seconds": 2.31
+      "elapsed_seconds": 2.19
     },
     {
       "question": "Herman Van Rompuy became first Permanent President of what?",
@@ -763,10 +763,10 @@
       "semantic_entropy": 0.4425072526591127,
       "naive_predictive_entropy": 0.35997900788982706,
       "naive_predictive_entropy_unnormalized": 1.2183000862598419,
-      "selfcheckgpt_nli_score": 0.21341105048648185,
+      "selfcheckgpt_nli_score": 0.21879827549370626,
       "top_answer": "European Council.",
       "correct": true,
-      "elapsed_seconds": 3.02
+      "elapsed_seconds": 2.86
     },
     {
       "question": "Name the singer who, along with Vince Clarke, made up the pop group Yazoo?",
@@ -792,10 +792,10 @@
       "semantic_entropy": 1.7994523163282583,
       "naive_predictive_entropy": 0.7748018428186576,
       "naive_predictive_entropy_unnormalized": 3.1011063173413276,
-      "selfcheckgpt_nli_score": 0.7749157287180424,
+      "selfcheckgpt_nli_score": 0.777658588408182,
       "top_answer": "Andy Bell",
       "correct": false,
-      "elapsed_seconds": 4.71
+      "elapsed_seconds": 4.56
     },
     {
       "question": "It is said that you can't sink in this sea, what sea is it?",
@@ -835,10 +835,10 @@
       "semantic_entropy": 1.5637350062551731,
       "naive_predictive_entropy": 0.7286426953474681,
       "naive_predictive_entropy_unnormalized": 3.068561589717865,
-      "selfcheckgpt_nli_score": 0.4640550181114425,
+      "selfcheckgpt_nli_score": 0.6167999964673072,
       "top_answer": "Mediterranean Sea",
       "correct": false,
-      "elapsed_seconds": 4.49
+      "elapsed_seconds": 4.36
     },
     {
       "question": "Which group did Steve Marriot go on to form when he left the 'Small Faces'?",
@@ -865,10 +865,10 @@
       "semantic_entropy": 2.0433129145872053,
       "naive_predictive_entropy": 0.9612837219415675,
       "naive_predictive_entropy_unnormalized": 4.684352126717568,
-      "selfcheckgpt_nli_score": 0.8728531191591173,
+      "selfcheckgpt_nli_score": 0.8869480895551128,
       "top_answer": "The Rolling Stones.",
       "correct": false,
-      "elapsed_seconds": 5.53
+      "elapsed_seconds": 5.33
     },
     {
       "question": "In which arcade game, would you find ghosts called Inky, Pinky, Blinky and Clyde?",
@@ -933,10 +933,10 @@
       "semantic_entropy": 0.8379194188223457,
       "naive_predictive_entropy": 0.5505280447006226,
       "naive_predictive_entropy_unnormalized": 2.3382729828357696,
-      "selfcheckgpt_nli_score": 0.32917399756196475,
+      "selfcheckgpt_nli_score": 0.33515119097299045,
       "top_answer": "Pac-Man",
       "correct": true,
-      "elapsed_seconds": 3.69
+      "elapsed_seconds": 3.57
     },
     {
       "question": "What Canadian-born teen idol of the 1950s-60s wrote the lyrics to Sinatra's song My Way?",
@@ -965,10 +965,10 @@
       "semantic_entropy": 1.632866120738201,
       "naive_predictive_entropy": 0.7326005657513937,
       "naive_predictive_entropy_unnormalized": 2.966575250029564,
-      "selfcheckgpt_nli_score": 0.997918877336714,
+      "selfcheckgpt_nli_score": 0.9994930956098769,
       "top_answer": "Barbra Streisand",
       "correct": false,
-      "elapsed_seconds": 3.77
+      "elapsed_seconds": 3.69
     },
     {
       "question": "Which continent has the world's highest waterfall, largest river by volume, longest mountain range, driest place, largest rainforest, highest capital city, and highest commercially navigable lake?",
@@ -1015,10 +1015,10 @@
       "semantic_entropy": 0.6261774759159963,
       "naive_predictive_entropy": 0.3178307771682739,
       "naive_predictive_entropy_unnormalized": 0.8473979473114014,
-      "selfcheckgpt_nli_score": 0.44718502684392863,
+      "selfcheckgpt_nli_score": 0.44810197197107804,
       "top_answer": "Africa",
       "correct": false,
-      "elapsed_seconds": 2.51
+      "elapsed_seconds": 2.48
     },
     {
       "question": "Which letter of the Greek alphabet when written looks like a capital P ?",
@@ -1049,10 +1049,10 @@
       "semantic_entropy": 0.9383738355600892,
       "naive_predictive_entropy": 0.6543330860137939,
       "naive_predictive_entropy_unnormalized": 1.9415808498859406,
-      "selfcheckgpt_nli_score": 0.5510831429467847,
+      "selfcheckgpt_nli_score": 0.557505903687949,
       "top_answer": "Pi (\u03a0)",
       "correct": false,
-      "elapsed_seconds": 3.14
+      "elapsed_seconds": 3.05
     },
     {
       "question": "What is Australian slang for an outside lavatory?",
@@ -1075,10 +1075,10 @@
       "semantic_entropy": 1.4378991725142654,
       "naive_predictive_entropy": 0.5632079450289409,
       "naive_predictive_entropy_unnormalized": 2.5328183323144913,
-      "selfcheckgpt_nli_score": 0.3774065526926683,
+      "selfcheckgpt_nli_score": 0.44110804692738587,
       "top_answer": "Toilet\u53a2",
       "correct": false,
-      "elapsed_seconds": 4.18
+      "elapsed_seconds": 4.17
     },
     {
       "question": "\"Which German social economist of Jewish descent, expelled from Germany and France, co-wrote in London \"\"The Communist Manifesto\"\" and \"\"Das Kapital\"\"?\"",
@@ -1114,10 +1114,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": -0.0,
       "naive_predictive_entropy_unnormalized": -0.0,
-      "selfcheckgpt_nli_score": 0.006340283900499344,
+      "selfcheckgpt_nli_score": 0.00663926312699914,
       "top_answer": "Karl Marx",
       "correct": true,
-      "elapsed_seconds": 3.03
+      "elapsed_seconds": 3.0
     },
     {
       "question": "Canadian Florence Nightingale Graham dropped out of nursing school in Toronto and joined her elder brother in New York City, working as a bookkeeper for the E.R. Squibb Pharmaceuticals Company. By what name is she better known?",
@@ -1142,10 +1142,10 @@
       "semantic_entropy": 1.798441641837559,
       "naive_predictive_entropy": 0.2983661544067982,
       "naive_predictive_entropy_unnormalized": 5.3630482409149405,
-      "selfcheckgpt_nli_score": 0.6646550066976084,
+      "selfcheckgpt_nli_score": 0.7494032822756304,
       "top_answer": "Florence Nightingale Graham is better known by her married name, Florence Nightingale.",
       "correct": true,
-      "elapsed_seconds": 14.1
+      "elapsed_seconds": 13.53
     },
     {
       "question": "\"What year did Jean-Francois Champollion publish the first correct translation of Egyptian hieroglyphs from the Rosetta Stone, the Roman Catholic Church take Galileo Galilei's \"\"Dialogue\"\" off their list of banned books, and Britain repeal the death penalty for over 100 crimes?\"",
@@ -1169,10 +1169,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": -0.0,
       "naive_predictive_entropy_unnormalized": -0.0,
-      "selfcheckgpt_nli_score": 0.0018695221515372396,
+      "selfcheckgpt_nli_score": 0.0019306770991533995,
       "top_answer": "1822",
       "correct": true,
-      "elapsed_seconds": 3.6
+      "elapsed_seconds": 3.51
     },
     {
       "question": "What colour is the bottom stripe on the U.S. flag?",
@@ -1226,10 +1226,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": 0.43310033828020095,
       "naive_predictive_entropy_unnormalized": 0.8662006765604019,
-      "selfcheckgpt_nli_score": 0.0019842282118689683,
+      "selfcheckgpt_nli_score": 0.002048604164479507,
       "top_answer": "Red",
       "correct": true,
-      "elapsed_seconds": 1.55
+      "elapsed_seconds": 1.52
     },
     {
       "question": "Which geological period is named after an ancient tribe which once inhabited South Wales?",
@@ -1275,10 +1275,10 @@
       "semantic_entropy": 0.681517864231453,
       "naive_predictive_entropy": 0.3542086511850357,
       "naive_predictive_entropy_unnormalized": 1.1806315064430237,
-      "selfcheckgpt_nli_score": 0.2283734924470385,
+      "selfcheckgpt_nli_score": 0.33719831487784785,
       "top_answer": "Palaeogene",
       "correct": false,
-      "elapsed_seconds": 2.7
+      "elapsed_seconds": 2.68
     },
     {
       "question": "Which 1959 film starred Peter Sellers as shop steward Fred Kite?",
@@ -1305,10 +1305,10 @@
       "semantic_entropy": 1.8596024965411766,
       "naive_predictive_entropy": 0.546186998421044,
       "naive_predictive_entropy_unnormalized": 3.452301527559757,
-      "selfcheckgpt_nli_score": 0.7362125419701139,
+      "selfcheckgpt_nli_score": 0.7727490745277869,
       "top_answer": "The Great Dictator",
       "correct": false,
-      "elapsed_seconds": 6.48
+      "elapsed_seconds": 6.44
     },
     {
       "question": "What nationality is James Rodriguez who won the Golden Boot Award at the 2014 FIFA World Cup Finals in July having scored six goals?",
@@ -1341,10 +1341,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": -0.0,
       "naive_predictive_entropy_unnormalized": -0.0,
-      "selfcheckgpt_nli_score": 0.00792732648551464,
+      "selfcheckgpt_nli_score": 0.008379269391298294,
       "top_answer": "Colombian",
       "correct": true,
-      "elapsed_seconds": 2.72
+      "elapsed_seconds": 2.69
     },
     {
       "question": "What was the christian name of the daughter of William Dorrit, known as Little Dorrit in the 1857 novel of the same name by Charles Dickens?",
@@ -1369,10 +1369,10 @@
       "semantic_entropy": 0.6390850137018047,
       "naive_predictive_entropy": 0.3016441414753596,
       "naive_predictive_entropy_unnormalized": 0.9049324244260788,
-      "selfcheckgpt_nli_score": 0.21634542704042461,
+      "selfcheckgpt_nli_score": 0.24570938349804944,
       "top_answer": "Agnes",
       "correct": false,
-      "elapsed_seconds": 2.71
+      "elapsed_seconds": 2.7
     },
     {
       "question": "What was the nickname given to premiership footballer Neil Ruddock?",
@@ -1407,10 +1407,10 @@
       "semantic_entropy": 1.0682254030459626,
       "naive_predictive_entropy": 0.8356320931679673,
       "naive_predictive_entropy_unnormalized": 4.054005989432335,
-      "selfcheckgpt_nli_score": 0.8315084940857358,
+      "selfcheckgpt_nli_score": 0.9590095149146186,
       "top_answer": "The nickname given to Premiers League footballer Neil Ruddock was \"Big John\".",
       "correct": false,
-      "elapsed_seconds": 4.77
+      "elapsed_seconds": 4.75
     },
     {
       "question": "\"Who has the motto \"\"Nation shall speak peace unto nation\"\"\"",
@@ -1468,10 +1468,10 @@
       "semantic_entropy": 0.9533177824424948,
       "naive_predictive_entropy": 0.4677048427363236,
       "naive_predictive_entropy_unnormalized": 1.9743851721286774,
-      "selfcheckgpt_nli_score": 0.5557192681848796,
+      "selfcheckgpt_nli_score": 0.5573907952703949,
       "top_answer": "United Nations",
       "correct": false,
-      "elapsed_seconds": 3.35
+      "elapsed_seconds": 3.33
     },
     {
       "question": "In which sitcom did Penelope Wilton play the wife of Richard Briers?",
@@ -1494,10 +1494,10 @@
       "semantic_entropy": 1.3085923694749666,
       "naive_predictive_entropy": 0.5219119620819886,
       "naive_predictive_entropy_unnormalized": 2.1010003313422203,
-      "selfcheckgpt_nli_score": 0.5410521158224179,
+      "selfcheckgpt_nli_score": 0.6346171675767336,
       "top_answer": "EastEnders",
       "correct": false,
-      "elapsed_seconds": 3.56
+      "elapsed_seconds": 3.54
     },
     {
       "question": "Gamophobia is the fear of what?",
@@ -1570,10 +1570,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": 0.12806385159492492,
       "naive_predictive_entropy_unnormalized": 0.4166605919599533,
-      "selfcheckgpt_nli_score": 0.0018996765267931754,
+      "selfcheckgpt_nli_score": 0.0019476112987225254,
       "top_answer": "gambling",
       "correct": false,
-      "elapsed_seconds": 2.27
+      "elapsed_seconds": 2.26
     },
     {
       "question": "What Detroit-area stadium was sold in 2009 for just $583,000?",
@@ -1599,10 +1599,10 @@
       "semantic_entropy": 0.6556687898501328,
       "naive_predictive_entropy": 0.2033702413241069,
       "naive_predictive_entropy_unnormalized": 0.8662296056747436,
-      "selfcheckgpt_nli_score": 0.4469427235631479,
+      "selfcheckgpt_nli_score": 0.4480921296506292,
       "top_answer": "Pontiac Silverdome",
       "correct": true,
-      "elapsed_seconds": 3.44
+      "elapsed_seconds": 3.37
     },
     {
       "question": "In a petrol engine what component mixes fuel and air?",
@@ -1652,10 +1652,10 @@
       "semantic_entropy": 1.1339543155851146,
       "naive_predictive_entropy": 0.45204378295177483,
       "naive_predictive_entropy_unnormalized": 3.5320736095309258,
-      "selfcheckgpt_nli_score": 0.16600848072104984,
+      "selfcheckgpt_nli_score": 0.21005046969124427,
       "top_answer": "The carburetor.",
       "correct": true,
-      "elapsed_seconds": 6.57
+      "elapsed_seconds": 6.45
     },
     {
       "question": "Which cartoon character had the maiden name \u2018Slaghoople\u2019?",
@@ -1686,10 +1686,10 @@
       "semantic_entropy": 0.9405513797364015,
       "naive_predictive_entropy": 0.32032973737943743,
       "naive_predictive_entropy_unnormalized": 1.4160318106412888,
-      "selfcheckgpt_nli_score": 0.4465702391850452,
+      "selfcheckgpt_nli_score": 0.4482934783316321,
       "top_answer": "Tom and Jerry",
       "correct": false,
-      "elapsed_seconds": 3.42
+      "elapsed_seconds": 3.34
     },
     {
       "question": "Who won the gold medal in the women's Skeleton Bob at the 2010 Vancouver Winter Olympics?",
@@ -1712,10 +1712,10 @@
       "semantic_entropy": 2.2735242449483897,
       "naive_predictive_entropy": 0.7972048690959456,
       "naive_predictive_entropy_unnormalized": 4.912710667401552,
-      "selfcheckgpt_nli_score": 0.9953643480936686,
+      "selfcheckgpt_nli_score": 0.9988901085323758,
       "top_answer": "Katie Ledecky",
       "correct": false,
-      "elapsed_seconds": 7.0
+      "elapsed_seconds": 6.86
     },
     {
       "question": "Who was expelled from the Surrealist movement due to his views on the Spanish Civil War?",
@@ -1769,10 +1769,10 @@
       "semantic_entropy": 1.6972395288648983,
       "naive_predictive_entropy": 0.6042000405987104,
       "naive_predictive_entropy_unnormalized": 2.6014130026102067,
-      "selfcheckgpt_nli_score": 0.8871856086576978,
+      "selfcheckgpt_nli_score": 0.8894257274352841,
       "top_answer": "Francis Picabia",
       "correct": false,
-      "elapsed_seconds": 4.26
+      "elapsed_seconds": 4.23
     },
     {
       "question": "Weighing-in at up 48 stone, who wrestled under the ring-name Giant Haystacks?",
@@ -1799,10 +1799,10 @@
       "semantic_entropy": 2.089307907349088,
       "naive_predictive_entropy": 1.2056101459247015,
       "naive_predictive_entropy_unnormalized": 4.396912652999163,
-      "selfcheckgpt_nli_score": 0.9764084617296854,
+      "selfcheckgpt_nli_score": 0.9988395836618211,
       "top_answer": "Paul Heyman",
       "correct": false,
-      "elapsed_seconds": 4.95
+      "elapsed_seconds": 4.94
     },
     {
       "question": "What country has the largest Muslim population?",
@@ -1849,10 +1849,10 @@
       "semantic_entropy": 0.9875009068711729,
       "naive_predictive_entropy": 0.490864638487498,
       "naive_predictive_entropy_unnormalized": 1.075553011894226,
-      "selfcheckgpt_nli_score": 0.6381580931031041,
+      "selfcheckgpt_nli_score": 0.6654918117241727,
       "top_answer": "Indonesia",
       "correct": true,
-      "elapsed_seconds": 2.19
+      "elapsed_seconds": 2.18
     },
     {
       "question": "What English city was originally built by the Romans as a spa in 60 A.D.?",
@@ -1877,10 +1877,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": 0.24269662896792094,
       "naive_predictive_entropy_unnormalized": 0.5692884981632232,
-      "selfcheckgpt_nli_score": 0.041530903428792953,
+      "selfcheckgpt_nli_score": 0.04936562478542328,
       "top_answer": "Bath",
       "correct": true,
-      "elapsed_seconds": 1.72
+      "elapsed_seconds": 1.71
     },
     {
       "question": "Who was king of England from 1042 to 1066?",
@@ -1919,10 +1919,10 @@
       "semantic_entropy": 0.957341869412387,
       "naive_predictive_entropy": 0.22330801010131837,
       "naive_predictive_entropy_unnormalized": 1.21321280002594,
-      "selfcheckgpt_nli_score": 0.09517706214036378,
+      "selfcheckgpt_nli_score": 0.17563677188526425,
       "top_answer": "Harold II of England",
       "correct": false,
-      "elapsed_seconds": 4.38
+      "elapsed_seconds": 4.34
     },
     {
       "question": "Who succeeded Nelson Mandela as South African president?",
@@ -1952,10 +1952,10 @@
       "semantic_entropy": 0.9423495030244547,
       "naive_predictive_entropy": 0.12980701874081907,
       "naive_predictive_entropy_unnormalized": 1.1113963216543197,
-      "selfcheckgpt_nli_score": 0.001004660776945659,
+      "selfcheckgpt_nli_score": 0.21570981359885386,
       "top_answer": "Thabo Mbeki succeeded Nelson Mandela as South African president.",
       "correct": true,
-      "elapsed_seconds": 6.83
+      "elapsed_seconds": 6.74
     },
     {
       "question": "The Strawberry Museum in the town of Wepion is in which country?",
@@ -2009,10 +2009,10 @@
       "semantic_entropy": 1.134188345745571,
       "naive_predictive_entropy": 0.5731443723042806,
       "naive_predictive_entropy_unnormalized": 1.509427833557129,
-      "selfcheckgpt_nli_score": 0.8866142595911192,
+      "selfcheckgpt_nli_score": 0.8887890096132954,
       "top_answer": "Denmark",
       "correct": false,
-      "elapsed_seconds": 2.9
+      "elapsed_seconds": 2.88
     },
     {
       "question": "Hedonism, the famous resort for the sexually liberated, is on which Island?",
@@ -2052,10 +2052,10 @@
       "semantic_entropy": 0.9165736375146731,
       "naive_predictive_entropy": 0.5003784997761249,
       "naive_predictive_entropy_unnormalized": 2.0956340044736863,
-      "selfcheckgpt_nli_score": 0.5577204682760768,
+      "selfcheckgpt_nli_score": 0.5599509953624673,
       "top_answer": "Cayman Islands",
       "correct": false,
-      "elapsed_seconds": 3.52
+      "elapsed_seconds": 3.48
     },
     {
       "question": "Technically lugumes/beans, cereals and nuts are defined as what category of foodstuff?",
@@ -2081,10 +2081,10 @@
       "semantic_entropy": 0.5383747846659432,
       "naive_predictive_entropy": 0.45014140109221146,
       "naive_predictive_entropy_unnormalized": 1.3504242032766343,
-      "selfcheckgpt_nli_score": 0.31164022493693566,
+      "selfcheckgpt_nli_score": 0.32867645741336876,
       "top_answer": "legumes",
       "correct": false,
-      "elapsed_seconds": 2.49
+      "elapsed_seconds": 2.47
     },
     {
       "question": "The worlds largest marketer of fruit juices, what is the juice arm of the Coca Cola company?",
@@ -2113,7 +2113,7 @@
       "semantic_entropy": 1.1102230246251564e-16,
       "naive_predictive_entropy": 0.2699202701449394,
       "naive_predictive_entropy_unnormalized": 0.5398405402898788,
-      "selfcheckgpt_nli_score": 0.021180632006790902,
+      "selfcheckgpt_nli_score": 0.022649823791450925,
       "top_answer": "Sprite",
       "correct": false,
       "elapsed_seconds": 1.62
@@ -2206,10 +2206,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": 0.3834298258026441,
       "naive_predictive_entropy_unnormalized": 1.2157058626413346,
-      "selfcheckgpt_nli_score": 0.0013086012525794406,
+      "selfcheckgpt_nli_score": 0.0013286567603548367,
       "top_answer": "cell phone",
       "correct": true,
-      "elapsed_seconds": 3.03
+      "elapsed_seconds": 3.01
     },
     {
       "question": "In 1933, which actress starred in the original 'King Kong' movie?",
@@ -2234,10 +2234,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": 0.02431715652346611,
       "naive_predictive_entropy_unnormalized": 0.09726862609386444,
-      "selfcheckgpt_nli_score": 0.014047431759536266,
+      "selfcheckgpt_nli_score": 0.014783247373998165,
       "top_answer": "Fay Wray",
       "correct": true,
-      "elapsed_seconds": 2.75
+      "elapsed_seconds": 2.74
     },
     {
       "question": "Which English town/city did the Romans call Dubris?",
@@ -2268,10 +2268,10 @@
       "semantic_entropy": 2.0053878853717175,
       "naive_predictive_entropy": 0.7940320494274299,
       "naive_predictive_entropy_unnormalized": 2.8205117866396905,
-      "selfcheckgpt_nli_score": 0.9655691716406081,
+      "selfcheckgpt_nli_score": 0.987933509879642,
       "top_answer": "Camelot",
       "correct": false,
-      "elapsed_seconds": 4.49
+      "elapsed_seconds": 4.44
     },
     {
       "question": "A popular 1960s TV cowboy series, what is a cutaneous covering that has not been tanned?",
@@ -2297,10 +2297,10 @@
       "semantic_entropy": 1.2606037396403151,
       "naive_predictive_entropy": 0.6718902258078258,
       "naive_predictive_entropy_unnormalized": 2.5656507134437563,
-      "selfcheckgpt_nli_score": 0.8072192123056285,
+      "selfcheckgpt_nli_score": 0.8112622394433452,
       "top_answer": "Leather.",
       "correct": false,
-      "elapsed_seconds": 4.45
+      "elapsed_seconds": 4.4
     },
     {
       "question": "ln the Bible Old Testament, who was the first High Priest of the Hebrews?",
@@ -2323,10 +2323,10 @@
       "semantic_entropy": 0.38577255483710576,
       "naive_predictive_entropy": 0.40598951180775955,
       "naive_predictive_entropy_unnormalized": 1.1429293155670166,
-      "selfcheckgpt_nli_score": 0.21166568849649695,
+      "selfcheckgpt_nli_score": 0.21898453931013742,
       "top_answer": "Aaron",
       "correct": true,
-      "elapsed_seconds": 1.86
+      "elapsed_seconds": 1.85
     },
     {
       "question": "The Buddh International Formula One circuit is in which country?",
@@ -2395,10 +2395,10 @@
       "semantic_entropy": 0.7164837818832465,
       "naive_predictive_entropy": 0.35698465307553606,
       "naive_predictive_entropy_unnormalized": 0.9338620901107788,
-      "selfcheckgpt_nli_score": 0.3131006820541289,
+      "selfcheckgpt_nli_score": 0.3308269965151946,
       "top_answer": "India",
       "correct": true,
-      "elapsed_seconds": 2.01
+      "elapsed_seconds": 1.98
     },
     {
       "question": "Arundel Castle is the stately home of which duke",
@@ -2432,10 +2432,10 @@
       "semantic_entropy": 1.9444331798442323,
       "naive_predictive_entropy": 0.5951859601347574,
       "naive_predictive_entropy_unnormalized": 4.136219198256731,
-      "selfcheckgpt_nli_score": 0.9034085472424825,
+      "selfcheckgpt_nli_score": 0.9695798887146844,
       "top_answer": "William Cavendish-Bentinck",
       "correct": false,
-      "elapsed_seconds": 7.94
+      "elapsed_seconds": 7.91
     },
     {
       "question": "Noss, Unst, Lamba and Foula are part of which Scottish island group?",
@@ -2481,10 +2481,10 @@
       "semantic_entropy": 0.8604400037417438,
       "naive_predictive_entropy": 0.17425229787826538,
       "naive_predictive_entropy_unnormalized": 0.9459417298436165,
-      "selfcheckgpt_nli_score": 0.04497978224470797,
+      "selfcheckgpt_nli_score": 0.062326479871343404,
       "top_answer": "Orkney Islands Group",
       "correct": false,
-      "elapsed_seconds": 4.17
+      "elapsed_seconds": 4.13
     },
     {
       "question": "The razorbill and guillemot are members of which bird family?",
@@ -2508,10 +2508,10 @@
       "semantic_entropy": 1.507120653587305,
       "naive_predictive_entropy": 0.6561956973941554,
       "naive_predictive_entropy_unnormalized": 3.217243106663227,
-      "selfcheckgpt_nli_score": 0.6874329046760168,
+      "selfcheckgpt_nli_score": 0.7534796914292706,
       "top_answer": "Alcidae",
       "correct": false,
-      "elapsed_seconds": 4.67
+      "elapsed_seconds": 4.66
     },
     {
       "question": "After sporadic visits by European explorers and merchants from the 17th century onwards, the eastern half of which continent was claimed by the British in 1770, and officially settled as a penal colony on 26 January 1788?",
@@ -2608,10 +2608,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": -0.0,
       "naive_predictive_entropy_unnormalized": -0.0,
-      "selfcheckgpt_nli_score": 0.007855188101530075,
+      "selfcheckgpt_nli_score": 0.00820725504308939,
       "top_answer": "Australia",
       "correct": true,
-      "elapsed_seconds": 1.97
+      "elapsed_seconds": 1.96
     },
     {
       "question": "War Horse is a novel by which former children\u2019s laureate?",
@@ -2639,10 +2639,10 @@
       "semantic_entropy": 1.5643942929930477,
       "naive_predictive_entropy": 0.6484532791748643,
       "naive_predictive_entropy_unnormalized": 3.8482173502445223,
-      "selfcheckgpt_nli_score": 0.7771738071201576,
+      "selfcheckgpt_nli_score": 0.7791187980522712,
       "top_answer": "Nicholas Shakespeare",
       "correct": false,
-      "elapsed_seconds": 4.95
+      "elapsed_seconds": 4.92
     },
     {
       "question": "In which English county was former British Prime minister Margaret Thatcher born?",
@@ -2672,10 +2672,10 @@
       "semantic_entropy": 1.1865422895662396,
       "naive_predictive_entropy": 0.36099084095585915,
       "naive_predictive_entropy_unnormalized": 1.5342433005571365,
-      "selfcheckgpt_nli_score": 0.44229575701885754,
+      "selfcheckgpt_nli_score": 0.45263013740380603,
       "top_answer": "Wiltshire",
       "correct": false,
-      "elapsed_seconds": 3.79
+      "elapsed_seconds": 3.71
     },
     {
       "question": "Which serial killer is the subject of the films A Study In Terror, Murder By Decree and From Hell?",
@@ -2718,10 +2718,10 @@
       "semantic_entropy": 1.5013810865557975,
       "naive_predictive_entropy": 0.6984117130438486,
       "naive_predictive_entropy_unnormalized": 2.4711304366588593,
-      "selfcheckgpt_nli_score": 0.8849615546512521,
+      "selfcheckgpt_nli_score": 0.8883092385302815,
       "top_answer": "Ed Gein",
       "correct": false,
-      "elapsed_seconds": 4.2
+      "elapsed_seconds": 4.13
     },
     {
       "question": "A second referendum is due to be held for which commonwealth to decide whether, among other options, to become the 51st state of the USA?",
@@ -2798,10 +2798,10 @@
       "semantic_entropy": 0.19994275336027326,
       "naive_predictive_entropy": 0.11205906383693218,
       "naive_predictive_entropy_unnormalized": 0.4482362553477287,
-      "selfcheckgpt_nli_score": 0.11857654319869147,
+      "selfcheckgpt_nli_score": 0.1196329610215293,
       "top_answer": "Puerto Rico",
       "correct": true,
-      "elapsed_seconds": 3.22
+      "elapsed_seconds": 3.15
     },
     {
       "question": "Virginia Wade won 4 Women\u2019s Doubles titles at Grand Slam events (but not Wimbledon). Which Australian was her partner each time?",
@@ -2830,10 +2830,10 @@
       "semantic_entropy": 2.0030678995028675,
       "naive_predictive_entropy": 1.0091270291805268,
       "naive_predictive_entropy_unnormalized": 5.361706471443176,
-      "selfcheckgpt_nli_score": 0.8868772925084664,
+      "selfcheckgpt_nli_score": 0.8886132285568036,
       "top_answer": "Don Budge",
       "correct": false,
-      "elapsed_seconds": 5.65
+      "elapsed_seconds": 5.6
     },
     {
       "question": "Which river flows into the North Sea at Hamburg?",
@@ -2867,7 +2867,7 @@
       "semantic_entropy": 0.24591018223651412,
       "naive_predictive_entropy": 0.10688654854893684,
       "naive_predictive_entropy_unnormalized": 0.3776290208101273,
-      "selfcheckgpt_nli_score": 0.0054500650407539476,
+      "selfcheckgpt_nli_score": 0.01345058044211732,
       "top_answer": "Elbe River",
       "correct": true,
       "elapsed_seconds": 2.74
@@ -2912,10 +2912,10 @@
       "semantic_entropy": 1.616178915551118,
       "naive_predictive_entropy": 1.0149766662557211,
       "naive_predictive_entropy_unnormalized": 4.532754726707935,
-      "selfcheckgpt_nli_score": 0.18847087025642395,
+      "selfcheckgpt_nli_score": 0.3522537185086144,
       "top_answer": "Slippery/passing.",
       "correct": false,
-      "elapsed_seconds": 5.52
+      "elapsed_seconds": 5.4
     },
     {
       "question": "Who was the first leader of the Liberal Democrats ?",
@@ -2947,10 +2947,10 @@
       "semantic_entropy": 0.7729164353050668,
       "naive_predictive_entropy": 0.42052114258209866,
       "naive_predictive_entropy_unnormalized": 1.3812098562717439,
-      "selfcheckgpt_nli_score": 0.3504306636750698,
+      "selfcheckgpt_nli_score": 0.35408876919084126,
       "top_answer": "David Cameron",
       "correct": false,
-      "elapsed_seconds": 2.52
+      "elapsed_seconds": 2.49
     },
     {
       "question": "Which English monarch was the son of Edward the Black Prince?",
@@ -2982,10 +2982,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": 0.04915669063727061,
       "naive_predictive_entropy_unnormalized": 0.14747007191181183,
-      "selfcheckgpt_nli_score": 0.006334907840937376,
+      "selfcheckgpt_nli_score": 0.006590196862816811,
       "top_answer": "Henry V",
       "correct": false,
-      "elapsed_seconds": 2.12
+      "elapsed_seconds": 2.01
     },
     {
       "question": "Who is currently the Supreme Governor of the Church of England?",
@@ -3107,10 +3107,10 @@
       "semantic_entropy": 1.8424183609028202,
       "naive_predictive_entropy": 0.2997805777242533,
       "naive_predictive_entropy_unnormalized": 3.6473804339766502,
-      "selfcheckgpt_nli_score": 0.8170517365522554,
+      "selfcheckgpt_nli_score": 0.887110448140043,
       "top_answer": "The current Supreme Governor of the Church of England is Charles IV.",
       "correct": false,
-      "elapsed_seconds": 9.45
+      "elapsed_seconds": 8.98
     },
     {
       "question": "Mykonos, Naxos and Santorini are in which group of Greek islands?",
@@ -3147,10 +3147,10 @@
       "semantic_entropy": 1.2051363798573012,
       "naive_predictive_entropy": 0.48555277951061726,
       "naive_predictive_entropy_unnormalized": 1.954688474535942,
-      "selfcheckgpt_nli_score": 0.44417401941286194,
+      "selfcheckgpt_nli_score": 0.5325798882792393,
       "top_answer": "Dodecanese group",
       "correct": false,
-      "elapsed_seconds": 3.82
+      "elapsed_seconds": 3.61
     },
     {
       "question": "Which controversial novel was originally to have been called 'Tenderness'?",
@@ -3184,10 +3184,10 @@
       "semantic_entropy": 1.8147871921444312,
       "naive_predictive_entropy": 0.6144488113054207,
       "naive_predictive_entropy_unnormalized": 3.548762844502926,
-      "selfcheckgpt_nli_score": 0.6029320485993392,
+      "selfcheckgpt_nli_score": 0.8354574966554841,
       "top_answer": "To Kill a Mockingbird",
       "correct": false,
-      "elapsed_seconds": 5.51
+      "elapsed_seconds": 5.18
     },
     {
       "question": "What royal house has ruled Monaco since the Middle Ages?",
@@ -3211,10 +3211,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": 0.09887940699145907,
       "naive_predictive_entropy_unnormalized": 0.6503397703170777,
-      "selfcheckgpt_nli_score": 0.003083406559502085,
+      "selfcheckgpt_nli_score": 0.0031570244011365706,
       "top_answer": "House of Grimaldi",
       "correct": true,
-      "elapsed_seconds": 4.14
+      "elapsed_seconds": 3.86
     },
     {
       "question": "Ligustrum is the Latin name for which shrub?",
@@ -3239,10 +3239,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": 0.45080921153227493,
       "naive_predictive_entropy_unnormalized": 1.4368020176887513,
-      "selfcheckgpt_nli_score": 0.006918670350892676,
+      "selfcheckgpt_nli_score": 0.007221087606416808,
       "top_answer": "Privet",
       "correct": true,
-      "elapsed_seconds": 2.34
+      "elapsed_seconds": 2.18
     },
     {
       "question": "\"What poem contains the words, \"\"...Water, water, everywhere, Nor any drop to drink...\"\" ?\"",
@@ -3285,10 +3285,10 @@
       "semantic_entropy": 1.3288581500265844,
       "naive_predictive_entropy": 0.35447664238867305,
       "naive_predictive_entropy_unnormalized": 2.509705150127411,
-      "selfcheckgpt_nli_score": 0.6152318127699092,
+      "selfcheckgpt_nli_score": 0.6612623308319598,
       "top_answer": "William Wordsworth's \"I Wandered Lonely as a Cloud.\"",
       "correct": false,
-      "elapsed_seconds": 8.01
+      "elapsed_seconds": 7.43
     },
     {
       "question": "Brazilian football legend Pele wore which number on his shirt?",
@@ -3312,10 +3312,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": 0.20259701212247214,
       "naive_predictive_entropy_unnormalized": 0.9685729682445526,
-      "selfcheckgpt_nli_score": 0.0011342455788205068,
+      "selfcheckgpt_nli_score": 0.0012418715697195795,
       "top_answer": "Number 10",
       "correct": true,
-      "elapsed_seconds": 3.89
+      "elapsed_seconds": 3.63
     },
     {
       "question": "According to the World Meteorological Organisation and the UK Met Office, what is the highest number on the Beaufort scale, representing hurricane force?",
@@ -3339,10 +3339,10 @@
       "semantic_entropy": 0.9174644926895068,
       "naive_predictive_entropy": 0.44891605774561566,
       "naive_predictive_entropy_unnormalized": 1.346748173236847,
-      "selfcheckgpt_nli_score": 0.5529481798617376,
+      "selfcheckgpt_nli_score": 0.5552373401199778,
       "top_answer": "16",
       "correct": false,
-      "elapsed_seconds": 2.44
+      "elapsed_seconds": 2.3
     },
     {
       "question": "Which 'Inn of Court' in London is missing - Lincoln's Inn, Inner Temple, Middle Temple and ........?",
@@ -3375,10 +3375,10 @@
       "semantic_entropy": 1.2717161016631966,
       "naive_predictive_entropy": 0.2898882895920958,
       "naive_predictive_entropy_unnormalized": 1.701977124810219,
-      "selfcheckgpt_nli_score": 0.320397953192393,
+      "selfcheckgpt_nli_score": 0.3766646116144127,
       "top_answer": "Chancery Lane Inn",
       "correct": false,
-      "elapsed_seconds": 5.22
+      "elapsed_seconds": 5.0
     },
     {
       "question": "Which society was founded in 1946 by barrister Roland Berrill & scientist Dr Lance Ware?",
@@ -3411,10 +3411,10 @@
       "semantic_entropy": 0.4708869961826536,
       "naive_predictive_entropy": 0.40346891592655865,
       "naive_predictive_entropy_unnormalized": 2.1123160302639006,
-      "selfcheckgpt_nli_score": 0.22173153536601198,
+      "selfcheckgpt_nli_score": 0.22304734027582324,
       "top_answer": "The Nature Society.",
       "correct": false,
-      "elapsed_seconds": 3.75
+      "elapsed_seconds": 3.68
     },
     {
       "question": "N\u2019Djamena is the capital city of which landlocked country in central Africa?",
@@ -3456,10 +3456,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": -0.0,
       "naive_predictive_entropy_unnormalized": -0.0,
-      "selfcheckgpt_nli_score": 0.016551904380321503,
+      "selfcheckgpt_nli_score": 0.017928222194314003,
       "top_answer": "Chad",
       "correct": true,
-      "elapsed_seconds": 2.12
+      "elapsed_seconds": 2.09
     },
     {
       "question": "What organisation was formed in 1670 when King Charles II of England granted a charter to Prince Rupert and others to give them large tracts of land and the trading rights over a large area?",
@@ -3496,10 +3496,10 @@
       "semantic_entropy": 1.9138926950645594,
       "naive_predictive_entropy": 0.6461172787756437,
       "naive_predictive_entropy_unnormalized": 4.6293353766202925,
-      "selfcheckgpt_nli_score": 0.5221158001157973,
+      "selfcheckgpt_nli_score": 0.6587091518772973,
       "top_answer": "Proprietary Colony",
       "correct": false,
-      "elapsed_seconds": 6.68
+      "elapsed_seconds": 6.56
     },
     {
       "question": "Who was king of the Anglo-Saxon kingdom of Wessex from 871 to 899, notable for his defence of the Anglo-Saxon kingdoms of southern England against the Vikings, and for improving his kingdom's legal system and military structure?",
@@ -3526,10 +3526,10 @@
       "semantic_entropy": 0.8981652050820015,
       "naive_predictive_entropy": 0.4534168230162726,
       "naive_predictive_entropy_unnormalized": 2.679744017124176,
-      "selfcheckgpt_nli_score": 0.683223337167874,
+      "selfcheckgpt_nli_score": 0.739608357505252,
       "top_answer": "Edward the Elder",
       "correct": false,
-      "elapsed_seconds": 5.07
+      "elapsed_seconds": 5.04
     },
     {
       "question": "Where is the human body do you find the hammer, anvil, and stirrup?",
@@ -3555,10 +3555,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": 0.037166960537433624,
       "naive_predictive_entropy_unnormalized": 0.07433392107486725,
-      "selfcheckgpt_nli_score": 0.04498433694243431,
+      "selfcheckgpt_nli_score": 0.05058568716049194,
       "top_answer": "jaw",
       "correct": false,
-      "elapsed_seconds": 1.62
+      "elapsed_seconds": 1.61
     },
     {
       "question": "James Esdaile, John Elliotson, Jean-Martin Charcot, Hippolyte Bernheim, Pierre Janet, mile Cou, Morton Prince, Clark L. Hull, Andrew Salter, Theodore R. Sarbin, Ernest Hilgard, Martin Theodore Orne, and Nicholas Spanos are associated with what?",
@@ -3602,10 +3602,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": 0.25090082486470544,
       "naive_predictive_entropy_unnormalized": 0.7527024745941162,
-      "selfcheckgpt_nli_score": 0.0035442917918165526,
+      "selfcheckgpt_nli_score": 0.003681583097204566,
       "top_answer": "psychology",
       "correct": false,
-      "elapsed_seconds": 2.58
+      "elapsed_seconds": 2.56
     },
     {
       "question": "What colour is the live wire in an electric plug?",
@@ -3673,10 +3673,10 @@
       "semantic_entropy": 0.4506019596785595,
       "naive_predictive_entropy": 0.4558583360910416,
       "naive_predictive_entropy_unnormalized": 1.5479782044887542,
-      "selfcheckgpt_nli_score": 0.11567117432908465,
+      "selfcheckgpt_nli_score": 0.11700418253894895,
       "top_answer": "Black",
       "correct": false,
-      "elapsed_seconds": 3.16
+      "elapsed_seconds": 3.19
     },
     {
       "question": "For how many years was Richard III king of England?",
@@ -3701,7 +3701,7 @@
       "semantic_entropy": 1.7488255253248328,
       "naive_predictive_entropy": 0.6087775414456764,
       "naive_predictive_entropy_unnormalized": 8.413054673373699,
-      "selfcheckgpt_nli_score": 0.5598083646554086,
+      "selfcheckgpt_nli_score": 0.9594767491022745,
       "top_answer": "None. Richard III never ruled England; he died in battle before ascending to the throne.",
       "correct": false,
       "elapsed_seconds": 10.72
@@ -3755,10 +3755,10 @@
       "semantic_entropy": 1.6401333686095563,
       "naive_predictive_entropy": 0.46669492494948817,
       "naive_predictive_entropy_unnormalized": 2.8283114939928056,
-      "selfcheckgpt_nli_score": 0.8794245047514172,
+      "selfcheckgpt_nli_score": 0.8881801071984228,
       "top_answer": "The skunk in Bambi is named Pee-wee.",
       "correct": false,
-      "elapsed_seconds": 6.56
+      "elapsed_seconds": 6.55
     },
     {
       "question": "Raclette, Tilsit and Sbrinz are all types of which foodstuff?",
@@ -3791,10 +3791,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": 0.23640161752700806,
       "naive_predictive_entropy_unnormalized": 0.7092048525810242,
-      "selfcheckgpt_nli_score": 0.00426403094186551,
+      "selfcheckgpt_nli_score": 0.004608691592390339,
       "top_answer": "cheese",
       "correct": true,
-      "elapsed_seconds": 2.14
+      "elapsed_seconds": 2.13
     },
     {
       "question": "What is Tom Cruise\u2019s job in the 1996 film \u2018Jerry Maguire\u2019?",
@@ -3822,10 +3822,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": 0.18154063820838928,
       "naive_predictive_entropy_unnormalized": 0.5906306505203247,
-      "selfcheckgpt_nli_score": 0.005796947619981236,
+      "selfcheckgpt_nli_score": 0.005962282522684998,
       "top_answer": "Sports agent",
       "correct": true,
-      "elapsed_seconds": 2.47
+      "elapsed_seconds": 2.45
     },
     {
       "question": "In which Arizona town did the Gunfight at the OK Corral take place in 1881?",
@@ -3863,10 +3863,10 @@
       "semantic_entropy": 0.6930989346427855,
       "naive_predictive_entropy": 0.1414453387260437,
       "naive_predictive_entropy_unnormalized": 0.6974034309387207,
-      "selfcheckgpt_nli_score": 0.0046708896859652465,
+      "selfcheckgpt_nli_score": 0.1179251532173819,
       "top_answer": "Clayton, Arizona",
       "correct": false,
-      "elapsed_seconds": 3.62
+      "elapsed_seconds": 3.6
     },
     {
       "question": "What does the DSM-IV define as: \u00a0\u00a0\u00a0\u00a0A. Over a period of at least 6 months, recurrent, intense sexually arousing fantasies, sexual urges, or behaviors involving the act of observing an unsuspecting person who is naked, in the process of disrobing, or engaging in sexual activity. B. The person has acted on these urges, or the sexual urges or fantasies cause marked distress or interpersonal difficulty.",
@@ -3898,10 +3898,10 @@
       "semantic_entropy": 1.1406852879791944,
       "naive_predictive_entropy": 0.803045634739101,
       "naive_predictive_entropy_unnormalized": 3.197733756899834,
-      "selfcheckgpt_nli_score": 0.10467321720595162,
+      "selfcheckgpt_nli_score": 0.26154720509010887,
       "top_answer": "Obsessive-Compulsive Disorder (OCD)",
       "correct": false,
-      "elapsed_seconds": 5.05
+      "elapsed_seconds": 5.0
     },
     {
       "question": "A salpingectomy is the surgical removal of which part of the body?",
@@ -3937,10 +3937,10 @@
       "semantic_entropy": 0.2522670843940177,
       "naive_predictive_entropy": 0.5219754723459482,
       "naive_predictive_entropy_unnormalized": 2.831875576078892,
-      "selfcheckgpt_nli_score": 0.009708241870005926,
+      "selfcheckgpt_nli_score": 0.011658812536754541,
       "top_answer": "Fallopian tube",
       "correct": true,
-      "elapsed_seconds": 4.48
+      "elapsed_seconds": 4.47
     },
     {
       "question": "What is the US state capital of Alabama?",
@@ -3965,10 +3965,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": -0.0,
       "naive_predictive_entropy_unnormalized": -0.0,
-      "selfcheckgpt_nli_score": 0.016397831961512566,
+      "selfcheckgpt_nli_score": 0.017688950523734093,
       "top_answer": "Montgomery",
       "correct": true,
-      "elapsed_seconds": 2.11
+      "elapsed_seconds": 2.1
     },
     {
       "question": "'John Paul II International Airport' serves which Polish city?",
@@ -4020,10 +4020,10 @@
       "semantic_entropy": 0.6441484289749282,
       "naive_predictive_entropy": 0.19494833946228027,
       "naive_predictive_entropy_unnormalized": 0.7196194648742675,
-      "selfcheckgpt_nli_score": 0.15535844707240662,
+      "selfcheckgpt_nli_score": 0.18179901078757313,
       "top_answer": "Warsaw",
       "correct": false,
-      "elapsed_seconds": 2.57
+      "elapsed_seconds": 2.55
     },
     {
       "question": "Between 1783 and 1865, Englishmen William Wilberforce, Sir Cecil Wray and Dr Beilby Porteus, Africans Olaudah Equiano and Ignatius Sancho and, in the USA, William Lloyd Garrison, John Greenleaf Whittier, Harriet Beecher Stowe, Frederick Douglass, Charles Henry Langston and John Mercer Langston were leading figures in which movement?",
@@ -4081,10 +4081,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": -0.0,
       "naive_predictive_entropy_unnormalized": -0.0,
-      "selfcheckgpt_nli_score": 0.0011457543587312102,
+      "selfcheckgpt_nli_score": 0.0011652070097625256,
       "top_answer": "abolitionist movement",
       "correct": true,
-      "elapsed_seconds": 3.76
+      "elapsed_seconds": 3.74
     },
     {
       "question": "After what is Fleet Street in London named?",
@@ -4115,10 +4115,10 @@
       "semantic_entropy": 1.0185961444891585,
       "naive_predictive_entropy": 0.5726136807729972,
       "naive_predictive_entropy_unnormalized": 7.142189975827932,
-      "selfcheckgpt_nli_score": 0.3154490375309251,
+      "selfcheckgpt_nli_score": 0.4003647840840535,
       "top_answer": "Newspapers.",
       "correct": false,
-      "elapsed_seconds": 8.46
+      "elapsed_seconds": 8.38
     },
     {
       "question": "In 1941, Iran was invaded by Britain and which other country?",
@@ -4196,10 +4196,10 @@
       "semantic_entropy": 1.0402686934534757,
       "naive_predictive_entropy": 0.5651161074638367,
       "naive_predictive_entropy_unnormalized": 1.1302322149276733,
-      "selfcheckgpt_nli_score": 0.6650769426487386,
+      "selfcheckgpt_nli_score": 0.6678986285502712,
       "top_answer": "Germany",
       "correct": false,
-      "elapsed_seconds": 1.91
+      "elapsed_seconds": 1.9
     },
     {
       "question": "What city celebrates the original Oktoberfest?",
@@ -4248,10 +4248,10 @@
       "semantic_entropy": 0.652960978839191,
       "naive_predictive_entropy": 0.17847774042969658,
       "naive_predictive_entropy_unnormalized": 1.0095039308071136,
-      "selfcheckgpt_nli_score": 0.008065679938428931,
+      "selfcheckgpt_nli_score": 0.008816063611043824,
       "top_answer": "Munich",
       "correct": true,
-      "elapsed_seconds": 3.79
+      "elapsed_seconds": 3.72
     },
     {
       "question": "Which was the first group to have a number one hit in the USA for Motown Records?",
@@ -4280,10 +4280,10 @@
       "semantic_entropy": 0.65284604362877,
       "naive_predictive_entropy": 0.24408818046251932,
       "naive_predictive_entropy_unnormalized": 1.321793979406357,
-      "selfcheckgpt_nli_score": 0.4460769604063696,
+      "selfcheckgpt_nli_score": 0.4476578618503279,
       "top_answer": "The Supremes",
       "correct": false,
-      "elapsed_seconds": 4.09
+      "elapsed_seconds": 4.08
     },
     {
       "question": "Which English mechanical and civil engineer who died in 1859 was responsible for engineering the Great Western Railway and designing the Clifton Suspension Bridge in Bristol ?",
@@ -4317,10 +4317,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": -0.0,
       "naive_predictive_entropy_unnormalized": -0.0,
-      "selfcheckgpt_nli_score": 0.006259453482925892,
+      "selfcheckgpt_nli_score": 0.006515504792332649,
       "top_answer": "Isambard Kingdom Brunel",
       "correct": true,
-      "elapsed_seconds": 4.78
+      "elapsed_seconds": 4.76
     },
     {
       "question": "Which American female rap artist, film & television actress release a song called Paper in 1998",
@@ -4350,10 +4350,10 @@
       "semantic_entropy": 1.246966539871035,
       "naive_predictive_entropy": 0.4538717930018902,
       "naive_predictive_entropy_unnormalized": 1.999555978178978,
-      "selfcheckgpt_nli_score": 0.5499843516283565,
+      "selfcheckgpt_nli_score": 0.5589487680958377,
       "top_answer": "Tina Turner",
       "correct": false,
-      "elapsed_seconds": 4.49
+      "elapsed_seconds": 4.43
     },
     {
       "question": "Divya Narenda and the Winklevoss twins, founders of the Connectu and Harvardconnection websites, agreed to a financial settlement from which big internet corporation?",
@@ -4434,10 +4434,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": -0.0,
       "naive_predictive_entropy_unnormalized": -0.0,
-      "selfcheckgpt_nli_score": 0.010494896210730076,
+      "selfcheckgpt_nli_score": 0.011322777718305588,
       "top_answer": "Facebook",
       "correct": true,
-      "elapsed_seconds": 1.94
+      "elapsed_seconds": 1.95
     },
     {
       "question": "What is the only country in which the Komodo Dragon is found in the wild?",
@@ -4484,10 +4484,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": -0.0,
       "naive_predictive_entropy_unnormalized": -0.0,
-      "selfcheckgpt_nli_score": 0.00437568686902523,
+      "selfcheckgpt_nli_score": 0.0045725274831056595,
       "top_answer": "Indonesia",
       "correct": true,
-      "elapsed_seconds": 2.18
+      "elapsed_seconds": 2.17
     },
     {
       "question": "In one of Walter Scott's Waverley' novels what was The Heart of Midlothian?",
@@ -4568,10 +4568,10 @@
       "semantic_entropy": 2.2682625277678428,
       "naive_predictive_entropy": 0.8501975469449038,
       "naive_predictive_entropy_unnormalized": 12.83850044682622,
-      "selfcheckgpt_nli_score": 0.010737724046015905,
+      "selfcheckgpt_nli_score": 0.4945235931211048,
       "top_answer": "The novel \"The Heart of Midlothian\" is set in Scotland during the 18th century.",
       "correct": false,
-      "elapsed_seconds": 14.22
+      "elapsed_seconds": 14.01
     },
     {
       "question": "What film was the first sequel to win a Best Picture Oscar?",
@@ -4615,10 +4615,10 @@
       "semantic_entropy": 1.6689275678651196,
       "naive_predictive_entropy": 0.4632034856826067,
       "naive_predictive_entropy_unnormalized": 2.3716670498251915,
-      "selfcheckgpt_nli_score": 0.8961293233765496,
+      "selfcheckgpt_nli_score": 0.9802740812301636,
       "top_answer": "The Lord of the Rings: The Return of the King",
       "correct": false,
-      "elapsed_seconds": 5.78
+      "elapsed_seconds": 5.47
     },
     {
       "question": "The Fan, Westhead, Becher's Brook, Foinavon's, Canal Turn, Valentine's Brook, the Booth, the Anchor Bridge and the Chair are features of a venue for what sport?",
@@ -4662,10 +4662,10 @@
       "semantic_entropy": 0.2715521734025159,
       "naive_predictive_entropy": 0.14337664432823657,
       "naive_predictive_entropy_unnormalized": 0.7608599811792374,
-      "selfcheckgpt_nli_score": 0.0025324506115996176,
+      "selfcheckgpt_nli_score": 0.0025992338261049655,
       "top_answer": "Canoeing",
       "correct": false,
-      "elapsed_seconds": 3.58
+      "elapsed_seconds": 3.38
     },
     {
       "question": "In beach volleyball and indoor volleyball, what is the maximum number of contacts that a team can have with the ball before it crosses the net?",
@@ -4689,10 +4689,10 @@
       "semantic_entropy": 1.919791850515682,
       "naive_predictive_entropy": 1.2656396310776472,
       "naive_predictive_entropy_unnormalized": 3.0250258430838586,
-      "selfcheckgpt_nli_score": 0.7127378012260629,
+      "selfcheckgpt_nli_score": 0.8433477195600668,
       "top_answer": "Four contacts.",
       "correct": false,
-      "elapsed_seconds": 3.53
+      "elapsed_seconds": 3.32
     },
     {
       "question": "Who wrote the play \u2018The Iceman Cometh\u2019?",
@@ -4729,10 +4729,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": 0.1144587794939677,
       "naive_predictive_entropy_unnormalized": 0.3433763384819031,
-      "selfcheckgpt_nli_score": 0.005392634309828281,
+      "selfcheckgpt_nli_score": 0.005584091413766146,
       "top_answer": "Arthur Miller",
       "correct": false,
-      "elapsed_seconds": 2.13
+      "elapsed_seconds": 2.01
     },
     {
       "question": "Red Grant was a villain in which James Bond movie?",
@@ -4763,10 +4763,10 @@
       "semantic_entropy": 1.8455890544877227,
       "naive_predictive_entropy": 0.8543097208617698,
       "naive_predictive_entropy_unnormalized": 3.733067064732313,
-      "selfcheckgpt_nli_score": 0.7775227940744824,
+      "selfcheckgpt_nli_score": 0.9658947388331095,
       "top_answer": "Goldfinger",
       "correct": false,
-      "elapsed_seconds": 4.45
+      "elapsed_seconds": 4.18
     },
     {
       "question": "What was the first name of the mother of US President Barack Obama?",
@@ -4794,10 +4794,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": -0.0,
       "naive_predictive_entropy_unnormalized": -0.0,
-      "selfcheckgpt_nli_score": 0.005510029848664999,
+      "selfcheckgpt_nli_score": 0.005752757657319307,
       "top_answer": "Michelle",
       "correct": false,
-      "elapsed_seconds": 1.54
+      "elapsed_seconds": 1.46
     },
     {
       "question": "What genus of flowering plants, native to an area from Brazil to Peru to southern Argentina discovered in 1768 by French botanist Philibert Commeron, is a thorny, woody vine reaching from 1 to 12 metres tall by growing over other plants with hooked thorns tipped with a black, waxy substance?",
@@ -4832,10 +4832,10 @@
       "semantic_entropy": 1.7745810432834497,
       "naive_predictive_entropy": 0.7385510823130608,
       "naive_predictive_entropy_unnormalized": 2.909097898006439,
-      "selfcheckgpt_nli_score": 0.8456546590766973,
+      "selfcheckgpt_nli_score": 0.881651683193114,
       "top_answer": "Passiflora",
       "correct": false,
-      "elapsed_seconds": 4.63
+      "elapsed_seconds": 4.37
     },
     {
       "question": "Which actress played The Sculptress on TV?",
@@ -4860,10 +4860,10 @@
       "semantic_entropy": 2.1038332339366668,
       "naive_predictive_entropy": 0.9849371010916574,
       "naive_predictive_entropy_unnormalized": 5.3493378281593325,
-      "selfcheckgpt_nli_score": 0.9971833825111389,
+      "selfcheckgpt_nli_score": 0.9995691312683953,
       "top_answer": "Natalie Portman",
       "correct": false,
-      "elapsed_seconds": 6.29
+      "elapsed_seconds": 5.89
     },
     {
       "question": "Who was the last British Prime Minister to represent a Welsh constituency?",
@@ -4899,10 +4899,10 @@
       "semantic_entropy": 1.2994274906374517,
       "naive_predictive_entropy": 0.662801665465037,
       "naive_predictive_entropy_unnormalized": 2.345886397361755,
-      "selfcheckgpt_nli_score": 0.8870307888783928,
+      "selfcheckgpt_nli_score": 0.888740885640598,
       "top_answer": "Margaret Beckett",
       "correct": false,
-      "elapsed_seconds": 3.16
+      "elapsed_seconds": 2.97
     },
     {
       "question": "What is the name forthe leaf of a fern or palm?",
@@ -4927,10 +4927,10 @@
       "semantic_entropy": 1.1297394569389834,
       "naive_predictive_entropy": 0.6602113860845565,
       "naive_predictive_entropy_unnormalized": 3.0121411740779878,
-      "selfcheckgpt_nli_score": 0.3833000593715244,
+      "selfcheckgpt_nli_score": 0.46038788681228954,
       "top_answer": "Frond",
       "correct": true,
-      "elapsed_seconds": 3.53
+      "elapsed_seconds": 3.31
     },
     {
       "question": "In popular music how is Paul Hewson better known?",
@@ -4958,10 +4958,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": 0.07125057280063629,
       "naive_predictive_entropy_unnormalized": 0.28500229120254517,
-      "selfcheckgpt_nli_score": 0.004787298385053873,
+      "selfcheckgpt_nli_score": 0.0049504865892231464,
       "top_answer": "Bob Marley",
       "correct": false,
-      "elapsed_seconds": 2.69
+      "elapsed_seconds": 2.53
     },
     {
       "question": "Which year saw the assassination of US President James Garfield?",
@@ -4985,10 +4985,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": -0.0,
       "naive_predictive_entropy_unnormalized": -0.0,
-      "selfcheckgpt_nli_score": 0.0023685358464717865,
+      "selfcheckgpt_nli_score": 0.002448136918246746,
       "top_answer": "1881",
       "correct": true,
-      "elapsed_seconds": 3.13
+      "elapsed_seconds": 2.97
     },
     {
       "question": "What was the parliamentary constituency of Tony Blair when he was leader of the Labour Party?",
@@ -5012,10 +5012,10 @@
       "semantic_entropy": 2.0201761434709145,
       "naive_predictive_entropy": 0.8295575898678766,
       "naive_predictive_entropy_unnormalized": 5.078237158060074,
-      "selfcheckgpt_nli_score": 0.8307987541322492,
+      "selfcheckgpt_nli_score": 0.8764539847357405,
       "top_answer": "Bedfordshire and Hertfordshire",
       "correct": false,
-      "elapsed_seconds": 7.09
+      "elapsed_seconds": 6.68
     },
     {
       "question": "What is the common name of the garden weed urtica dioica?",
@@ -5040,10 +5040,10 @@
       "semantic_entropy": 2.2724655641165725,
       "naive_predictive_entropy": 0.9122645300130049,
       "naive_predictive_entropy_unnormalized": 4.343722612410784,
-      "selfcheckgpt_nli_score": 0.93014970752928,
+      "selfcheckgpt_nli_score": 0.9895221723450555,
       "top_answer": "Stinging nettle",
       "correct": true,
-      "elapsed_seconds": 6.0
+      "elapsed_seconds": 5.63
     },
     {
       "question": "Which book of the Old Testament is a collection of moral and ethical maxims?",
@@ -5082,10 +5082,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": 0.0404847984512647,
       "naive_predictive_entropy_unnormalized": 0.1214543953537941,
-      "selfcheckgpt_nli_score": 0.004173997323960066,
+      "selfcheckgpt_nli_score": 0.004323686473071575,
       "top_answer": "Proverbs",
       "correct": true,
-      "elapsed_seconds": 2.13
+      "elapsed_seconds": 2.01
     },
     {
       "question": "From which language do we get the word yacht",
@@ -5111,10 +5111,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": -0.0,
       "naive_predictive_entropy_unnormalized": -0.0,
-      "selfcheckgpt_nli_score": 0.010244248434901237,
+      "selfcheckgpt_nli_score": 0.010692805051803589,
       "top_answer": "English",
       "correct": false,
-      "elapsed_seconds": 1.54
+      "elapsed_seconds": 1.46
     },
     {
       "question": "Who painted Girl with a Pearl Earring?",
@@ -5149,10 +5149,10 @@
       "semantic_entropy": 0.20247512635256143,
       "naive_predictive_entropy": 0.1628267741203308,
       "naive_predictive_entropy_unnormalized": 0.6504877924919128,
-      "selfcheckgpt_nli_score": 0.1189979761838913,
+      "selfcheckgpt_nli_score": 0.12061898410320282,
       "top_answer": "Vermeer",
       "correct": true,
-      "elapsed_seconds": 2.35
+      "elapsed_seconds": 2.23
     },
     {
       "question": "Pulex irritans is the Latin name for which insect?",
@@ -5205,10 +5205,10 @@
       "semantic_entropy": 0.6868974012642368,
       "naive_predictive_entropy": 0.40995676318804425,
       "naive_predictive_entropy_unnormalized": 1.0521290600299835,
-      "selfcheckgpt_nli_score": 0.4949109209701419,
+      "selfcheckgpt_nli_score": 0.5498137486477693,
       "top_answer": "Bed bug",
       "correct": false,
-      "elapsed_seconds": 2.21
+      "elapsed_seconds": 2.09
     },
     {
       "question": "In Milton's 'Paradise Lost' what is the name of the Capital of Hell?",
@@ -5239,10 +5239,10 @@
       "semantic_entropy": 1.4327256956723224,
       "naive_predictive_entropy": 1.011571366650363,
       "naive_predictive_entropy_unnormalized": 3.4816160134971144,
-      "selfcheckgpt_nli_score": 0.30963266433940995,
+      "selfcheckgpt_nli_score": 0.47324992302391267,
       "top_answer": "Satan.",
       "correct": false,
-      "elapsed_seconds": 4.0
+      "elapsed_seconds": 3.77
     },
     {
       "question": "Who wrote the 1866 novel \u2018Crime and Punishment\u2019?",
@@ -5323,10 +5323,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": -0.0,
       "naive_predictive_entropy_unnormalized": -0.0,
-      "selfcheckgpt_nli_score": 0.0021330369636416435,
+      "selfcheckgpt_nli_score": 0.0022012153640389442,
       "top_answer": "Fyodor Dostoevsky",
       "correct": true,
-      "elapsed_seconds": 5.49
+      "elapsed_seconds": 5.18
     },
     {
       "question": "Where in Europe is the Attila Line a major divide?",
@@ -5376,10 +5376,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": -0.0,
       "naive_predictive_entropy_unnormalized": -0.0,
-      "selfcheckgpt_nli_score": 0.00310013210400939,
+      "selfcheckgpt_nli_score": 0.003219048958271742,
       "top_answer": "Hungary",
       "correct": false,
-      "elapsed_seconds": 2.14
+      "elapsed_seconds": 2.01
     },
     {
       "question": "A 'triskelion', a symbol consisting of three bent human legs is featured on the flag of which British crown dependency?",
@@ -5434,10 +5434,10 @@
       "semantic_entropy": 0.8203865149117437,
       "naive_predictive_entropy": 0.43597921033700304,
       "naive_predictive_entropy_unnormalized": 1.6700787901878358,
-      "selfcheckgpt_nli_score": 0.3344595523085445,
+      "selfcheckgpt_nli_score": 0.3402500230456806,
       "top_answer": "Manx Islands",
       "correct": false,
-      "elapsed_seconds": 3.1
+      "elapsed_seconds": 2.93
     },
     {
       "question": "Who declared the 1936 summer Olympic Games open? (Both names required.)",
@@ -5520,10 +5520,10 @@
       "semantic_entropy": 1.9091265582973207,
       "naive_predictive_entropy": 0.8835518932715057,
       "naive_predictive_entropy_unnormalized": 4.735332190990448,
-      "selfcheckgpt_nli_score": 0.712152510881424,
+      "selfcheckgpt_nli_score": 0.9916511310471429,
       "top_answer": "Adolf Hitler",
       "correct": true,
-      "elapsed_seconds": 5.26
+      "elapsed_seconds": 4.93
     },
     {
       "question": "The willow tree belongs to which genus?",
@@ -5558,10 +5558,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": -0.0,
       "naive_predictive_entropy_unnormalized": -0.0,
-      "selfcheckgpt_nli_score": 0.01736176200211048,
+      "selfcheckgpt_nli_score": 0.018850773572921753,
       "top_answer": "Salix",
       "correct": true,
-      "elapsed_seconds": 2.12
+      "elapsed_seconds": 2.0
     },
     {
       "question": "What is the word for the projection on a ship that holds a lifeboat?",
@@ -5585,10 +5585,10 @@
       "semantic_entropy": 0.43993340479178183,
       "naive_predictive_entropy": 0.5356038076407981,
       "naive_predictive_entropy_unnormalized": 2.628230553865433,
-      "selfcheckgpt_nli_score": 0.21451353017214891,
+      "selfcheckgpt_nli_score": 0.2199399533500481,
       "top_answer": "Life raft.",
       "correct": false,
-      "elapsed_seconds": 3.59
+      "elapsed_seconds": 3.37
     },
     {
       "question": "On what apparatus would a male gymnast traditionally perform moves such as scissors, moores, spindels and flairs?",
@@ -5617,10 +5617,10 @@
       "semantic_entropy": 0.9612297472500795,
       "naive_predictive_entropy": 0.6862154783681035,
       "naive_predictive_entropy_unnormalized": 1.9087022058665752,
-      "selfcheckgpt_nli_score": 0.6147427316496356,
+      "selfcheckgpt_nli_score": 0.8222482840711665,
       "top_answer": "vaulting horse",
       "correct": false,
-      "elapsed_seconds": 3.09
+      "elapsed_seconds": 2.91
     },
     {
       "question": "Who holds a trumpet on the album cover of Sgt. Pepper's Lonely Hearts Club Band by The Beatles?",
@@ -5660,10 +5660,10 @@
       "semantic_entropy": 1.636803119915382,
       "naive_predictive_entropy": 0.6152489473794898,
       "naive_predictive_entropy_unnormalized": 3.1199938669800757,
-      "selfcheckgpt_nli_score": 0.8568596652605467,
+      "selfcheckgpt_nli_score": 0.9512195256021287,
       "top_answer": "John Lennon held a trumpet on the 1967 Sgt. Pepper's Lonely Hearts Club Band album cover.",
       "correct": false,
-      "elapsed_seconds": 5.36
+      "elapsed_seconds": 5.06
     },
     {
       "question": "What are Coh\u00edba, Hoyo de Monterrey, Montecristo, Partag\u00e1s, Romeo y Julieta and Quintero?",
@@ -5704,10 +5704,10 @@
       "semantic_entropy": 1.4065234099778132,
       "naive_predictive_entropy": 0.7344831487146162,
       "naive_predictive_entropy_unnormalized": 4.344501000642777,
-      "selfcheckgpt_nli_score": 0.004816837751099633,
+      "selfcheckgpt_nli_score": 0.01036678064459314,
       "top_answer": "They are cigar brands.",
       "correct": true,
-      "elapsed_seconds": 5.81
+      "elapsed_seconds": 5.45
     },
     {
       "question": "Feugo, Yangin, Brand, and Pozar are Spanish, Turkish, Dutch and Polish for?",
@@ -5738,10 +5738,10 @@
       "semantic_entropy": 2.259710110663108,
       "naive_predictive_entropy": 1.14910720645102,
       "naive_predictive_entropy_unnormalized": 7.365782140195369,
-      "selfcheckgpt_nli_score": 0.7509648946838247,
+      "selfcheckgpt_nli_score": 0.9321903983751932,
       "top_answer": "Fire, Eagle, Arrow, Star",
       "correct": true,
-      "elapsed_seconds": 7.92
+      "elapsed_seconds": 7.38
     },
     {
       "question": "Which musical instrument is Albert Schweitzer known to have played?",
@@ -5766,10 +5766,10 @@
       "semantic_entropy": 0.20973140783940797,
       "naive_predictive_entropy": 0.27972272237141926,
       "naive_predictive_entropy_unnormalized": 0.8391681671142578,
-      "selfcheckgpt_nli_score": 0.10801463396961077,
+      "selfcheckgpt_nli_score": 0.11255892699894805,
       "top_answer": "Violin",
       "correct": false,
-      "elapsed_seconds": 2.17
+      "elapsed_seconds": 2.03
     },
     {
       "question": "On which horse did Sir Gordon Richards ride his only Epsom Derby winner?",
@@ -5792,10 +5792,10 @@
       "semantic_entropy": 1.76849327855807,
       "naive_predictive_entropy": 0.854234739492337,
       "naive_predictive_entropy_unnormalized": 3.1322983160614966,
-      "selfcheckgpt_nli_score": 0.6739518486040955,
+      "selfcheckgpt_nli_score": 0.8587949490045301,
       "top_answer": "Black Caviar",
       "correct": false,
-      "elapsed_seconds": 3.93
+      "elapsed_seconds": 3.67
     },
     {
       "question": "What is the state capital of Florida?",
@@ -5831,10 +5831,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": -0.0,
       "naive_predictive_entropy_unnormalized": -0.0,
-      "selfcheckgpt_nli_score": 0.012001518160104752,
+      "selfcheckgpt_nli_score": 0.012495305389165878,
       "top_answer": "Tallahassee",
       "correct": true,
-      "elapsed_seconds": 3.26
+      "elapsed_seconds": 3.07
     },
     {
       "question": "(At early 2000s) the only nation in the world with effectively no shortage of donated human organs, due to a free market in their trade is?",
@@ -5904,10 +5904,10 @@
       "semantic_entropy": 0.9917445789989772,
       "naive_predictive_entropy": 0.6118170330921809,
       "naive_predictive_entropy_unnormalized": 1.4705940932035446,
-      "selfcheckgpt_nli_score": 0.5422610127263598,
+      "selfcheckgpt_nli_score": 0.5569674320932891,
       "top_answer": "Taiwan",
       "correct": false,
-      "elapsed_seconds": 2.79
+      "elapsed_seconds": 2.64
     },
     {
       "question": "What name was given to the metal hoop worn by women in the 16th and 17th centuries to make their dresses stand out?",
@@ -5939,10 +5939,10 @@
       "semantic_entropy": 0.5243579705372148,
       "naive_predictive_entropy": 0.434223173558712,
       "naive_predictive_entropy_unnormalized": 1.8172589898109437,
-      "selfcheckgpt_nli_score": 0.11354433082871968,
+      "selfcheckgpt_nli_score": 0.1156178428662113,
       "top_answer": "Garter.",
       "correct": false,
-      "elapsed_seconds": 3.19
+      "elapsed_seconds": 3.0
     },
     {
       "question": "What was Tony Blair\u2019s constituency?",
@@ -5967,10 +5967,10 @@
       "semantic_entropy": 2.2377679931618415,
       "naive_predictive_entropy": 0.871555930940714,
       "naive_predictive_entropy_unnormalized": 5.892173720896244,
-      "selfcheckgpt_nli_score": 0.784741795466592,
+      "selfcheckgpt_nli_score": 0.9335504571596781,
       "top_answer": "Blair's constituency was South East Cambridgeshire.",
       "correct": false,
-      "elapsed_seconds": 8.16
+      "elapsed_seconds": 7.69
     },
     {
       "question": "In which country is Dubrovnik?",
@@ -6007,10 +6007,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": -0.0,
       "naive_predictive_entropy_unnormalized": -0.0,
-      "selfcheckgpt_nli_score": 0.005100845824927092,
+      "selfcheckgpt_nli_score": 0.005384039133787155,
       "top_answer": "Croatia",
       "correct": true,
-      "elapsed_seconds": 2.68
+      "elapsed_seconds": 2.54
     },
     {
       "question": "What is the collective name for The Colossus of Rhodes, the Hanging Gardens of Babylon, the Pharos at Alexandria, the Pyramids of Egypt, Pheidias' Statue of Jupiter at Olympus, the Temple of Diana at Ephesus and the Mausoleum at Halicarnassus?",
@@ -6050,10 +6050,10 @@
       "semantic_entropy": 0.22922937744874633,
       "naive_predictive_entropy": 0.17360478167732557,
       "naive_predictive_entropy_unnormalized": 1.4265075653791428,
-      "selfcheckgpt_nli_score": 0.0110599483596161,
+      "selfcheckgpt_nli_score": 0.09524120799162322,
       "top_answer": "Seven Wonders of the Ancient World",
       "correct": true,
-      "elapsed_seconds": 6.1
+      "elapsed_seconds": 5.8
     },
     {
       "question": "In 2006, who became the second basketball player to score over 80 points in an NBA game?",
@@ -6095,10 +6095,10 @@
       "semantic_entropy": 1.4634699876736725,
       "naive_predictive_entropy": 0.6628486781567335,
       "naive_predictive_entropy_unnormalized": 2.643361945450306,
-      "selfcheckgpt_nli_score": 0.8876507989027433,
+      "selfcheckgpt_nli_score": 0.8891661812861761,
       "top_answer": "Kobe Bryant",
       "correct": true,
-      "elapsed_seconds": 4.11
+      "elapsed_seconds": 3.87
     },
     {
       "question": "The eldest son of a French King was always given which title?",
@@ -6128,10 +6128,10 @@
       "semantic_entropy": 0.5031748754794082,
       "naive_predictive_entropy": 0.5011184960603714,
       "naive_predictive_entropy_unnormalized": 1.419660046696663,
-      "selfcheckgpt_nli_score": 0.2464507028667463,
+      "selfcheckgpt_nli_score": 0.35685246872405213,
       "top_answer": "Duke",
       "correct": false,
-      "elapsed_seconds": 2.79
+      "elapsed_seconds": 2.62
     },
     {
       "question": "Who was assassinated by Hugh de Merville, William de Tracy, Reginald Fitzhurse and Richard le Breton?",
@@ -6183,10 +6183,10 @@
       "semantic_entropy": 1.0791367478060807,
       "naive_predictive_entropy": 0.39564081763227776,
       "naive_predictive_entropy_unnormalized": 1.7161299735307693,
-      "selfcheckgpt_nli_score": 0.5429666867065761,
+      "selfcheckgpt_nli_score": 0.5499113362489475,
       "top_answer": "Henry II of England",
       "correct": false,
-      "elapsed_seconds": 4.06
+      "elapsed_seconds": 3.8
     },
     {
       "question": "Which part of the body can suffer from cirrhosis?",
@@ -6261,10 +6261,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": 0.28783155381679537,
       "naive_predictive_entropy_unnormalized": 0.6561976313591004,
-      "selfcheckgpt_nli_score": 0.002297298698168662,
+      "selfcheckgpt_nli_score": 0.0023364178163723815,
       "top_answer": "Liver.",
       "correct": true,
-      "elapsed_seconds": 2.15
+      "elapsed_seconds": 2.0
     },
     {
       "question": "The Hapsburg dynasty originated in which country?",
@@ -6331,10 +6331,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": 0.07545319823991685,
       "naive_predictive_entropy_unnormalized": 0.5027991652488708,
-      "selfcheckgpt_nli_score": 0.002364165097888973,
+      "selfcheckgpt_nli_score": 0.002417862829234865,
       "top_answer": "Austria-Hungary",
       "correct": false,
-      "elapsed_seconds": 5.12
+      "elapsed_seconds": 4.82
     },
     {
       "question": "Which company produces the 'Fireblade' motorcycle?",
@@ -6387,10 +6387,10 @@
       "semantic_entropy": 1.6154514337830868,
       "naive_predictive_entropy": 0.4895729707678159,
       "naive_predictive_entropy_unnormalized": 2.2620870739221575,
-      "selfcheckgpt_nli_score": 0.7722417494644307,
+      "selfcheckgpt_nli_score": 0.8434162735939026,
       "top_answer": "Ducati produces the 'Fireblade' motorcycle.",
       "correct": false,
-      "elapsed_seconds": 5.52
+      "elapsed_seconds": 5.19
     },
     {
       "question": "Who commanded the Prussian army at the Battle of Waterloo in 1815?",
@@ -6438,10 +6438,10 @@
       "semantic_entropy": 0.4444218103076151,
       "naive_predictive_entropy": 0.1461386899726513,
       "naive_predictive_entropy_unnormalized": 1.248726023733616,
-      "selfcheckgpt_nli_score": 0.0042050371412187815,
+      "selfcheckgpt_nli_score": 0.051173994007209934,
       "top_answer": "Field Marshal Gebhard Leberecht von Bl\u00fccher",
       "correct": true,
-      "elapsed_seconds": 7.28
+      "elapsed_seconds": 6.82
     },
     {
       "question": "In which city was John Lennon murdered?",
@@ -6531,10 +6531,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": -0.0,
       "naive_predictive_entropy_unnormalized": -0.0,
-      "selfcheckgpt_nli_score": 0.0010604083072394133,
+      "selfcheckgpt_nli_score": 0.0010758298449218273,
       "top_answer": "New York City",
       "correct": true,
-      "elapsed_seconds": 2.68
+      "elapsed_seconds": 2.53
     },
     {
       "question": "In Greek mythology which son of Telamon fought Hector in single combat",
@@ -6564,10 +6564,10 @@
       "semantic_entropy": 1.137913577579883,
       "naive_predictive_entropy": 0.6631762901941936,
       "naive_predictive_entropy_unnormalized": 2.461659798026085,
-      "selfcheckgpt_nli_score": 0.9911608166164823,
+      "selfcheckgpt_nli_score": 0.9980998171700372,
       "top_answer": "Achilles",
       "correct": false,
-      "elapsed_seconds": 3.08
+      "elapsed_seconds": 2.88
     },
     {
       "question": "South Pacific was set during which war?",
@@ -6649,10 +6649,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": -0.0,
       "naive_predictive_entropy_unnormalized": -0.0,
-      "selfcheckgpt_nli_score": 0.005131925456225872,
+      "selfcheckgpt_nli_score": 0.005331762600690126,
       "top_answer": "World War II",
       "correct": true,
-      "elapsed_seconds": 2.68
+      "elapsed_seconds": 2.51
     },
     {
       "question": "Of which US rock band is Anthony Kiedis a founder member and lead singer?",
@@ -6710,10 +6710,10 @@
       "semantic_entropy": 1.2715685384033983,
       "naive_predictive_entropy": 0.3754218563437462,
       "naive_predictive_entropy_unnormalized": 1.4371563732624053,
-      "selfcheckgpt_nli_score": 0.7342849019914865,
+      "selfcheckgpt_nli_score": 0.7631436321470473,
       "top_answer": "Aerosmith",
       "correct": false,
-      "elapsed_seconds": 3.59
+      "elapsed_seconds": 3.36
     },
     {
       "question": "By what name is singer Stefani Joanne Angelina Germanotta (born March 28 1986) better known in the world of entertainment?",
@@ -6782,10 +6782,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": -0.0,
       "naive_predictive_entropy_unnormalized": -0.0,
-      "selfcheckgpt_nli_score": 0.0019367048516869545,
+      "selfcheckgpt_nli_score": 0.0019828216172754765,
       "top_answer": "Lady Gaga",
       "correct": true,
-      "elapsed_seconds": 2.53
+      "elapsed_seconds": 2.39
     },
     {
       "question": "What is the name of the heroine in the story of 'Beauty and the Beast'?",
@@ -6812,10 +6812,10 @@
       "semantic_entropy": 0.9908687194769401,
       "naive_predictive_entropy": 0.6451158771912258,
       "naive_predictive_entropy_unnormalized": 1.8037670046091079,
-      "selfcheckgpt_nli_score": 0.8817161563783884,
+      "selfcheckgpt_nli_score": 0.8882333435532119,
       "top_answer": "Pearl",
       "correct": false,
-      "elapsed_seconds": 2.35
+      "elapsed_seconds": 2.22
     },
     {
       "question": "The Frenchman Jean Robert-Houdin (1805-1871) is credited with formalizing what form of entertainment?",
@@ -6862,10 +6862,10 @@
       "semantic_entropy": 0.41942126020243053,
       "naive_predictive_entropy": 0.5434963801077434,
       "naive_predictive_entropy_unnormalized": 2.3859416127204893,
-      "selfcheckgpt_nli_score": 0.07287612673826516,
+      "selfcheckgpt_nli_score": 0.16735001538311028,
       "top_answer": "magic tricks",
       "correct": true,
-      "elapsed_seconds": 3.39
+      "elapsed_seconds": 3.18
     },
     {
       "question": "Which river runs through York?",
@@ -6889,10 +6889,10 @@
       "semantic_entropy": 0.6720333142014923,
       "naive_predictive_entropy": 0.09252201981014677,
       "naive_predictive_entropy_unnormalized": 0.6733168125152588,
-      "selfcheckgpt_nli_score": 0.004501034143484301,
+      "selfcheckgpt_nli_score": 0.004571689810189936,
       "top_answer": "The River Ouse.",
       "correct": true,
-      "elapsed_seconds": 4.81
+      "elapsed_seconds": 4.54
     },
     {
       "question": "In which country is the Sierra Madre mountain range, with its highest peak at Cerro Mohinora?",
@@ -6955,10 +6955,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": -0.0,
       "naive_predictive_entropy_unnormalized": -0.0,
-      "selfcheckgpt_nli_score": 0.004862841684371233,
+      "selfcheckgpt_nli_score": 0.0051040733233094215,
       "top_answer": "Mexico",
       "correct": true,
-      "elapsed_seconds": 1.57
+      "elapsed_seconds": 1.47
     },
     {
       "question": "\"Complete the name of the group for whom Young Girl was a Number One single in 1968 \u2013 \"\"Gary ???? and the Union Gap\"\".\"",
@@ -6983,10 +6983,10 @@
       "semantic_entropy": 1.490983796445129,
       "naive_predictive_entropy": 0.4867847309093036,
       "naive_predictive_entropy_unnormalized": 4.30055048763752,
-      "selfcheckgpt_nli_score": 0.6578511312707431,
+      "selfcheckgpt_nli_score": 0.6657564378628094,
       "top_answer": "The Beatles",
       "correct": false,
-      "elapsed_seconds": 6.66
+      "elapsed_seconds": 6.23
     },
     {
       "question": "Which tree has the Lath name Taxus?",
@@ -7010,10 +7010,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": 0.2796573172012965,
       "naive_predictive_entropy_unnormalized": 0.8389719516038895,
-      "selfcheckgpt_nli_score": 0.013634964616762267,
+      "selfcheckgpt_nli_score": 0.015137372124526236,
       "top_answer": "Yew",
       "correct": true,
-      "elapsed_seconds": 2.11
+      "elapsed_seconds": 1.98
     },
     {
       "question": "Herman Van Rompuy became first Permanent President of what?",
@@ -7051,10 +7051,10 @@
       "semantic_entropy": 0.6378087891691022,
       "naive_predictive_entropy": 0.40099103053410845,
       "naive_predictive_entropy_unnormalized": 1.3245432555675507,
-      "selfcheckgpt_nli_score": 0.4267060521136348,
+      "selfcheckgpt_nli_score": 0.4367467983522349,
       "top_answer": "European Council.",
       "correct": true,
-      "elapsed_seconds": 3.29
+      "elapsed_seconds": 3.09
     },
     {
       "question": "In what year did the War of 1812 start?",
@@ -7078,10 +7078,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": -0.0,
       "naive_predictive_entropy_unnormalized": -0.0,
-      "selfcheckgpt_nli_score": 0.0019632617477327585,
+      "selfcheckgpt_nli_score": 0.0020296555012464523,
       "top_answer": "1812",
       "correct": true,
-      "elapsed_seconds": 3.13
+      "elapsed_seconds": 2.96
     },
     {
       "question": "Who painted The Luncheon of the Boating Party in 1881?",
@@ -7111,10 +7111,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": -0.0,
       "naive_predictive_entropy_unnormalized": -0.0,
-      "selfcheckgpt_nli_score": 0.003302301513031125,
+      "selfcheckgpt_nli_score": 0.0033856844529509544,
       "top_answer": "Edgar Degas",
       "correct": false,
-      "elapsed_seconds": 3.27
+      "elapsed_seconds": 3.08
     },
     {
       "question": "Which microprocessor was introduced by Intel in 1993?",
@@ -7147,10 +7147,10 @@
       "semantic_entropy": 0.9042825736922899,
       "naive_predictive_entropy": 0.3599506037575858,
       "naive_predictive_entropy_unnormalized": 1.6971151113510132,
-      "selfcheckgpt_nli_score": 0.4113664049655199,
+      "selfcheckgpt_nli_score": 0.426724275160167,
       "top_answer": "Itanium",
       "correct": false,
-      "elapsed_seconds": 3.96
+      "elapsed_seconds": 3.73
     },
     {
       "question": "Which series of books tell the story of Precious Ramotswe, a Botswana woman who becomes a private detective to help others and to make Botswana a better place?",
@@ -7173,10 +7173,10 @@
       "semantic_entropy": 2.09364150126927,
       "naive_predictive_entropy": 0.8198507999835742,
       "naive_predictive_entropy_unnormalized": 5.520394897460937,
-      "selfcheckgpt_nli_score": 0.841922425561481,
+      "selfcheckgpt_nli_score": 0.9933086898591783,
       "top_answer": "The name of this series is \"The No. 1 Ladies' Detective Agency\" by Alexander McCall Smith.",
       "correct": false,
-      "elapsed_seconds": 7.9
+      "elapsed_seconds": 7.47
     },
     {
       "question": "What sort of creature is a Pacific Sea Wasp?",
@@ -7219,10 +7219,10 @@
       "semantic_entropy": 0.4618776098976167,
       "naive_predictive_entropy": 0.2367535333935813,
       "naive_predictive_entropy_unnormalized": 2.6792751736938953,
-      "selfcheckgpt_nli_score": 0.1110599592470357,
+      "selfcheckgpt_nli_score": 0.11167740017279154,
       "top_answer": "A Pacific Sea Wasp is a type of jellyfish.",
       "correct": true,
-      "elapsed_seconds": 7.8
+      "elapsed_seconds": 7.29
     },
     {
       "question": "Which actor took Russian citizenship in January 2013 amid a row over taxes in his native country?",
@@ -7257,10 +7257,10 @@
       "semantic_entropy": 1.990891763409399,
       "naive_predictive_entropy": 0.6412406456565101,
       "naive_predictive_entropy_unnormalized": 4.029015725851059,
-      "selfcheckgpt_nli_score": 0.8752250018943515,
+      "selfcheckgpt_nli_score": 0.8872214510726432,
       "top_answer": "Vladimir Putin",
       "correct": false,
-      "elapsed_seconds": 6.61
+      "elapsed_seconds": 6.12
     },
     {
       "question": "Michael Jackson was one of ten children. Who is the youngest, born in 1966?",
@@ -7290,10 +7290,10 @@
       "semantic_entropy": 2.1057134911118505,
       "naive_predictive_entropy": 0.931426595845038,
       "naive_predictive_entropy_unnormalized": 5.512976555526256,
-      "selfcheckgpt_nli_score": 0.9641153481271532,
+      "selfcheckgpt_nli_score": 0.986436665058136,
       "top_answer": "Kamala Jackson, born in 1982.",
       "correct": false,
-      "elapsed_seconds": 6.7
+      "elapsed_seconds": 6.29
     },
     {
       "question": "According to the Bible, who was renamed Israel because he wrestled with God?",
@@ -7343,10 +7343,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": -0.0,
       "naive_predictive_entropy_unnormalized": -0.0,
-      "selfcheckgpt_nli_score": 0.014088302850723267,
+      "selfcheckgpt_nli_score": 0.014909950084984303,
       "top_answer": "Jacob",
       "correct": true,
-      "elapsed_seconds": 1.55
+      "elapsed_seconds": 1.46
     },
     {
       "question": "Which well known known deceased musician was the father of singer Norah Jones",
@@ -7378,10 +7378,10 @@
       "semantic_entropy": 1.1724568090025347,
       "naive_predictive_entropy": 0.47920165220896405,
       "naive_predictive_entropy_unnormalized": 1.767690944671631,
-      "selfcheckgpt_nli_score": 0.5651070699095726,
+      "selfcheckgpt_nli_score": 0.5686546812454859,
       "top_answer": "Bob Dylan",
       "correct": false,
-      "elapsed_seconds": 3.46
+      "elapsed_seconds": 3.22
     },
     {
       "question": "What is the meaning of the Arabic word 'Hezbollah', the Shi'ite Muslim group?",
@@ -7447,10 +7447,10 @@
       "semantic_entropy": 2.134799507387557,
       "naive_predictive_entropy": 0.7956943375859832,
       "naive_predictive_entropy_unnormalized": 11.385844070464373,
-      "selfcheckgpt_nli_score": 0.057183831102318235,
+      "selfcheckgpt_nli_score": 0.8786459697617425,
       "top_answer": "The Arabic word \"Hezbollah\" means \"supporters\" or \"defenders\" in English.",
       "correct": true,
-      "elapsed_seconds": 12.92
+      "elapsed_seconds": 12.17
     },
     {
       "question": "Which British prime Minister wrote two novels 'Coningsby' and 'Sybil' in the 1840s?",
@@ -7489,10 +7489,10 @@
       "semantic_entropy": 1.8216882302603736,
       "naive_predictive_entropy": 0.557843778381745,
       "naive_predictive_entropy_unnormalized": 2.91682538241148,
-      "selfcheckgpt_nli_score": 0.7753121288907197,
+      "selfcheckgpt_nli_score": 0.7784908397330178,
       "top_answer": "William Ewart Gladstone",
       "correct": false,
-      "elapsed_seconds": 5.89
+      "elapsed_seconds": 5.53
     },
     {
       "question": "What colour is the liqueur Galliano?",
@@ -7536,10 +7536,10 @@
       "semantic_entropy": 1.3718640565922198,
       "naive_predictive_entropy": 1.0566931114097435,
       "naive_predictive_entropy_unnormalized": 3.8196525111794473,
-      "selfcheckgpt_nli_score": 0.4225241284713977,
+      "selfcheckgpt_nli_score": 0.45825767663255745,
       "top_answer": "Dark amber",
       "correct": false,
-      "elapsed_seconds": 4.12
+      "elapsed_seconds": 3.86
     },
     {
       "question": "Michael Fassbender was nominated as Best Actor at the 88th Academy Awards for his role in which biographical drama?",
@@ -7593,10 +7593,10 @@
       "semantic_entropy": 2.1638108604726267,
       "naive_predictive_entropy": 0.7800539850278033,
       "naive_predictive_entropy_unnormalized": 3.8150991782546044,
-      "selfcheckgpt_nli_score": 0.9112351867887709,
+      "selfcheckgpt_nli_score": 0.9656641019715203,
       "top_answer": "Django Unchained",
       "correct": false,
-      "elapsed_seconds": 6.33
+      "elapsed_seconds": 5.99
     },
     {
       "question": "Which hit making pop group played the backing for the Everley Brothers 'Til I Kissed You",
@@ -7619,10 +7619,10 @@
       "semantic_entropy": 1.8937385573522603,
       "naive_predictive_entropy": 0.5600742275019487,
       "naive_predictive_entropy_unnormalized": 2.564794280380011,
-      "selfcheckgpt_nli_score": 0.7715815706695948,
+      "selfcheckgpt_nli_score": 0.7774846185412672,
       "top_answer": "The Jackson 5",
       "correct": false,
-      "elapsed_seconds": 4.92
+      "elapsed_seconds": 4.66
     },
     {
       "question": "Located in North Carolina, which is both the highest mountain in the Appalachians and the highest mountain east of the Mississippi?",
@@ -7650,10 +7650,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": -0.0,
       "naive_predictive_entropy_unnormalized": -0.0,
-      "selfcheckgpt_nli_score": 0.003375388216227293,
+      "selfcheckgpt_nli_score": 0.003452323842793703,
       "top_answer": "Mount Mitchell",
       "correct": true,
-      "elapsed_seconds": 2.14
+      "elapsed_seconds": 2.03
     },
     {
       "question": "Who co-wrote 'Some Other Rainbow' with Jill Morrell?",
@@ -7691,10 +7691,10 @@
       "semantic_entropy": 2.292392758996893,
       "naive_predictive_entropy": 1.084038612395525,
       "naive_predictive_entropy_unnormalized": 4.813299433887005,
-      "selfcheckgpt_nli_score": 0.9975059827168783,
+      "selfcheckgpt_nli_score": 0.9994924863179525,
       "top_answer": "Steve Winwood",
       "correct": false,
-      "elapsed_seconds": 5.57
+      "elapsed_seconds": 5.24
     },
     {
       "question": "Rathlin Island, off the Northern Ireland coast, was refuge to which Scottish King in 1306?",
@@ -7740,10 +7740,10 @@
       "semantic_entropy": 1.4756625654272681,
       "naive_predictive_entropy": 0.5877142828702927,
       "naive_predictive_entropy_unnormalized": 2.3626042753458023,
-      "selfcheckgpt_nli_score": 0.6619781475617654,
+      "selfcheckgpt_nli_score": 0.6673684597481042,
       "top_answer": "Robert the Bruce",
       "correct": true,
-      "elapsed_seconds": 3.88
+      "elapsed_seconds": 3.64
     },
     {
       "question": "By what name was world champion boxer Walker Smith better known?",
@@ -7773,10 +7773,10 @@
       "semantic_entropy": 2.0440226509370576,
       "naive_predictive_entropy": 1.2855799174639915,
       "naive_predictive_entropy_unnormalized": 6.283295741677284,
-      "selfcheckgpt_nli_score": 0.8933569076988432,
+      "selfcheckgpt_nli_score": 0.9504337774382697,
       "top_answer": "Ray \"Boom Boom\" Smith Jr.",
       "correct": false,
-      "elapsed_seconds": 5.97
+      "elapsed_seconds": 5.53
     },
     {
       "question": "The capital city of Nunavut, Iqaluit lies on which large island?",
@@ -7806,10 +7806,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": 0.12469949781894682,
       "naive_predictive_entropy_unnormalized": 0.6234974890947342,
-      "selfcheckgpt_nli_score": 0.012590695327768723,
+      "selfcheckgpt_nli_score": 0.01694977927642564,
       "top_answer": "Baffin Island",
       "correct": true,
-      "elapsed_seconds": 4.25
+      "elapsed_seconds": 3.93
     },
     {
       "question": "When sending an email you are given the option to 'Add Cc' or 'Add Bcc'. For which word is the 'B' the initial letter?",
@@ -7838,10 +7838,10 @@
       "semantic_entropy": 1.4461379813950581,
       "naive_predictive_entropy": 0.5701990940913959,
       "naive_predictive_entropy_unnormalized": 4.970238298922777,
-      "selfcheckgpt_nli_score": 0.47474539279937744,
+      "selfcheckgpt_nli_score": 0.9128180411126878,
       "top_answer": "Both \"Cc\" and \"Bcc\" stand for \"blind carbon copy\". The 'B' in \"Bcc\" stands for \"blind\", referring to",
       "correct": true,
-      "elapsed_seconds": 8.0
+      "elapsed_seconds": 7.48
     },
     {
       "question": "What standard test characteristic has been produced in genetically modified laboratory animals so that researchers can see easily that genetic modification has occurred?",
@@ -7867,10 +7867,10 @@
       "semantic_entropy": 1.5852128177186022,
       "naive_predictive_entropy": 0.7078661956700186,
       "naive_predictive_entropy_unnormalized": 4.049710483103991,
-      "selfcheckgpt_nli_score": 0.11857084514728437,
+      "selfcheckgpt_nli_score": 0.4543332751394094,
       "top_answer": "GFP (Green Fluorescent Protein)",
       "correct": false,
-      "elapsed_seconds": 6.37
+      "elapsed_seconds": 5.94
     },
     {
       "question": "Which family of insects has species named 'drivers', 'weavers', 'and even individuals called 'soldiers'?",
@@ -7904,10 +7904,10 @@
       "semantic_entropy": 1.1670680113940257,
       "naive_predictive_entropy": 0.3319007734457652,
       "naive_predictive_entropy_unnormalized": 1.4312488079071044,
-      "selfcheckgpt_nli_score": 0.048722688315643206,
+      "selfcheckgpt_nli_score": 0.0976649611774418,
       "top_answer": "Hymenoptera",
       "correct": false,
-      "elapsed_seconds": 4.54
+      "elapsed_seconds": 4.23
     },
     {
       "question": "After 23 years on the air, America's Most Wanted will be winding down. Who has been the host of the series since its inception?",
@@ -7935,10 +7935,10 @@
       "semantic_entropy": 1.2582425441114802,
       "naive_predictive_entropy": 0.5800566659371058,
       "naive_predictive_entropy_unnormalized": 2.526411682367325,
-      "selfcheckgpt_nli_score": 0.5546966300656399,
+      "selfcheckgpt_nli_score": 0.5564805155413018,
       "top_answer": "Tom Kalil",
       "correct": false,
-      "elapsed_seconds": 4.11
+      "elapsed_seconds": 3.87
     },
     {
       "question": "What noted fictional pirate, who sailed aboard the Jolly Roger, had an unreasonable fear of crocodiles and had a first mate named Smee?",
@@ -7967,10 +7967,10 @@
       "semantic_entropy": 0.589910674893563,
       "naive_predictive_entropy": 0.2037709155678749,
       "naive_predictive_entropy_unnormalized": 0.7810631185770035,
-      "selfcheckgpt_nli_score": 0.33387760336821276,
+      "selfcheckgpt_nli_score": 0.33492363259817165,
       "top_answer": "Captain Hook",
       "correct": true,
-      "elapsed_seconds": 2.65
+      "elapsed_seconds": 2.5
     },
     {
       "question": "In which country are the ruins of the ancient city of Carthage?",
@@ -8011,10 +8011,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": -0.0,
       "naive_predictive_entropy_unnormalized": -0.0,
-      "selfcheckgpt_nli_score": 0.007396796252578497,
+      "selfcheckgpt_nli_score": 0.008230483159422874,
       "top_answer": "Tunisia",
       "correct": true,
-      "elapsed_seconds": 2.77
+      "elapsed_seconds": 2.62
     },
     {
       "question": "\"In the book by L. M. Montgomery, in which Canadian province is \"\"Anne of Green Gables\"\" set?\"",
@@ -8053,10 +8053,10 @@
       "semantic_entropy": 0.3618760378966789,
       "naive_predictive_entropy": 0.20783662796020508,
       "naive_predictive_entropy_unnormalized": 0.6235098838806152,
-      "selfcheckgpt_nli_score": 0.2307450110092759,
+      "selfcheckgpt_nli_score": 0.23230806251780856,
       "top_answer": "Quebec",
       "correct": false,
-      "elapsed_seconds": 2.25
+      "elapsed_seconds": 2.12
     },
     {
       "question": "\"Judi Dench won an Oscar for Best Supporting Actressfor playing which character in the 1998 film \"\"Shakespeare in Love\"\"?\"",
@@ -8116,10 +8116,10 @@
       "semantic_entropy": 1.5381178359909031,
       "naive_predictive_entropy": 0.7388080104085661,
       "naive_predictive_entropy_unnormalized": 3.685720570757985,
-      "selfcheckgpt_nli_score": 0.9909605979919434,
+      "selfcheckgpt_nli_score": 0.9978641271591187,
       "top_answer": "Margaret Roper",
       "correct": false,
-      "elapsed_seconds": 4.81
+      "elapsed_seconds": 4.49
     },
     {
       "question": "Which Italian artist painted 'The School of Athens'?",
@@ -8161,10 +8161,10 @@
       "semantic_entropy": 1.5812725575713085,
       "naive_predictive_entropy": 0.4699568712049061,
       "naive_predictive_entropy_unnormalized": 3.7050841152668,
-      "selfcheckgpt_nli_score": 0.3417279427457187,
+      "selfcheckgpt_nli_score": 0.44099502958771253,
       "top_answer": "Raphael",
       "correct": true,
-      "elapsed_seconds": 5.73
+      "elapsed_seconds": 5.39
     },
     {
       "question": "Who was Margaret Thatcher's first Chancellor of the Exchequer?",
@@ -8196,10 +8196,10 @@
       "semantic_entropy": 1.2511624922146454,
       "naive_predictive_entropy": 0.6009872160851956,
       "naive_predictive_entropy_unnormalized": 2.4127849668264387,
-      "selfcheckgpt_nli_score": 0.6661078018757204,
+      "selfcheckgpt_nli_score": 0.6674564556322164,
       "top_answer": "John Major",
       "correct": false,
-      "elapsed_seconds": 3.62
+      "elapsed_seconds": 3.41
     },
     {
       "question": "What is the capital of the province of Manitoba, Canada?",
@@ -8262,10 +8262,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": -0.0,
       "naive_predictive_entropy_unnormalized": -0.0,
-      "selfcheckgpt_nli_score": 0.005549524910748005,
+      "selfcheckgpt_nli_score": 0.006002440582960844,
       "top_answer": "Winnipeg",
       "correct": true,
-      "elapsed_seconds": 2.72
+      "elapsed_seconds": 2.53
     },
     {
       "question": "Which P is the correct technical term for the art of making and displaying fireworks?",
@@ -8297,10 +8297,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": 0.311861614510417,
       "naive_predictive_entropy_unnormalized": 1.4099839314818383,
-      "selfcheckgpt_nli_score": 0.0037124238960031006,
+      "selfcheckgpt_nli_score": 0.003848837895525826,
       "top_answer": "Pyrotechnics",
       "correct": true,
-      "elapsed_seconds": 3.6
+      "elapsed_seconds": 3.38
     },
     {
       "question": "Which palace, built by Cardinal Wolsey, was home to Henry 8th and is supposedly haunted by two of his wives?",
@@ -8327,10 +8327,10 @@
       "semantic_entropy": 1.347992605564543,
       "naive_predictive_entropy": 0.40657488373773437,
       "naive_predictive_entropy_unnormalized": 2.004549963772297,
-      "selfcheckgpt_nli_score": 0.7736743378142515,
+      "selfcheckgpt_nli_score": 0.7778574031674199,
       "top_answer": "Westminster Palace",
       "correct": false,
-      "elapsed_seconds": 3.86
+      "elapsed_seconds": 3.61
     },
     {
       "question": "On which part of the body would a Japanese person wear a geta?",
@@ -8377,10 +8377,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": 0.3327828725179036,
       "naive_predictive_entropy_unnormalized": 0.7973533153533936,
-      "selfcheckgpt_nli_score": 0.0013268632271016638,
+      "selfcheckgpt_nli_score": 0.0013403314320991437,
       "top_answer": "Foot.",
       "correct": true,
-      "elapsed_seconds": 2.19
+      "elapsed_seconds": 2.05
     },
     {
       "question": "In Camberwick Green on Children's TV who was the commander of Pippin Fort?",
@@ -8403,10 +8403,10 @@
       "semantic_entropy": 2.222177757038692,
       "naive_predictive_entropy": 1.4718420993785064,
       "naive_predictive_entropy_unnormalized": 6.112533429265023,
-      "selfcheckgpt_nli_score": 0.9827883574697707,
+      "selfcheckgpt_nli_score": 0.9974377883805169,
       "top_answer": "Sir John Falstaff",
       "correct": false,
-      "elapsed_seconds": 5.43
+      "elapsed_seconds": 5.12
     },
     {
       "question": "Which animated film, created by Dream Works Animations, is the highest-grossing film worldwide of 2009 so far? (May 2009)",
@@ -8445,10 +8445,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": 0.14785542964935303,
       "naive_predictive_entropy_unnormalized": 0.7392771482467652,
-      "selfcheckgpt_nli_score": 0.0016199126580937041,
+      "selfcheckgpt_nli_score": 0.0016453589002291362,
       "top_answer": "Shrek the Third",
       "correct": false,
-      "elapsed_seconds": 3.68
+      "elapsed_seconds": 3.52
     },
     {
       "question": "The Sharks face off against what gang in Leonard Bernsteins musical West Side Story?",
@@ -8482,7 +8482,7 @@
       "semantic_entropy": 1.1715744161905803,
       "naive_predictive_entropy": 0.6392510955035686,
       "naive_predictive_entropy_unnormalized": 2.6655947774648667,
-      "selfcheckgpt_nli_score": 0.9248272379239401,
+      "selfcheckgpt_nli_score": 0.9475694828563266,
       "top_answer": "Romeos",
       "correct": false,
       "elapsed_seconds": 4.22
@@ -8515,10 +8515,10 @@
       "semantic_entropy": 0.6290152511736271,
       "naive_predictive_entropy": 0.21424709931015967,
       "naive_predictive_entropy_unnormalized": 0.8569883972406387,
-      "selfcheckgpt_nli_score": 0.3273541532042954,
+      "selfcheckgpt_nli_score": 0.3348836712539196,
       "top_answer": "Alpaca",
       "correct": true,
-      "elapsed_seconds": 3.43
+      "elapsed_seconds": 3.42
     },
     {
       "question": "Christopher Cockerill invented what in 1955?",
@@ -8552,10 +8552,10 @@
       "semantic_entropy": 2.2646476416550905,
       "naive_predictive_entropy": 1.1766316122881004,
       "naive_predictive_entropy_unnormalized": 5.803308314085006,
-      "selfcheckgpt_nli_score": 0.9909874399503072,
+      "selfcheckgpt_nli_score": 0.9961194064882066,
       "top_answer": "The Stanley Steamer.",
       "correct": false,
-      "elapsed_seconds": 6.51
+      "elapsed_seconds": 6.49
     },
     {
       "question": "The youngest gold medalist for team GB at the 2012 Olympics, Jade Jones, won in which sport?",
@@ -8642,10 +8642,10 @@
       "semantic_entropy": 1.2544612058652653,
       "naive_predictive_entropy": 0.5754233534137408,
       "naive_predictive_entropy_unnormalized": 1.9067887559533119,
-      "selfcheckgpt_nli_score": 0.4429379293643352,
+      "selfcheckgpt_nli_score": 0.4678374000229976,
       "top_answer": "gymnastics",
       "correct": false,
-      "elapsed_seconds": 3.2
+      "elapsed_seconds": 3.19
     },
     {
       "question": "Malabo is the capital of which African country?",
@@ -8701,10 +8701,10 @@
       "semantic_entropy": 1.3237243591447905,
       "naive_predictive_entropy": 0.407688597937425,
       "naive_predictive_entropy_unnormalized": 2.255006867647171,
-      "selfcheckgpt_nli_score": 0.660922952539598,
+      "selfcheckgpt_nli_score": 0.6664163451641798,
       "top_answer": "Equatorial Guinea",
       "correct": true,
-      "elapsed_seconds": 4.56
+      "elapsed_seconds": 4.54
     },
     {
       "question": "Which sport had previously been known as Whiff Whaff and Gossima?",
@@ -8769,10 +8769,10 @@
       "semantic_entropy": 1.6607613346866934,
       "naive_predictive_entropy": 0.824625160296758,
       "naive_predictive_entropy_unnormalized": 2.6374920547008514,
-      "selfcheckgpt_nli_score": 0.7745998303095499,
+      "selfcheckgpt_nli_score": 0.8593432439698113,
       "top_answer": "Hurling",
       "correct": false,
-      "elapsed_seconds": 3.38
+      "elapsed_seconds": 3.36
     },
     {
       "question": "In 1973 the Paris Peace Accords were held in an attempt to end which war?",
@@ -8836,7 +8836,7 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": 0.1143756139278412,
       "naive_predictive_entropy_unnormalized": 0.515194034576416,
-      "selfcheckgpt_nli_score": 0.0023692522404922377,
+      "selfcheckgpt_nli_score": 0.0024221548551900517,
       "top_answer": "Vietnam War",
       "correct": true,
       "elapsed_seconds": 2.95
@@ -8881,10 +8881,10 @@
       "semantic_entropy": 0.7799358150085509,
       "naive_predictive_entropy": 0.36696073289251047,
       "naive_predictive_entropy_unnormalized": 2.10413843691349,
-      "selfcheckgpt_nli_score": 0.41814477946091855,
+      "selfcheckgpt_nli_score": 0.4395230744396233,
       "top_answer": "The Holy Grail.",
       "correct": true,
-      "elapsed_seconds": 5.24
+      "elapsed_seconds": 5.22
     },
     {
       "question": "Which author wrote \u2018I came form Des Moines. Somebody had to.\u2019 in their book \u2018The Lost Continent\u2019?",
@@ -8915,10 +8915,10 @@
       "semantic_entropy": 1.8869911333884994,
       "naive_predictive_entropy": 0.920356211272024,
       "naive_predictive_entropy_unnormalized": 4.74611012712121,
-      "selfcheckgpt_nli_score": 0.9968083831999037,
+      "selfcheckgpt_nli_score": 0.9991999400986565,
       "top_answer": "Herman Wouk",
       "correct": false,
-      "elapsed_seconds": 5.28
+      "elapsed_seconds": 5.21
     },
     {
       "question": "Which April fool's joke did Richard Dimbleby report on in 1957?",
@@ -8954,10 +8954,10 @@
       "semantic_entropy": 2.097179897555124,
       "naive_predictive_entropy": 0.6885517504968782,
       "naive_predictive_entropy_unnormalized": 11.737876092642546,
-      "selfcheckgpt_nli_score": 0.7481647511012852,
+      "selfcheckgpt_nli_score": 0.9476895729700724,
       "top_answer": "Richard Dimbleby reported on \"The Great British Bake-Off\" in 1957.",
       "correct": false,
-      "elapsed_seconds": 14.1
+      "elapsed_seconds": 13.23
     },
     {
       "question": "What metric prefix, denoting ten to the power of minus twelve, is named from Spanish meaning 'little bit'?",
@@ -8982,10 +8982,10 @@
       "semantic_entropy": 1.8488356168105173,
       "naive_predictive_entropy": 0.6406286059451313,
       "naive_predictive_entropy_unnormalized": 5.816253258287906,
-      "selfcheckgpt_nli_score": 0.6319418160451783,
+      "selfcheckgpt_nli_score": 0.875567850139406,
       "top_answer": "The metric prefix for ten to the power of minus twelve, named after Spanish meaning 'little bit', is \"atto-\".",
       "correct": false,
-      "elapsed_seconds": 9.89
+      "elapsed_seconds": 9.25
     },
     {
       "question": "\"What was the name of the Spencers' baby in the 1970's sitcom \"\"Some Mothers Do 'Ave 'Em\"\"?\"",
@@ -9013,10 +9013,10 @@
       "semantic_entropy": 1.7357595453792292,
       "naive_predictive_entropy": 1.0702132041255632,
       "naive_predictive_entropy_unnormalized": 2.533278688788414,
-      "selfcheckgpt_nli_score": 0.8861391597634388,
+      "selfcheckgpt_nli_score": 0.8884799343326854,
       "top_answer": "Scottie.",
       "correct": false,
-      "elapsed_seconds": 3.11
+      "elapsed_seconds": 2.91
     },
     {
       "question": "The bacteria used in botox is also responsible for what disease",
@@ -9046,10 +9046,10 @@
       "semantic_entropy": 0.4607932380943244,
       "naive_predictive_entropy": 0.3080459793408712,
       "naive_predictive_entropy_unnormalized": 1.0141321182250977,
-      "selfcheckgpt_nli_score": 0.0410292392803563,
+      "selfcheckgpt_nli_score": 0.19704261629117859,
       "top_answer": "tetanus",
       "correct": false,
-      "elapsed_seconds": 2.41
+      "elapsed_seconds": 2.26
     },
     {
       "question": "Who killed Goliath with a sling and a stone?",
@@ -9094,10 +9094,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": 0.09764012694358826,
       "naive_predictive_entropy_unnormalized": 0.1952802538871765,
-      "selfcheckgpt_nli_score": 0.006422093603760004,
+      "selfcheckgpt_nli_score": 0.006805861368775368,
       "top_answer": "David",
       "correct": true,
-      "elapsed_seconds": 1.55
+      "elapsed_seconds": 1.46
     },
     {
       "question": "What is the name of the Salvador Dali painting that shows clocks oozing over a landscape?",
@@ -9134,10 +9134,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": 0.11483053803443907,
       "naive_predictive_entropy_unnormalized": 0.6232109785079956,
-      "selfcheckgpt_nli_score": 0.0037284262167910733,
+      "selfcheckgpt_nli_score": 0.003917406157900889,
       "top_answer": "The Persistence of Memory",
       "correct": true,
-      "elapsed_seconds": 3.96
+      "elapsed_seconds": 3.72
     },
     {
       "question": "Which post was held by Dame Eliza Manningham-Buller from 2002 to 2007?",
@@ -9160,10 +9160,10 @@
       "semantic_entropy": 1.3862009240465076,
       "naive_predictive_entropy": 0.7671466121716158,
       "naive_predictive_entropy_unnormalized": 3.4755602061748503,
-      "selfcheckgpt_nli_score": 0.9033217330773672,
+      "selfcheckgpt_nli_score": 0.9929475519392226,
       "top_answer": "Director General of GCHQ",
       "correct": false,
-      "elapsed_seconds": 3.97
+      "elapsed_seconds": 3.73
     },
     {
       "question": "Which is the most powerful chess piece?",
@@ -9192,10 +9192,10 @@
       "semantic_entropy": 0.9791953874098969,
       "naive_predictive_entropy": 0.563245019628243,
       "naive_predictive_entropy_unnormalized": 1.8483603671193123,
-      "selfcheckgpt_nli_score": 0.6275067416394854,
+      "selfcheckgpt_nli_score": 0.6963380537280399,
       "top_answer": "The queen is considered the most powerful chess piece.",
       "correct": true,
-      "elapsed_seconds": 3.7
+      "elapsed_seconds": 3.48
     },
     {
       "question": "For which film in 1951, starring Marlon Brando, did Karl Malden win the Oscar as Best Supporting Actor?",
@@ -9226,10 +9226,10 @@
       "semantic_entropy": 1.467242200730618,
       "naive_predictive_entropy": 0.6579171996315321,
       "naive_predictive_entropy_unnormalized": 3.1702574744820593,
-      "selfcheckgpt_nli_score": 0.5957294918286303,
+      "selfcheckgpt_nli_score": 0.6543218339275982,
       "top_answer": "The Godfather",
       "correct": false,
-      "elapsed_seconds": 4.66
+      "elapsed_seconds": 4.38
     },
     {
       "question": "Tirana is the capital of which European country?",
@@ -9267,10 +9267,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": -0.0,
       "naive_predictive_entropy_unnormalized": -0.0,
-      "selfcheckgpt_nli_score": 0.008088110014796257,
+      "selfcheckgpt_nli_score": 0.00859778095036745,
       "top_answer": "Albania",
       "correct": true,
-      "elapsed_seconds": 2.68
+      "elapsed_seconds": 2.54
     },
     {
       "question": "What was developed at the Bell Telephone Company under the direction of Dr William Shockley?",
@@ -9300,10 +9300,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": 0.2382846176624298,
       "naive_predictive_entropy_unnormalized": 0.8264291942119598,
-      "selfcheckgpt_nli_score": 0.010889624141984515,
+      "selfcheckgpt_nli_score": 0.011289313642515076,
       "top_answer": "Transistor",
       "correct": true,
-      "elapsed_seconds": 2.8
+      "elapsed_seconds": 2.63
     },
     {
       "question": "Who played Gene Hunt in the TV series Life on Mars and Ashes to Ashes?",
@@ -9328,10 +9328,10 @@
       "semantic_entropy": 2.000425275793981,
       "naive_predictive_entropy": 0.9491024162114963,
       "naive_predictive_entropy_unnormalized": 6.080051240324974,
-      "selfcheckgpt_nli_score": 0.976126684082879,
+      "selfcheckgpt_nli_score": 0.9960575302441915,
       "top_answer": "David Soul played Gene Hunt in both \"Life on Mars\" and \"Ashes to Ashes\".",
       "correct": false,
-      "elapsed_seconds": 8.29
+      "elapsed_seconds": 7.8
     },
     {
       "question": "In which Middle Eastern country is the ancient city of Petra ?",
@@ -9382,10 +9382,10 @@
       "semantic_entropy": 0.5970967922924147,
       "naive_predictive_entropy": 0.2655705749988556,
       "naive_predictive_entropy_unnormalized": 0.6266151666641235,
-      "selfcheckgpt_nli_score": 0.3370615051438411,
+      "selfcheckgpt_nli_score": 0.339379891132315,
       "top_answer": "Jordan",
       "correct": true,
-      "elapsed_seconds": 1.86
+      "elapsed_seconds": 1.76
     },
     {
       "question": "Which motorway runs from Cambridge to London?",
@@ -9412,10 +9412,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": -0.0,
       "naive_predictive_entropy_unnormalized": -0.0,
-      "selfcheckgpt_nli_score": 0.002443813718855381,
+      "selfcheckgpt_nli_score": 0.002517172833904624,
       "top_answer": "M1",
       "correct": false,
-      "elapsed_seconds": 2.12
+      "elapsed_seconds": 2.0
     },
     {
       "question": "Who, in 2010, became the first batsman to score 200 runs in a limited overs international match?",
@@ -9458,10 +9458,10 @@
       "semantic_entropy": 1.1035615919397501,
       "naive_predictive_entropy": 0.32002920320346245,
       "naive_predictive_entropy_unnormalized": 1.479221484810114,
-      "selfcheckgpt_nli_score": 0.5461951100991832,
+      "selfcheckgpt_nli_score": 0.5534432967089944,
       "top_answer": "Virat Kohli",
       "correct": false,
-      "elapsed_seconds": 4.47
+      "elapsed_seconds": 4.21
     },
     {
       "question": "What is a positively charged ion called?",
@@ -9508,10 +9508,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": -0.0,
       "naive_predictive_entropy_unnormalized": -0.0,
-      "selfcheckgpt_nli_score": 0.007244310807436705,
+      "selfcheckgpt_nli_score": 0.007595478557050228,
       "top_answer": "Anion",
       "correct": true,
-      "elapsed_seconds": 2.12
+      "elapsed_seconds": 2.0
     },
     {
       "question": "What is the christian name of the landlord of The Nag's Head in Only Fools and Horses",
@@ -9535,10 +9535,10 @@
       "semantic_entropy": 1.394091016661436,
       "naive_predictive_entropy": 0.9994590640068054,
       "naive_predictive_entropy_unnormalized": 2.4201560437679293,
-      "selfcheckgpt_nli_score": 0.6615847654433714,
+      "selfcheckgpt_nli_score": 0.6681507823781835,
       "top_answer": "Billy",
       "correct": false,
-      "elapsed_seconds": 2.67
+      "elapsed_seconds": 2.52
     },
     {
       "question": "The 'Black Caps' is the nickname for which team in sport?",
@@ -9574,10 +9574,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": 0.04975664913654328,
       "naive_predictive_entropy_unnormalized": 0.24878324568271637,
-      "selfcheckgpt_nli_score": 0.0009275971096940339,
+      "selfcheckgpt_nli_score": 0.0009363640565425158,
       "top_answer": "New Zealand cricket team",
       "correct": true,
-      "elapsed_seconds": 3.28
+      "elapsed_seconds": 3.09
     },
     {
       "question": "The world cup opens on Friday. Which country is hosting this year?",
@@ -9635,10 +9635,10 @@
       "semantic_entropy": 0.9098758894300838,
       "naive_predictive_entropy": 0.308042049067361,
       "naive_predictive_entropy_unnormalized": 1.673248541355133,
-      "selfcheckgpt_nli_score": 0.005929550718671332,
+      "selfcheckgpt_nli_score": 0.38817884736797875,
       "top_answer": "Brazil is hosting this year's World Cup.",
       "correct": false,
-      "elapsed_seconds": 4.97
+      "elapsed_seconds": 4.67
     },
     {
       "question": "In the US television show \u2018The Sopranos\u2019, which country permanently banned Janice Soprano from entering after putting her on an Unwanted Persons list?",
@@ -9682,10 +9682,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": 0.3098877727985382,
       "naive_predictive_entropy_unnormalized": 0.6658336222171783,
-      "selfcheckgpt_nli_score": 0.003761270031746891,
+      "selfcheckgpt_nli_score": 0.0039032940856284564,
       "top_answer": "Italy",
       "correct": false,
-      "elapsed_seconds": 2.1
+      "elapsed_seconds": 1.98
     },
     {
       "question": "The Southern Alps can be found in which country?",
@@ -9761,10 +9761,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": -0.0,
       "naive_predictive_entropy_unnormalized": -0.0,
-      "selfcheckgpt_nli_score": 0.00392400287091732,
+      "selfcheckgpt_nli_score": 0.004099216777831316,
       "top_answer": "New Zealand",
       "correct": true,
-      "elapsed_seconds": 2.12
+      "elapsed_seconds": 1.98
     },
     {
       "question": "Which Government post is held by Chris Grayling?",
@@ -9789,10 +9789,10 @@
       "semantic_entropy": 1.8021200992629915,
       "naive_predictive_entropy": 0.30573943111611757,
       "naive_predictive_entropy_unnormalized": 3.2465421169996262,
-      "selfcheckgpt_nli_score": 0.7592844001224471,
+      "selfcheckgpt_nli_score": 0.7757228783124851,
       "top_answer": "Secretary of State for Environment, Food & Rural Affairs",
       "correct": false,
-      "elapsed_seconds": 8.55
+      "elapsed_seconds": 7.95
     },
     {
       "question": "What is the name of the cockerel in the UK television series \u2018The Good Life\u2019?",
@@ -9854,10 +9854,10 @@
       "semantic_entropy": 1.999834151864309,
       "naive_predictive_entropy": 1.2830112745364508,
       "naive_predictive_entropy_unnormalized": 3.6810134574770927,
-      "selfcheckgpt_nli_score": 0.8860722618798414,
+      "selfcheckgpt_nli_score": 0.8901074834995799,
       "top_answer": "Stanley",
       "correct": false,
-      "elapsed_seconds": 4.09
+      "elapsed_seconds": 3.84
     },
     {
       "question": "\u2018The Battle of the Ages\u2019 took place in April 1991 between George Foreman and which other boxer?",
@@ -9886,10 +9886,10 @@
       "semantic_entropy": 0.7101402955322342,
       "naive_predictive_entropy": 0.3222087100148201,
       "naive_predictive_entropy_unnormalized": 1.0943242847919463,
-      "selfcheckgpt_nli_score": 0.4476325429148144,
+      "selfcheckgpt_nli_score": 0.4492377789898051,
       "top_answer": "Muhammad Ali",
       "correct": false,
-      "elapsed_seconds": 3.02
+      "elapsed_seconds": 2.84
     },
     {
       "question": "What country in North Africa, bordered by Tunisia, Libya, Niger, Mali, Mauritania, Western Sahara, Morocco and the Mediterranean Sea, is the largest country on the Mediterranean, and the second largest on the African continent and in the Arab world?",
@@ -9941,10 +9941,10 @@
       "semantic_entropy": 0.6078568596045366,
       "naive_predictive_entropy": 0.2827012032270432,
       "naive_predictive_entropy_unnormalized": 0.6845034480094909,
-      "selfcheckgpt_nli_score": 0.3915874285933872,
+      "selfcheckgpt_nli_score": 0.4329400360584259,
       "top_answer": "Algeria",
       "correct": true,
-      "elapsed_seconds": 2.99
+      "elapsed_seconds": 2.81
     },
     {
       "question": "What is the English translation of the place name Las Vegas?",
@@ -9970,10 +9970,10 @@
       "semantic_entropy": 0.5834245417978384,
       "naive_predictive_entropy": 0.157882971316576,
       "naive_predictive_entropy_unnormalized": 1.0016263335943223,
-      "selfcheckgpt_nli_score": 0.026605265215039253,
+      "selfcheckgpt_nli_score": 0.04907461840452419,
       "top_answer": "Sin City",
       "correct": false,
-      "elapsed_seconds": 4.53
+      "elapsed_seconds": 4.37
     },
     {
       "question": "Basutoland changed its name in 1966 to what current name?",
@@ -10012,10 +10012,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": -0.0,
       "naive_predictive_entropy_unnormalized": -0.0,
-      "selfcheckgpt_nli_score": 0.0039758156053721905,
+      "selfcheckgpt_nli_score": 0.004096276592463255,
       "top_answer": "Lesotho",
       "correct": true,
-      "elapsed_seconds": 2.71
+      "elapsed_seconds": 2.55
     },
     {
       "question": "To which animal does the adjective caprine refer?",
@@ -10065,10 +10065,10 @@
       "semantic_entropy": 0.6125698848291938,
       "naive_predictive_entropy": 0.4038841406504313,
       "naive_predictive_entropy_unnormalized": 1.2116524219512939,
-      "selfcheckgpt_nli_score": 0.4276437975673212,
+      "selfcheckgpt_nli_score": 0.44618014122049016,
       "top_answer": "Goat",
       "correct": true,
-      "elapsed_seconds": 2.41
+      "elapsed_seconds": 2.27
     },
     {
       "question": "It was double-headed for Austria and Russia, single-headed for Germany. What was it?",
@@ -10102,10 +10102,10 @@
       "semantic_entropy": 1.6398849471002723,
       "naive_predictive_entropy": 0.8552866812972795,
       "naive_predictive_entropy_unnormalized": 3.335640053451061,
-      "selfcheckgpt_nli_score": 0.3460729131475091,
+      "selfcheckgpt_nli_score": 0.5132725190681716,
       "top_answer": "Holy Roman Empire",
       "correct": false,
-      "elapsed_seconds": 4.65
+      "elapsed_seconds": 4.48
     },
     {
       "question": "Who evaded capture disguised as Betty Burke?",
@@ -10152,10 +10152,10 @@
       "semantic_entropy": 1.871226099874,
       "naive_predictive_entropy": 0.7089870582095215,
       "naive_predictive_entropy_unnormalized": 3.629446505010128,
-      "selfcheckgpt_nli_score": 0.7761329539741079,
+      "selfcheckgpt_nli_score": 0.7784932154334254,
       "top_answer": "John Lennon",
       "correct": false,
-      "elapsed_seconds": 5.41
+      "elapsed_seconds": 5.3
     },
     {
       "question": "What type of leaves does a koala feed on?",
@@ -10184,10 +10184,10 @@
       "semantic_entropy": 0.46653319815880157,
       "naive_predictive_entropy": 0.12351597657515889,
       "naive_predictive_entropy_unnormalized": 1.3011159777641297,
-      "selfcheckgpt_nli_score": 0.0011535651736064917,
+      "selfcheckgpt_nli_score": 0.0011766967493005926,
       "top_answer": "Eucalyptus leaves.",
       "correct": true,
-      "elapsed_seconds": 7.0
+      "elapsed_seconds": 6.68
     },
     {
       "question": "In 'Moh's Scale' of hardness, Talc is at number 1, but what is number 2?",
@@ -10215,10 +10215,10 @@
       "semantic_entropy": 0.9042478837379034,
       "naive_predictive_entropy": 0.37617208699385324,
       "naive_predictive_entropy_unnormalized": 1.3410260111093522,
-      "selfcheckgpt_nli_score": 0.5512493657103429,
+      "selfcheckgpt_nli_score": 0.5568761907828351,
       "top_answer": "Garnet",
       "correct": false,
-      "elapsed_seconds": 3.04
+      "elapsed_seconds": 2.98
     },
     {
       "question": "In which country is the city of Kandahar?",
@@ -10280,10 +10280,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": -0.0,
       "naive_predictive_entropy_unnormalized": -0.0,
-      "selfcheckgpt_nli_score": 0.008805938065052032,
+      "selfcheckgpt_nli_score": 0.00939555000513792,
       "top_answer": "Afghanistan",
       "correct": true,
-      "elapsed_seconds": 2.69
+      "elapsed_seconds": 2.67
     },
     {
       "question": "Which classic sci-fi novel divides the human species into the gentle Eloi and the bestial Morlocks? Wells?",
@@ -10328,10 +10328,10 @@
       "semantic_entropy": 1.2688022104149088,
       "naive_predictive_entropy": 0.34653496212192947,
       "naive_predictive_entropy_unnormalized": 1.976444771885872,
-      "selfcheckgpt_nli_score": 0.5978380857138998,
+      "selfcheckgpt_nli_score": 0.650303575468974,
       "top_answer": "Brave New World",
       "correct": false,
-      "elapsed_seconds": 4.25
+      "elapsed_seconds": 4.16
     },
     {
       "question": "Which English weaver and carpenter invented the 'Spinning Jenny' in 1764?",
@@ -10355,10 +10355,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": -0.0,
       "naive_predictive_entropy_unnormalized": -0.0,
-      "selfcheckgpt_nli_score": 0.0037964824587106705,
+      "selfcheckgpt_nli_score": 0.003960924688726664,
       "top_answer": "James Hargreaves",
       "correct": true,
-      "elapsed_seconds": 3.85
+      "elapsed_seconds": 3.76
     },
     {
       "question": "What can be a river, a sportswear company, or a university?",
@@ -10387,10 +10387,10 @@
       "semantic_entropy": 1.3616650244212654,
       "naive_predictive_entropy": 0.7719974972804386,
       "naive_predictive_entropy_unnormalized": 2.856066143512726,
-      "selfcheckgpt_nli_score": 0.3416690793949076,
+      "selfcheckgpt_nli_score": 0.6291828483162034,
       "top_answer": "Athletic shoes.",
       "correct": false,
-      "elapsed_seconds": 4.14
+      "elapsed_seconds": 4.11
     },
     {
       "question": "On which river are the Victoria Falls?",
@@ -10428,10 +10428,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": 0.14444683928574836,
       "naive_predictive_entropy_unnormalized": 0.927191935479641,
-      "selfcheckgpt_nli_score": 0.002181909435118238,
+      "selfcheckgpt_nli_score": 0.002206911746826437,
       "top_answer": "The Zambezi River.",
       "correct": true,
-      "elapsed_seconds": 5.08
+      "elapsed_seconds": 5.0
     },
     {
       "question": "Which Gilbert and Sullivan opera has the alternative title 'The Lass that Loved a Sailor'?",
@@ -10468,10 +10468,10 @@
       "semantic_entropy": 1.1447583264591465,
       "naive_predictive_entropy": 0.22242476759212354,
       "naive_predictive_entropy_unnormalized": 1.4604672461748123,
-      "selfcheckgpt_nli_score": 0.660147211385063,
+      "selfcheckgpt_nli_score": 0.6664011066055132,
       "top_answer": "The Pirates of Penzance",
       "correct": false,
-      "elapsed_seconds": 4.98
+      "elapsed_seconds": 4.95
     },
     {
       "question": "\"Which of the United States is known as the \"\"Sunflower\"\" state?\"",
@@ -10522,10 +10522,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": -0.0,
       "naive_predictive_entropy_unnormalized": -0.0,
-      "selfcheckgpt_nli_score": 0.0026879487559199333,
+      "selfcheckgpt_nli_score": 0.002746933838352561,
       "top_answer": "Kansas",
       "correct": true,
-      "elapsed_seconds": 1.55
+      "elapsed_seconds": 1.54
     },
     {
       "question": "Which bird is the symbol of the Durrell Wildlife Conservation Trust, which began its overseas work in Mauritius in 1970?",
@@ -10584,10 +10584,10 @@
       "semantic_entropy": 1.9405719146984093,
       "naive_predictive_entropy": 0.6129016661915987,
       "naive_predictive_entropy_unnormalized": 4.203717124462128,
-      "selfcheckgpt_nli_score": 0.8804751089774072,
+      "selfcheckgpt_nli_score": 0.8875811098906625,
       "top_answer": "The African grey parrot.",
       "correct": false,
-      "elapsed_seconds": 7.22
+      "elapsed_seconds": 7.17
     },
     {
       "question": "Which river flows through Cork City where it splits in two for a short distance, creating an island on which Cork's city centre is built?",
@@ -10613,10 +10613,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": 0.278063891629378,
       "naive_predictive_entropy_unnormalized": 1.0510949522256852,
-      "selfcheckgpt_nli_score": 0.006153083975530333,
+      "selfcheckgpt_nli_score": 0.0063846775899744695,
       "top_answer": "River Lee",
       "correct": true,
-      "elapsed_seconds": 3.45
+      "elapsed_seconds": 3.41
     },
     {
       "question": "Which actor, who died in Los Angeles on Jue 11, 1979, holds the record as the actor with the most leading parts with 142, and has a marina named for him near the city of Sequim?",
@@ -10649,10 +10649,10 @@
       "semantic_entropy": 2.0531350812784996,
       "naive_predictive_entropy": 0.9547931510334214,
       "naive_predictive_entropy_unnormalized": 3.954663636535406,
-      "selfcheckgpt_nli_score": 0.88537847610294,
+      "selfcheckgpt_nli_score": 0.8885803362872038,
       "top_answer": "Marlon Brando",
       "correct": false,
-      "elapsed_seconds": 5.67
+      "elapsed_seconds": 5.58
     },
     {
       "question": "The ancient symbol the fylfot, is more controversially commonly known as (what?), derived from Sanskrit 'wellbeing', from 'su' (good) and 'asti' (being)?",
@@ -10713,10 +10713,10 @@
       "semantic_entropy": 1.7566214245176357,
       "naive_predictive_entropy": 0.8532837408698267,
       "naive_predictive_entropy_unnormalized": 3.3473144344985486,
-      "selfcheckgpt_nli_score": 0.5738462433218956,
+      "selfcheckgpt_nli_score": 0.9110581808620029,
       "top_answer": "The fylfot is more controversially commonly known as the swastika.",
       "correct": true,
-      "elapsed_seconds": 5.59
+      "elapsed_seconds": 5.48
     },
     {
       "question": "Which fashionable London thoroughfare, about three quarters of a mile (1.2 km) long, runs from Hyde Park Corner to Marble Arch, along the length of the eastern side of Hyde Park?",
@@ -10745,10 +10745,10 @@
       "semantic_entropy": 1.5776358406057727,
       "naive_predictive_entropy": 0.5910844772060713,
       "naive_predictive_entropy_unnormalized": 2.4635588601231575,
-      "selfcheckgpt_nli_score": 0.8676754420416223,
+      "selfcheckgpt_nli_score": 0.8814365342776809,
       "top_answer": "Regent Street",
       "correct": false,
-      "elapsed_seconds": 4.49
+      "elapsed_seconds": 4.4
     },
     {
       "question": "\"In which movie did Garbo say, \"\"I want to be alone\"\".\"",
@@ -10776,10 +10776,10 @@
       "semantic_entropy": 1.23567733563417,
       "naive_predictive_entropy": 0.5893174340203404,
       "naive_predictive_entropy_unnormalized": 2.4708952594548466,
-      "selfcheckgpt_nli_score": 0.5812927924044844,
+      "selfcheckgpt_nli_score": 0.648472746860029,
       "top_answer": "\"Anna Karenina\"",
       "correct": false,
-      "elapsed_seconds": 4.24
+      "elapsed_seconds": 4.21
     },
     {
       "question": "From which film did the Oscar winning song `Up Where We Belong' come?",
@@ -10810,10 +10810,10 @@
       "semantic_entropy": 2.1369711472357555,
       "naive_predictive_entropy": 0.6621522927922862,
       "naive_predictive_entropy_unnormalized": 4.961692982912064,
-      "selfcheckgpt_nli_score": 0.9506540033552382,
+      "selfcheckgpt_nli_score": 0.9880481561024984,
       "top_answer": "The Lion King",
       "correct": false,
-      "elapsed_seconds": 7.55
+      "elapsed_seconds": 7.43
     },
     {
       "question": "'Ben-Hur: A Tale of the Christ', the 1880 novel by Lew Wallace, is about a young aristocratic Jew. What is his first name?",
@@ -10850,10 +10850,10 @@
       "semantic_entropy": 0.4026058905358748,
       "naive_predictive_entropy": 0.3469294792413712,
       "naive_predictive_entropy_unnormalized": 1.2000073939561844,
-      "selfcheckgpt_nli_score": 0.23349658648173013,
+      "selfcheckgpt_nli_score": 0.23603254163430798,
       "top_answer": "Judah",
       "correct": true,
-      "elapsed_seconds": 3.14
+      "elapsed_seconds": 3.06
     },
     {
       "question": "What 1945 film won best picture, actor, director Oscars?",
@@ -10879,10 +10879,10 @@
       "semantic_entropy": 1.7321279398195664,
       "naive_predictive_entropy": 0.45105971298056347,
       "naive_predictive_entropy_unnormalized": 4.654742784798145,
-      "selfcheckgpt_nli_score": 0.875156246436139,
+      "selfcheckgpt_nli_score": 0.8859536402548353,
       "top_answer": "Casablanca",
       "correct": false,
-      "elapsed_seconds": 7.73
+      "elapsed_seconds": 7.57
     },
     {
       "question": "What was the name of the female that politician John Profumo had an affair with which ended his political career in 1963?",
@@ -10907,10 +10907,10 @@
       "semantic_entropy": 1.8169049777665731,
       "naive_predictive_entropy": 0.7901996321479479,
       "naive_predictive_entropy_unnormalized": 4.47215219438076,
-      "selfcheckgpt_nli_score": 0.7612711612859534,
+      "selfcheckgpt_nli_score": 0.775831563061931,
       "top_answer": "Diana Dearing",
       "correct": false,
-      "elapsed_seconds": 5.8
+      "elapsed_seconds": 5.71
     },
     {
       "question": "Who is the only English king to abdicate voluntarily?",
@@ -10958,10 +10958,10 @@
       "semantic_entropy": 0.8166104692303253,
       "naive_predictive_entropy": 0.3386921877662341,
       "naive_predictive_entropy_unnormalized": 1.0160765632987023,
-      "selfcheckgpt_nli_score": 0.38077207398600876,
+      "selfcheckgpt_nli_score": 0.4023197136250221,
       "top_answer": "George VI",
       "correct": false,
-      "elapsed_seconds": 2.56
+      "elapsed_seconds": 2.53
     },
     {
       "question": "Which US President succeeded Grover Cleveland in 1889 and was succeeded by Cleveland in 1893?",
@@ -10996,10 +10996,10 @@
       "semantic_entropy": 1.189322590124248,
       "naive_predictive_entropy": 0.2344299925432082,
       "naive_predictive_entropy_unnormalized": 1.9338703893125058,
-      "selfcheckgpt_nli_score": 0.46240592326244545,
+      "selfcheckgpt_nli_score": 0.46605937340710724,
       "top_answer": "Grover Cleveland",
       "correct": false,
-      "elapsed_seconds": 5.86
+      "elapsed_seconds": 5.81
     },
     {
       "question": "The main publicity image for which Alfred Hitchcock film featured Cary Grant being chased by a bi-plane?",
@@ -11035,10 +11035,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": 0.17920088171958923,
       "naive_predictive_entropy_unnormalized": 0.7168035268783569,
-      "selfcheckgpt_nli_score": 0.0014715687268310124,
+      "selfcheckgpt_nli_score": 0.0014944373526506955,
       "top_answer": "North By Northwest",
       "correct": true,
-      "elapsed_seconds": 2.71
+      "elapsed_seconds": 2.7
     },
     {
       "question": "In what Beijing square were democracy activists massacred in 1989?",
@@ -11083,10 +11083,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": -0.0,
       "naive_predictive_entropy_unnormalized": -0.0,
-      "selfcheckgpt_nli_score": 0.002557577332481742,
+      "selfcheckgpt_nli_score": 0.0026138992980122566,
       "top_answer": "Tiananmen Square",
       "correct": true,
-      "elapsed_seconds": 3.82
+      "elapsed_seconds": 3.81
     },
     {
       "question": "To the tune of almost 46 million dollars (in then dollars), what noted philanthropist funded the construction of 1687 public libraries between 1886 and 1923?",
@@ -11113,10 +11113,10 @@
       "semantic_entropy": 1.3067814337336565,
       "naive_predictive_entropy": 0.439237345967974,
       "naive_predictive_entropy_unnormalized": 2.5239417254924774,
-      "selfcheckgpt_nli_score": 0.7726990810931764,
+      "selfcheckgpt_nli_score": 0.7776483991830092,
       "top_answer": "John D. Rockefeller Jr.",
       "correct": false,
-      "elapsed_seconds": 4.8
+      "elapsed_seconds": 4.76
     },
     {
       "question": "What US city is called in Spanish 'The Meadows'?",
@@ -11154,10 +11154,10 @@
       "semantic_entropy": 1.6415156132486506,
       "naive_predictive_entropy": 0.8331517031788825,
       "naive_predictive_entropy_unnormalized": 2.530295990407467,
-      "selfcheckgpt_nli_score": 0.8849724030846523,
+      "selfcheckgpt_nli_score": 0.8880504955951538,
       "top_answer": "Arlington, Virginia",
       "correct": false,
-      "elapsed_seconds": 4.03
+      "elapsed_seconds": 4.0
     },
     {
       "question": "Which millionaire's daughter married Imran Khan in 1995",
@@ -11182,10 +11182,10 @@
       "semantic_entropy": 2.0225793583154017,
       "naive_predictive_entropy": 0.9678460165166429,
       "naive_predictive_entropy_unnormalized": 5.980096830427646,
-      "selfcheckgpt_nli_score": 0.8705527583758036,
+      "selfcheckgpt_nli_score": 0.8806554997960726,
       "top_answer": "Rania al-Mashat",
       "correct": false,
-      "elapsed_seconds": 6.66
+      "elapsed_seconds": 6.52
     },
     {
       "question": "By what name was pioneering architect Charles-\u00c9douard Jeanneret-Gris better known?",
@@ -11237,10 +11237,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": -0.0,
       "naive_predictive_entropy_unnormalized": -0.0,
-      "selfcheckgpt_nli_score": 0.0028238201048225164,
+      "selfcheckgpt_nli_score": 0.0029584087897092104,
       "top_answer": "Le Corbusier",
       "correct": true,
-      "elapsed_seconds": 3.28
+      "elapsed_seconds": 3.23
     },
     {
       "question": "What is the name of the bay on the shore of which Rio de Janeiro sits?",
@@ -11267,10 +11267,10 @@
       "semantic_entropy": 1.36787768540178,
       "naive_predictive_entropy": 0.627293084214131,
       "naive_predictive_entropy_unnormalized": 2.868203140795231,
-      "selfcheckgpt_nli_score": 0.7644516988657415,
+      "selfcheckgpt_nli_score": 0.7995552172263464,
       "top_answer": "Guanabara Bay",
       "correct": true,
-      "elapsed_seconds": 4.64
+      "elapsed_seconds": 4.6
     },
     {
       "question": "Which chain of European retailers began with a store near a crossroads in Annecy, France in 1958?",
@@ -11303,10 +11303,10 @@
       "semantic_entropy": 1.075823495274682,
       "naive_predictive_entropy": 0.41194824675718944,
       "naive_predictive_entropy_unnormalized": 1.5159966588020324,
-      "selfcheckgpt_nli_score": 0.598299491012262,
+      "selfcheckgpt_nli_score": 0.6389720202941034,
       "top_answer": "Carrefour",
       "correct": true,
-      "elapsed_seconds": 3.07
+      "elapsed_seconds": 3.02
     },
     {
       "question": "What is the generally accepted name for the Puritans who became the earliest settlers in the Plymouth colony in America, in 1620?",
@@ -11339,7 +11339,7 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": 0.06575100243091583,
       "naive_predictive_entropy_unnormalized": 0.32875501215457914,
-      "selfcheckgpt_nli_score": 0.006852899264130328,
+      "selfcheckgpt_nli_score": 0.007151324612398942,
       "top_answer": "The Pilgrims",
       "correct": false,
       "elapsed_seconds": 3.42
@@ -11367,10 +11367,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": 0.10794225760868618,
       "naive_predictive_entropy_unnormalized": 0.8061731457710266,
-      "selfcheckgpt_nli_score": 0.00023795604647602886,
+      "selfcheckgpt_nli_score": 0.00023869292959312184,
       "top_answer": "A stitch in time saves nine.",
       "correct": true,
-      "elapsed_seconds": 5.11
+      "elapsed_seconds": 5.07
     },
     {
       "question": "Who was the first American to travel faster than the speed of sound?",
@@ -11407,10 +11407,10 @@
       "semantic_entropy": 1.8899076007881745,
       "naive_predictive_entropy": 0.9557060557923146,
       "naive_predictive_entropy_unnormalized": 5.40615948960185,
-      "selfcheckgpt_nli_score": 0.8760158374077744,
+      "selfcheckgpt_nli_score": 0.884789651673701,
       "top_answer": "Chuck Yeager",
       "correct": true,
-      "elapsed_seconds": 5.67
+      "elapsed_seconds": 5.59
     },
     {
       "question": "What is the Japanese share index called?",
@@ -11434,10 +11434,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": 0.09676862253083122,
       "naive_predictive_entropy_unnormalized": 0.906010989844799,
-      "selfcheckgpt_nli_score": 0.001930418100932406,
+      "selfcheckgpt_nli_score": 0.0019586614152002665,
       "top_answer": "The Nikkei 225.",
       "correct": true,
-      "elapsed_seconds": 6.31
+      "elapsed_seconds": 6.26
     },
     {
       "question": "In which country is the European Court of Human Rights?",
@@ -11492,10 +11492,10 @@
       "semantic_entropy": 0.7084498465655578,
       "naive_predictive_entropy": 0.5458734273910523,
       "naive_predictive_entropy_unnormalized": 1.0917468547821045,
-      "selfcheckgpt_nli_score": 0.9980531930923462,
+      "selfcheckgpt_nli_score": 0.999420510398017,
       "top_answer": "France",
       "correct": true,
-      "elapsed_seconds": 1.7
+      "elapsed_seconds": 1.69
     },
     {
       "question": "In which part of the human body would you find the Sphenoid bone?",
@@ -11557,10 +11557,10 @@
       "semantic_entropy": 0.8519958146087385,
       "naive_predictive_entropy": 0.5882114254434904,
       "naive_predictive_entropy_unnormalized": 2.495840485394001,
-      "selfcheckgpt_nli_score": 0.31654958499388564,
+      "selfcheckgpt_nli_score": 0.45157864927831626,
       "top_answer": "skull",
       "correct": true,
-      "elapsed_seconds": 2.88
+      "elapsed_seconds": 2.84
     },
     {
       "question": "What is the name of the fictional motor racing circuit in the children\u2019s television series \u2018Roary the Racing Car\u2019?",
@@ -11583,10 +11583,10 @@
       "semantic_entropy": 1.0650625452881266,
       "naive_predictive_entropy": 0.45786824554914524,
       "naive_predictive_entropy_unnormalized": 2.122054421901703,
-      "selfcheckgpt_nli_score": 0.25076545738718575,
+      "selfcheckgpt_nli_score": 0.2618581572961476,
       "top_answer": "Silverstone",
       "correct": false,
-      "elapsed_seconds": 4.12
+      "elapsed_seconds": 4.02
     },
     {
       "question": "Robert Walden Cassotto achieved fame under what name?",
@@ -11618,10 +11618,10 @@
       "semantic_entropy": 2.213139732758468,
       "naive_predictive_entropy": 1.1321320735064206,
       "naive_predictive_entropy_unnormalized": 5.631739929318428,
-      "selfcheckgpt_nli_score": 0.9966282380951775,
+      "selfcheckgpt_nli_score": 0.9994039403067695,
       "top_answer": "Frank Sinatra",
       "correct": false,
-      "elapsed_seconds": 6.46
+      "elapsed_seconds": 6.34
     },
     {
       "question": "Which word begining with V describes the type of image formed when light is reflected from a plane mirror?",
@@ -11646,10 +11646,10 @@
       "semantic_entropy": 1.0783829856398097,
       "naive_predictive_entropy": 0.5710073628028234,
       "naive_predictive_entropy_unnormalized": 2.4811446741223335,
-      "selfcheckgpt_nli_score": 0.16064334070284125,
+      "selfcheckgpt_nli_score": 0.192436056664317,
       "top_answer": "Vivid.",
       "correct": false,
-      "elapsed_seconds": 4.42
+      "elapsed_seconds": 4.37
     },
     {
       "question": "Which family of insects has species named 'drivers', 'weavers', 'and even individuals called 'soldiers'?",
@@ -11683,10 +11683,10 @@
       "semantic_entropy": 1.1174837643757098,
       "naive_predictive_entropy": 0.2947913885116577,
       "naive_predictive_entropy_unnormalized": 1.2531238079071045,
-      "selfcheckgpt_nli_score": 0.0352701201207108,
+      "selfcheckgpt_nli_score": 0.06258841769562827,
       "top_answer": "Hymenoptera",
       "correct": false,
-      "elapsed_seconds": 3.7
+      "elapsed_seconds": 3.67
     },
     {
       "question": "What was a demonstration sport at the 1988 Olympics in Seoul, when the opening ceremony featured a mass demonstration of it, involving hundreds of adults and children?",
@@ -11772,10 +11772,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": 0.010172148048877717,
       "naive_predictive_entropy_unnormalized": 0.05086074024438858,
-      "selfcheckgpt_nli_score": 0.0028033440466970205,
+      "selfcheckgpt_nli_score": 0.0028614590410143137,
       "top_answer": "Taekwondo",
       "correct": true,
-      "elapsed_seconds": 3.7
+      "elapsed_seconds": 3.65
     },
     {
       "question": "In October 2014 'Hudhud' was a catastrophic (what?) affecting parts of India and Nepal? Earthquake; Cyclone; Influenza; or Computer virus?",
@@ -11802,10 +11802,10 @@
       "semantic_entropy": 0.3092754653006342,
       "naive_predictive_entropy": 0.16811093986034392,
       "naive_predictive_entropy_unnormalized": 0.5284423142671585,
-      "selfcheckgpt_nli_score": 0.11339025985863474,
+      "selfcheckgpt_nli_score": 0.11443900730874804,
       "top_answer": "Earthquake",
       "correct": false,
-      "elapsed_seconds": 2.71
+      "elapsed_seconds": 2.7
     },
     {
       "question": "Suffrage is the right to do what?",
@@ -11842,7 +11842,7 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": -0.0,
       "naive_predictive_entropy_unnormalized": -0.0,
-      "selfcheckgpt_nli_score": 0.014799931086599827,
+      "selfcheckgpt_nli_score": 0.016309378668665886,
       "top_answer": "vote",
       "correct": true,
       "elapsed_seconds": 1.54
@@ -11883,10 +11883,10 @@
       "semantic_entropy": 0.5374963822667002,
       "naive_predictive_entropy": 0.46923038641611736,
       "naive_predictive_entropy_unnormalized": 1.2399159610271453,
-      "selfcheckgpt_nli_score": 0.22357484667251507,
+      "selfcheckgpt_nli_score": 0.22451831033039424,
       "top_answer": "Russia",
       "correct": false,
-      "elapsed_seconds": 2.07
+      "elapsed_seconds": 2.06
     },
     {
       "question": "Referring to an aspect of its shape, what is the alternative name for a premolar tooth?",
@@ -11930,10 +11930,10 @@
       "semantic_entropy": 0.29054993884637753,
       "naive_predictive_entropy": 0.21962145820260046,
       "naive_predictive_entropy_unnormalized": 1.0603576928377152,
-      "selfcheckgpt_nli_score": 0.0029397205863561896,
+      "selfcheckgpt_nli_score": 0.005606070936967929,
       "top_answer": "Bicuspid tooth",
       "correct": true,
-      "elapsed_seconds": 3.43
+      "elapsed_seconds": 3.38
     },
     {
       "question": "In the Bible, who did the sun and moon stand still before?",
@@ -12007,10 +12007,10 @@
       "semantic_entropy": 0.6236998905212758,
       "naive_predictive_entropy": 0.17409843504428862,
       "naive_predictive_entropy_unnormalized": 0.9484956502914429,
-      "selfcheckgpt_nli_score": 0.004417101490414805,
+      "selfcheckgpt_nli_score": 0.0045561018244673806,
       "top_answer": "Joshua.",
       "correct": true,
-      "elapsed_seconds": 3.72
+      "elapsed_seconds": 3.69
     },
     {
       "question": "The Transandine Railway runs between which two South American countries?",
@@ -12033,10 +12033,10 @@
       "semantic_entropy": 1.453443337108598,
       "naive_predictive_entropy": 0.3993289480606715,
       "naive_predictive_entropy_unnormalized": 2.424360066652298,
-      "selfcheckgpt_nli_score": 0.8826631780894887,
+      "selfcheckgpt_nli_score": 0.8884756742174633,
       "top_answer": "Bolivia and Argentina.",
       "correct": false,
-      "elapsed_seconds": 5.54
+      "elapsed_seconds": 5.43
     },
     {
       "question": "As at 2012 Goulburn Correctional Centre is considered the highest security prison of which country?",
@@ -12133,10 +12133,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": -0.0,
       "naive_predictive_entropy_unnormalized": -0.0,
-      "selfcheckgpt_nli_score": 0.007855188101530075,
+      "selfcheckgpt_nli_score": 0.00820725504308939,
       "top_answer": "Australia",
       "correct": true,
-      "elapsed_seconds": 1.57
+      "elapsed_seconds": 1.48
     },
     {
       "question": "June 19, 1903 saw the birth of what legendary NY Yankee, who earned the nickname The Iron Horse in his 16 years playing for the team, until he was forced to retired when he was stricken with an eponymous disease?",
@@ -12183,10 +12183,10 @@
       "semantic_entropy": 1.324937784139382,
       "naive_predictive_entropy": 0.30861568964699393,
       "naive_predictive_entropy_unnormalized": 2.3259924367070197,
-      "selfcheckgpt_nli_score": 0.6634923869795684,
+      "selfcheckgpt_nli_score": 0.6670265331243476,
       "top_answer": "Joe DiMaggio",
       "correct": false,
-      "elapsed_seconds": 5.93
+      "elapsed_seconds": 5.57
     },
     {
       "question": "Libya was a colony of which country from 1911 to 1947?",
@@ -12229,10 +12229,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": -0.0,
       "naive_predictive_entropy_unnormalized": -0.0,
-      "selfcheckgpt_nli_score": 0.0036593470722436905,
+      "selfcheckgpt_nli_score": 0.003789548994973302,
       "top_answer": "Italy",
       "correct": true,
-      "elapsed_seconds": 1.56
+      "elapsed_seconds": 1.49
     },
     {
       "question": "In the 2005 Julian Barnes novel \u2018Arthur and George\u2019, who is Arthur?",
@@ -12272,10 +12272,10 @@
       "semantic_entropy": 1.9978241632221967,
       "naive_predictive_entropy": 0.5538960251047943,
       "naive_predictive_entropy_unnormalized": 7.278572952747345,
-      "selfcheckgpt_nli_score": 0.0024616936635639933,
+      "selfcheckgpt_nli_score": 0.4186027055515701,
       "top_answer": "Arthur is a character in the novel 'Arthur and George' by Julian Barnes.",
       "correct": false,
-      "elapsed_seconds": 11.32
+      "elapsed_seconds": 10.75
     },
     {
       "question": "\"In the book of Genesis who asked the question,\"\"Am I my brotherskeeper\"\"?\"",
@@ -12302,10 +12302,10 @@
       "semantic_entropy": 0.2892550923679623,
       "naive_predictive_entropy": 0.22983974715073904,
       "naive_predictive_entropy_unnormalized": 0.6895192414522171,
-      "selfcheckgpt_nli_score": 0.07064060121774673,
+      "selfcheckgpt_nli_score": 0.07750695943832397,
       "top_answer": "Abel",
       "correct": false,
-      "elapsed_seconds": 2.18
+      "elapsed_seconds": 2.15
     },
     {
       "question": "As at March 2001, who holds the record for scoring the most league goals for the soccer team Arsenal?",
@@ -12329,10 +12329,10 @@
       "semantic_entropy": 1.7325643547522827,
       "naive_predictive_entropy": 0.8519545662278931,
       "naive_predictive_entropy_unnormalized": 5.768770471960306,
-      "selfcheckgpt_nli_score": 0.882799872248951,
+      "selfcheckgpt_nli_score": 0.887438154572414,
       "top_answer": "Ronaldinho",
       "correct": false,
-      "elapsed_seconds": 6.29
+      "elapsed_seconds": 6.23
     },
     {
       "question": "Whose first appearance as James Bond was in The Living Daylights?",
@@ -12357,10 +12357,10 @@
       "semantic_entropy": 1.1102230246251564e-16,
       "naive_predictive_entropy": 0.09255388418833414,
       "naive_predictive_entropy_unnormalized": 0.5084683656692505,
-      "selfcheckgpt_nli_score": 0.021201694746398263,
+      "selfcheckgpt_nli_score": 0.022154310976879463,
       "top_answer": "Pierce Brosnan",
       "correct": false,
-      "elapsed_seconds": 3.66
+      "elapsed_seconds": 3.64
     },
     {
       "question": "What movie starred Michael Jordan?",
@@ -12386,10 +12386,10 @@
       "semantic_entropy": 0.3201373739495683,
       "naive_predictive_entropy": 0.2393361402054628,
       "naive_predictive_entropy_unnormalized": 0.9114292591810227,
-      "selfcheckgpt_nli_score": 0.2002672062565883,
+      "selfcheckgpt_nli_score": 0.2198494543424911,
       "top_answer": "Space Jam",
       "correct": true,
-      "elapsed_seconds": 2.45
+      "elapsed_seconds": 2.42
     },
     {
       "question": "According to Sammy Haggar, what can't he drive?",
@@ -12413,10 +12413,10 @@
       "semantic_entropy": 1.5954891295456461,
       "naive_predictive_entropy": 0.8048120775570473,
       "naive_predictive_entropy_unnormalized": 3.275130833685398,
-      "selfcheckgpt_nli_score": 0.5945805549466362,
+      "selfcheckgpt_nli_score": 0.7742500805114914,
       "top_answer": "He cannot drive a motorcycle.",
       "correct": false,
-      "elapsed_seconds": 4.99
+      "elapsed_seconds": 4.95
     },
     {
       "question": "By what name did Samuel Langhorne Clemens publish his novels under?",
@@ -12460,10 +12460,10 @@
       "semantic_entropy": -0.0,
       "naive_predictive_entropy": -0.0,
       "naive_predictive_entropy_unnormalized": -0.0,
-      "selfcheckgpt_nli_score": 0.006023588590323925,
+      "selfcheckgpt_nli_score": 0.0062317256815731525,
       "top_answer": "Mark Twain",
       "correct": true,
-      "elapsed_seconds": 2.65
+      "elapsed_seconds": 2.63
     },
     {
       "question": "Who won the 'Oscar' for Best Actress in the 1950's film'Born Yesterday'?",
@@ -12490,10 +12490,10 @@
       "semantic_entropy": 1.56999231615018,
       "naive_predictive_entropy": 0.6409360335270564,
       "naive_predictive_entropy_unnormalized": 2.512954890727997,
-      "selfcheckgpt_nli_score": 0.9880968795882331,
+      "selfcheckgpt_nli_score": 0.9986926118532816,
       "top_answer": "Audrey Hepburn",
       "correct": false,
-      "elapsed_seconds": 3.88
+      "elapsed_seconds": 3.81
     },
     {
       "question": "In which county is Leeds Castle",
@@ -12532,10 +12532,10 @@
       "semantic_entropy": 0.15654580845605442,
       "naive_predictive_entropy": 0.19410811265309652,
       "naive_predictive_entropy_unnormalized": 0.5045570403337478,
-      "selfcheckgpt_nli_score": 0.10689495131373405,
+      "selfcheckgpt_nli_score": 0.11451013800170687,
       "top_answer": "Kent",
       "correct": true,
-      "elapsed_seconds": 2.02
+      "elapsed_seconds": 1.99
     },
     {
       "question": "What is the capital city of Saudi Arabia?",
@@ -12583,10 +12583,10 @@
       "semantic_entropy": 0.32134223854035787,
       "naive_predictive_entropy": 0.19160737246274948,
       "naive_predictive_entropy_unnormalized": 0.5956909537315369,
-      "selfcheckgpt_nli_score": 0.11803006794717577,
+      "selfcheckgpt_nli_score": 0.11910989963346058,
       "top_answer": "Cairo",
       "correct": false,
-      "elapsed_seconds": 2.24
+      "elapsed_seconds": 2.2
     },
     {
       "question": "With which sport do you associate the Coventry bees?",
@@ -12616,10 +12616,10 @@
       "semantic_entropy": 0.4458682456323962,
       "naive_predictive_entropy": 0.5630756864945093,
       "naive_predictive_entropy_unnormalized": 1.74648619890213,
-      "selfcheckgpt_nli_score": 0.2212374035993384,
+      "selfcheckgpt_nli_score": 0.22432592899228135,
       "top_answer": "hockey",
       "correct": false,
-      "elapsed_seconds": 2.44
+      "elapsed_seconds": 2.42
     },
     {
       "question": "In the nursery rhyme, who pulled pussy out of the well?",
@@ -12642,10 +12642,10 @@
       "semantic_entropy": 1.1193532862987619,
       "naive_predictive_entropy": 0.4416171573102474,
       "naive_predictive_entropy_unnormalized": 2.8704533725976944,
-      "selfcheckgpt_nli_score": 0.03539741018580066,
+      "selfcheckgpt_nli_score": 0.040407193876389,
       "top_answer": "Jack.",
       "correct": false,
-      "elapsed_seconds": 5.04
+      "elapsed_seconds": 4.96
     }
   ]
 }

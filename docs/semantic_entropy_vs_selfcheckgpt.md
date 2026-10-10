@@ -69,9 +69,13 @@ by how the baseline is set up.
    variant needs only sampled answers and an NLI model. `baseline/selfcheckgpt.py` scores the
    most probable sampled answer against the other nine, by mean NLI contradiction probability,
    reusing the entailment model the baseline already loads for clustering, so no new generation
-   was needed. On a 300-question re-run of both datasets, it scores 0.808 AUROC on TriviaQA and
-   0.812 on NQ-Open, in the same narrow band as semantic entropy (0.810, 0.797), naive entropy
-   (0.797, 0.800), and cluster count (0.805, 0.793); see
+   was needed. The contradiction probability follows the paper's formula exactly: softmax over
+   only the entailment and contradiction logits, with neutral dropped, not the full three-class
+   softmax an earlier version of this implementation used (caught in review on PR #19). On a
+   300-question re-run of both datasets, it scores 0.799 AUROC on TriviaQA, in the middle of the
+   other four scores (semantic entropy 0.810, naive entropy 0.797, cluster count 0.805), and
+   0.826 on NQ-Open, the highest of the four there (semantic entropy 0.797, naive entropy 0.800,
+   cluster count 0.793), though its confidence interval still overlaps the others; see
    `../baseline/results/entropy_comparison_report.md` for the full comparison. Two differences
    from the paper remain: the paper uses a DeBERTa-v3-large model fine-tuned on MNLI, while the
    baseline uses `microsoft/deberta-large-mnli`, and the paper checks a separately generated main
