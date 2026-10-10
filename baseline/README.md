@@ -18,8 +18,9 @@ For each closed-book QA question:
 3. Compute **discrete semantic entropy**: the entropy of the probability distribution over
    clusters, where each cluster's probability is the summed, length-normalized probability of
    its members (`semantic_entropy.py`). Also compute naive predictive entropy (no clustering) as
-   the weaker baseline the paper compares against, plus a SelfCheckGPT-style NLI consistency
-   score (`selfcheckgpt.py`) as a third comparison point from a different published method.
+   the weaker baseline the paper compares against, the raw cluster count as a simple reference
+   score, and a SelfCheckGPT-style NLI consistency score (`selfcheckgpt.py`) as a fourth
+   comparison point from a different published method.
 4. Score the most probable sampled answer against the question's reference answers, and report
    each detector's AUROC as a hallucination detector, i.e. how well it separates correct answers
    from wrong ones (`evaluate.py`).
@@ -106,5 +107,5 @@ The 300-question run over TriviaQA and NQ-Open (`results/baseline_run_trivia_qa.
 addressing `docs/PHASE_PLAN.md` issues #1, #2 and #5 and the full-scale re-run from issue #8.
 AUROC is reported per dataset rather than on a single benchmark. A SelfCheckGPT-style NLI
 consistency score (`selfcheckgpt.py`) is computed alongside semantic entropy, naive entropy and
-cluster count as a fifth comparison score, reusing the same sampled answers and NLI model with
+cluster count as a fourth comparison score, reusing the same sampled answers and NLI model with
 no extra generation; see `docs/semantic_entropy_vs_selfcheckgpt.md` for the method comparison.

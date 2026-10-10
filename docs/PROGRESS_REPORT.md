@@ -21,8 +21,8 @@ al., *Nature*, 2024), the single-agent hallucination-detection method chosen as 
 plus a SelfCheckGPT-style NLI consistency score (Manakul et al., EMNLP 2023) added as a second
 comparison method. `requirements.txt` pins every dependency. The baseline has been run end to
 end on both datasets at full scale (300 questions each, 10 samples per question), with results,
-figures, and a results section all regenerated from that run. All 8 phase-plan issues are
-closed.
+figures, and a results section all regenerated from that run. Issues #1 through #7 are closed;
+issue #8, the mid-October deliverable itself, is in progress and tracked in the table below.
 
 ## The metrics, explained
 
@@ -61,19 +61,19 @@ how many distinct meaning groups the sampled answers fell into for that question
 sanity-checking the pipeline: if every question always produces exactly one cluster, something is
 likely wrong with the clustering step rather than the model.
 
-**SelfCheckGPT NLI score.** A fifth score, borrowed from a different published
+**SelfCheckGPT NLI score.** A fourth detector, borrowed from a different published
 hallucination-detection paper (Manakul et al., EMNLP 2023) rather than computed fresh. It checks
 whether the model's other sampled answers tend to contradict its single most likely answer,
 using the same entailment-checking model already loaded for clustering, so it costs almost
 nothing extra to compute. A high score means the model's own resampled answers disagree with its
 top answer, another sign of a likely hallucination.
 
-The real finding, once the run was scaled from 100 to 300 questions per dataset: four of the
-five scores above (semantic entropy, naive entropy, cluster count, and the SelfCheckGPT score on
-TriviaQA) land in the same narrow AUROC band, 0.79 to 0.81, with overlapping confidence
-intervals. The SelfCheckGPT score on NQ-Open comes out a bit higher, 0.826, but its confidence
-interval still overlaps the others, so none of them can be shown to beat the others at this
-model size and this question count. See `baseline_results.md` and
+The real finding, once the run was scaled from 100 to 300 questions per dataset: all four
+detectors (semantic entropy, naive entropy, cluster count, and the SelfCheckGPT score) land in
+the same narrow AUROC band, 0.79 to 0.81, on TriviaQA, with overlapping confidence intervals. On
+NQ-Open, three of the four stay in that band and the SelfCheckGPT score comes out a bit higher,
+0.826, but its confidence interval still overlaps the others, so none of them can be shown to
+beat the others at this model size and this question count. See `baseline_results.md` and
 `baseline/results/entropy_comparison_report.md` for the full numbers.
 
 ## What Phase 1 is trying to achieve

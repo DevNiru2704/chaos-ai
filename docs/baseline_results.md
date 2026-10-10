@@ -19,7 +19,7 @@ predictive entropy is also computed as a comparison point: the mean negative per
 log-likelihood of the ten sampled answers, which does not group answers by meaning, so wording
 differences alone can inflate the score. The number of meaning clusters alone is reported as an
 additional simple reference score. A SelfCheckGPT-style NLI consistency score (Manakul,
-Liusie and Gales, EMNLP 2023) is reported as a fifth score: the mean probability that the
+Liusie and Gales, EMNLP 2023) is reported as a fourth score: the mean probability that the
 other sampled answers contradict the model's top answer, reusing the same NLI model with no
 extra generation (full method comparison in
 `semantic_entropy_vs_selfcheckgpt.md`).

@@ -12,7 +12,8 @@ softmax over the ten samples, which sits near ln(10) = 2.303 whatever the sample
 2.20 to 2.30 on every question). Naive entropy is now the mean negative per-token
 log-likelihood of the samples, as in the paper's baseline. This version also triples the
 question count, from 100 to 300 per dataset, to narrow the confidence intervals (issue #8), and
-adds a SelfCheckGPT-style NLI consistency score as a fifth comparison point (see
+adds a SelfCheckGPT-style NLI consistency score as a fourth detector, alongside the
+already-reported unnormalized naive entropy variant (see
 `../../docs/semantic_entropy_vs_selfcheckgpt.md`). The SelfCheckGPT score itself was corrected
 during review on PR #19: it now renormalizes the NLI model's contradiction probability over
 only the entailment and contradiction logits, dropping neutral, matching the paper's formula
@@ -64,17 +65,22 @@ naive entropy at 0.691 on average, about 0.10 below semantic entropy. Here, naiv
 within 0.02 of semantic entropy on both datasets. Tripling the question count did narrow the 95
 percent intervals, from roughly 0.2 wide to roughly 0.1 wide, but they still overlap almost
 completely across every method in the table, so this data still neither confirms nor refutes
-the paper's gap, and a larger run under this setup is unlikely to resolve it on its own.
+the paper's gap.
 
 Simply counting the meaning clusters continues to score as well as semantic entropy on both
 datasets (0.805 and 0.793). The newly added SelfCheckGPT NLI score, computed from the same
 sampled answers and NLI model with no new generation, lands in the same band but is not flat
-across datasets: 0.799 on TriviaQA, in the middle of the other four scores, and 0.826 on
-NQ-Open, the highest of the five there. The NQ-Open gap (0.826 versus semantic entropy's 0.797)
-is the largest point-estimate gap in this report, but the two scores' 95 percent intervals
-(0.76 to 0.88 and 0.73 to 0.86) still overlap substantially, so it is a pattern worth watching
-in a future run, not a demonstrated advantage. All five detectors remain, in practice,
-statistically indistinguishable from each other at this scale and with this model.
+across datasets: 0.799 on TriviaQA, in the middle of the other three main detectors (semantic
+entropy, naive entropy, cluster count), and 0.826 on NQ-Open, the highest of the four main
+detectors there. The NQ-Open gap over semantic entropy specifically (0.826 versus 0.797, a
+0.029 point-estimate gap) is the largest such gap over semantic entropy in this report, though
+not the largest gap overall: the unnormalized naive entropy variant trails semantic entropy by
+0.034 on TriviaQA and 0.037 on NQ-Open, and trails the SelfCheckGPT score by 0.065 on NQ-Open,
+each larger than the 0.029 gap above. The SelfCheckGPT-over-semantic-entropy
+gap's 95 percent intervals (0.76 to 0.88 and 0.73 to 0.86) still overlap substantially, so it is
+a pattern worth watching in a future run, not a demonstrated advantage. All four main detectors
+remain, in practice, statistically indistinguishable from each other at this scale and with
+this model.
 
 Two explanations for why semantic entropy's advantage does not show up here are plausible but
 not tested. First, closed-book answers here are short phrases, so the model has few ways to
