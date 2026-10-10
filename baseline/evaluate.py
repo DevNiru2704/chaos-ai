@@ -17,6 +17,7 @@ from baseline import config
 from baseline.dataset import is_correct, load_questions
 from baseline.entailment import EntailmentModel, cluster_answers
 from baseline.model_client import ModelClient
+from baseline.selfcheckgpt import selfcheckgpt_nli_score
 from baseline.semantic_entropy import (
     discrete_semantic_entropy,
     naive_predictive_entropy,
@@ -61,6 +62,7 @@ def run() -> dict:
         se = discrete_semantic_entropy(samples, clusters)
         naive_se = naive_predictive_entropy(samples)
         naive_se_unnorm = naive_predictive_entropy_unnormalized(samples)
+        scgpt_score = selfcheckgpt_nli_score(entailment_model, samples)
 
         # Correctness label: does the most probable sampled answer match a reference?
         most_probable = max(samples, key=lambda s: s.length_normalized_log_prob)
@@ -76,6 +78,7 @@ def run() -> dict:
                 "semantic_entropy": se,
                 "naive_predictive_entropy": naive_se,
                 "naive_predictive_entropy_unnormalized": naive_se_unnorm,
+                "selfcheckgpt_nli_score": scgpt_score,
                 "top_answer": most_probable.text,
                 "correct": correct,
                 "elapsed_seconds": round(elapsed, 2),
@@ -91,6 +94,7 @@ def run() -> dict:
     naive_scores = [r["naive_predictive_entropy"] for r in records]
     naive_unnorm_scores = [r["naive_predictive_entropy_unnormalized"] for r in records]
     cluster_counts = [r["num_clusters"] for r in records]
+    scgpt_scores = [r["selfcheckgpt_nli_score"] for r in records]
 
     summary = {
         "model": config.MODEL_NAME,
@@ -106,11 +110,13 @@ def run() -> dict:
         summary["naive_entropy_auroc"] = roc_auc_score(labels, naive_scores)
         summary["naive_entropy_unnormalized_auroc"] = roc_auc_score(labels, naive_unnorm_scores)
         summary["cluster_count_auroc"] = roc_auc_score(labels, cluster_counts)
+        summary["selfcheckgpt_nli_auroc"] = roc_auc_score(labels, scgpt_scores)
         summary["auroc_95ci"] = {
             "semantic_entropy": bootstrap_auroc_ci(labels, se_scores),
             "naive_entropy": bootstrap_auroc_ci(labels, naive_scores),
             "naive_entropy_unnormalized": bootstrap_auroc_ci(labels, naive_unnorm_scores),
             "cluster_count": bootstrap_auroc_ci(labels, cluster_counts),
+            "selfcheckgpt_nli": bootstrap_auroc_ci(labels, scgpt_scores),
         }
     else:
         summary["auroc_note"] = (

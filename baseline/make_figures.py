@@ -38,10 +38,13 @@ plt.rcParams.update({
 })
 
 # (record key, legend label, colour, line style). Cluster count is a simple reference score.
+# SelfCheckGPT NLI is a probability-like consistency score (Manakul et al., EMNLP 2023), not an
+# entropy, so it only appears in the ROC comparison, not the entropy-distribution histograms.
 SCORES = [
     ("semantic_entropy", "Semantic entropy", ACCENT, "-"),
     ("naive_predictive_entropy", "Naive entropy", WARN, "-"),
     ("num_clusters", "Cluster count", MUTED, ":"),
+    ("selfcheckgpt_nli_score", "SelfCheckGPT NLI", GOOD, "--"),
 ]
 
 
