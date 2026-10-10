@@ -65,12 +65,18 @@ by how the baseline is set up.
 
 ## What is worth borrowing from SelfCheckGPT
 
-1. **A second detector for comparison, at almost no cost.** The NLI variant needs only sampled
-   answers and an NLI model. `baseline_run.json` already stores `sampled_answers` for every
-   question, and the baseline already loads an NLI model, so a SelfCheckGPT style score can be
-   computed on the existing runs with no new generation. Two differences to account for: the
-   paper uses a DeBERTa-v3-large model fine-tuned on MNLI, while the baseline uses
-   `microsoft/deberta-large-mnli`, and the paper draws 20 samples per prompt against our 10.
+1. **A second detector for comparison, at almost no cost. Implemented (issue #8).** The NLI
+   variant needs only sampled answers and an NLI model. `baseline/selfcheckgpt.py` scores the
+   most probable sampled answer against the other nine, by mean NLI contradiction probability,
+   reusing the entailment model the baseline already loads for clustering, so no new generation
+   was needed. On a 300-question re-run of both datasets, it scores 0.808 AUROC on TriviaQA and
+   0.812 on NQ-Open, in the same narrow band as semantic entropy (0.810, 0.797), naive entropy
+   (0.797, 0.800), and cluster count (0.805, 0.793); see
+   `../baseline/results/entropy_comparison_report.md` for the full comparison. Two differences
+   from the paper remain: the paper uses a DeBERTa-v3-large model fine-tuned on MNLI, while the
+   baseline uses `microsoft/deberta-large-mnli`, and the paper checks a separately generated main
+   response against 20 samples, while this implementation checks one sample (the most probable
+   one) against the other 9 for the same question.
 2. **A plain agreement score.** SelfCheckGPT's consistency scores are unweighted agreement. In
    the seeded 100 question runs (after the naive entropy fix in issue #15), counting clusters
    alone gives an AUROC of 0.813 on TriviaQA and 0.764 on NQ-Open, against 0.800 and 0.772 for

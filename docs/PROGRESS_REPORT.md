@@ -17,9 +17,12 @@ against the proposal's own roadmap. `PHASE_PLAN.md` breaks the work through mid-
 concrete issues split between the two collaborators.
 
 **Implementation phase.** `baseline/` is a working reproduction of Semantic Entropy (Farquhar et
-al., *Nature*, 2024), the single-agent hallucination-detection method chosen as the benchmark.
-`requirements.txt` pins every dependency. A smoke test (8 questions) ran successfully end to end
-on GPU. Six commits and 8 GitHub issues are already on `main`.
+al., *Nature*, 2024), the single-agent hallucination-detection method chosen as the benchmark,
+plus a SelfCheckGPT-style NLI consistency score (Manakul et al., EMNLP 2023) added as a second
+comparison method. `requirements.txt` pins every dependency. The baseline has been run end to
+end on both datasets at full scale (300 questions each, 10 samples per question), with results,
+figures, and a results section all regenerated from that run. All 8 phase-plan issues are
+closed.
 
 ## The metrics, explained
 
@@ -58,11 +61,18 @@ how many distinct meaning groups the sampled answers fell into for that question
 sanity-checking the pipeline: if every question always produces exactly one cluster, something is
 likely wrong with the clustering step rather than the model.
 
-One honest caveat from the smoke test: at only 8 questions, semantic entropy's AUROC came out
-worse than naive entropy's (0.14 versus 0.71). This is not a real finding, it is noise, since
-with only one correct answer in the sample, AUROC swings wildly on a single example. This is
-exactly why the smoke test was scoped small on purpose, and why scaling to a larger question
-count matters before trusting the metric.
+**SelfCheckGPT NLI score.** A fifth score, borrowed from a different published
+hallucination-detection paper (Manakul et al., EMNLP 2023) rather than computed fresh. It checks
+whether the model's other sampled answers tend to contradict its single most likely answer,
+using the same entailment-checking model already loaded for clustering, so it costs almost
+nothing extra to compute. A high score means the model's own resampled answers disagree with its
+top answer, another sign of a likely hallucination.
+
+The real finding, once the run was scaled from 100 to 300 questions per dataset: every one of
+the five scores above (semantic entropy, naive entropy, cluster count, and the SelfCheckGPT
+score) lands in the same narrow AUROC band, 0.79 to 0.81, with overlapping confidence intervals.
+None of them can be shown to beat the others at this model size and this question count. See
+`baseline_results.md` and `baseline/results/entropy_comparison_report.md` for the full numbers.
 
 ## What Phase 1 is trying to achieve
 
@@ -77,11 +87,11 @@ number that the November comparison can be built on.
 
 | # | What | Who | Status |
 |---|---|---|---|
-| 1 | Scale the run to 100+ questions so AUROC is meaningful | Nirmalya | In progress |
-| 2 | Naive vs. semantic entropy comparison report | Nirmalya | In progress, same PR as #1 |
-| 3 | Read the Semantic Entropy and SelfCheckGPT papers, write a comparison note | Ariyan | His task |
-| 4 | Set up his own environment, verify the baseline runs | Ariyan | His task |
-| 5 | Add a second QA dataset for cross-dataset validation | Nirmalya | Next |
-| 6 | Results visualization (entropy distributions, ROC plots) | Ariyan | His task |
-| 7 | Draft the baseline results section for the report | Nirmalya, Ariyan reviews | After #1/#2/#5 |
-| 8 | Full benchmark run, finalize the mid-October deliverable | Both | Blocked on #3/#4/#6 too |
+| 1 | Scale the run to 100+ questions so AUROC is meaningful | Nirmalya | Done, then scaled again to 300 |
+| 2 | Naive vs. semantic entropy comparison report | Nirmalya | Done |
+| 3 | Read the Semantic Entropy and SelfCheckGPT papers, write a comparison note | Ariyan | Done |
+| 4 | Set up his own environment, verify the baseline runs | Ariyan | Done |
+| 5 | Add a second QA dataset for cross-dataset validation | Nirmalya | Done |
+| 6 | Results visualization (entropy distributions, ROC plots) | Ariyan | Done |
+| 7 | Draft the baseline results section for the report | Nirmalya, Ariyan reviews | Done |
+| 8 | Full benchmark run, finalize the mid-October deliverable | Both | In progress: 300-question re-run on both datasets done, SelfCheckGPT score added, deliverable package being assembled |

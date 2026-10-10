@@ -18,10 +18,11 @@ For each closed-book QA question:
 3. Compute **discrete semantic entropy**: the entropy of the probability distribution over
    clusters, where each cluster's probability is the summed, length-normalized probability of
    its members (`semantic_entropy.py`). Also compute naive predictive entropy (no clustering) as
-   the weaker baseline the paper compares against.
+   the weaker baseline the paper compares against, plus a SelfCheckGPT-style NLI consistency
+   score (`selfcheckgpt.py`) as a third comparison point from a different published method.
 4. Score the most probable sampled answer against the question's reference answers, and report
-   semantic entropy's AUROC as a hallucination detector, i.e. how well entropy separates correct
-   answers from wrong ones (`evaluate.py`).
+   each detector's AUROC as a hallucination detector, i.e. how well it separates correct answers
+   from wrong ones (`evaluate.py`).
 
 ## Setup
 
@@ -100,8 +101,10 @@ reproducibility is only claimed for repeated runs on the same machine.
 
 ## Current scope
 
-The 100-question run over TriviaQA (`results/baseline_run.json` from the earlier smoke test,
-now superseded by `results/baseline_run_trivia_qa.json`) is documented in
-`results/entropy_comparison_report.md`, addressing `docs/PHASE_PLAN.md` issues #1 and #2. The
-second dataset (`nq_open`) addresses issue #5, cross-dataset validation, so AUROC can be
-reported per dataset rather than on a single benchmark.
+The 300-question run over TriviaQA and NQ-Open (`results/baseline_run_trivia_qa.json` and
+`results/baseline_run_nq_open.json`) is documented in `results/entropy_comparison_report.md`,
+addressing `docs/PHASE_PLAN.md` issues #1, #2 and #5 and the full-scale re-run from issue #8.
+AUROC is reported per dataset rather than on a single benchmark. A SelfCheckGPT-style NLI
+consistency score (`selfcheckgpt.py`) is computed alongside semantic entropy, naive entropy and
+cluster count as a fifth comparison score, reusing the same sampled answers and NLI model with
+no extra generation; see `docs/semantic_entropy_vs_selfcheckgpt.md` for the method comparison.
