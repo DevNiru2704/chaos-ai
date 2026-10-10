@@ -23,10 +23,41 @@ For each closed-book QA question:
    semantic entropy's AUROC as a hallucination detector, i.e. how well entropy separates correct
    answers from wrong ones (`evaluate.py`).
 
+## Setup
+
+Tested with Python 3.14 on Windows 11 with an RTX 4060 (8 GB). From the repository root:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate        # macOS / Linux
+.venv\Scripts\activate           # Windows (cmd or PowerShell)
+```
+
+`torch` is CUDA-build specific. If you have an NVIDIA GPU, install a build matching your driver
+first (see the comment in `requirements.txt`), for example
+`pip install torch==2.14.0 --index-url https://download.pytorch.org/whl/cu130`. CPU-only torch
+also works, just slower. Then:
+
+```bash
+pip install -r requirements.txt
+```
+
+**First run downloads.** The first `python -m baseline.evaluate` downloads the language model
+(about 2.9 GB) and the NLI model (about 1.6 GB) from Hugging Face, plus the dataset (62 MB for
+TriviaQA, 5 MB for NQ-Open). They are cached in `~/.cache/huggingface`, so later runs start
+immediately. Allow roughly 5 GB of free disk space.
+
+**Windows notes.**
+
+- Hugging Face prints a warning that symlinks need Developer Mode. It is harmless; the cache just
+  uses more disk space.
+- If output is redirected to a file and a question contains a non-ASCII character, the progress
+  print can crash with a `UnicodeEncodeError`. Set `PYTHONUTF8=1` (PowerShell:
+  `$env:PYTHONUTF8 = "1"`) before running.
+
 ## Running it
 
 ```bash
-source ../.venv/bin/activate   # or wherever the project venv lives
 python -m baseline.evaluate
 ```
 
@@ -72,5 +103,5 @@ reproducibility is only claimed for repeated runs on the same machine.
 The 100-question run over TriviaQA (`results/baseline_run.json` from the earlier smoke test,
 now superseded by `results/baseline_run_trivia_qa.json`) is documented in
 `results/entropy_comparison_report.md`, addressing `docs/PHASE_PLAN.md` issues #1 and #2. The
-second dataset (`nq_open`) addresses issue #5, cross-dataset validation, so the results are not
-an artifact of one specific benchmark's question distribution.
+second dataset (`nq_open`) addresses issue #5, cross-dataset validation, so AUROC can be
+reported per dataset rather than on a single benchmark.
