@@ -37,6 +37,9 @@ requested count.</p></div>
 - Environment this run used: Python 3.13.8, torch 2.14.0+cu130, NVIDIA GeForce RTX 5050 Laptop
   GPU (driver 590.48.01). Reproducibility across different GPU hardware is not guaranteed; see
   `../README.md`.
+- Cross-GPU check: independently re-run by Ariyan Mondal on Windows 11, Python 3.14.6, torch
+  2.14.0+cu130, RTX 4060 Laptop GPU, same seed and question set. See "Reading these numbers"
+  below for what matched and what did not.
 
 ## Results
 
@@ -69,18 +72,25 @@ the paper's gap.
 
 Simply counting the meaning clusters continues to score as well as semantic entropy on both
 datasets (0.805 and 0.793). The newly added SelfCheckGPT NLI score, computed from the same
-sampled answers and NLI model with no new generation, lands in the same band but is not flat
-across datasets: 0.799 on TriviaQA, in the middle of the other three main detectors (semantic
-entropy, naive entropy, cluster count), and 0.826 on NQ-Open, the highest of the four main
-detectors there. The NQ-Open gap over semantic entropy specifically (0.826 versus 0.797, a
-0.029 point-estimate gap) is the largest such gap over semantic entropy in this report, though
-not the largest gap overall: the unnormalized naive entropy variant trails semantic entropy by
-0.034 on TriviaQA and 0.037 on NQ-Open, and trails the SelfCheckGPT score by 0.065 on NQ-Open,
-each larger than the 0.029 gap above. The SelfCheckGPT-over-semantic-entropy
-gap's 95 percent intervals (0.76 to 0.88 and 0.73 to 0.86) still overlap substantially, so it is
-a pattern worth watching in a future run, not a demonstrated advantage. All four main detectors
-remain, in practice, statistically indistinguishable from each other at this scale and with
-this model.
+sampled answers and NLI model with no new generation, lands in the same band on this run: 0.799
+on TriviaQA and 0.826 on NQ-Open, the highest of the four main detectors on that dataset here.
+
+An independent re-run of this same 300-question set and seed, on different GPU hardware (RTX
+4060 versus this run's RTX 5050, run by Ariyan Mondal), reproduced every AUROC in this table
+within the 95 percent intervals above, which supports the overall conclusion. It did not
+reproduce the NQ-Open ranking: on that hardware SelfCheckGPT NLI was the lowest of the four main
+detectors on NQ-Open (0.777), not the highest. Which detector ranks highest on NQ-Open is
+therefore noise that depends on GPU hardware, not a property of the method, and should not be
+read as any detector having a real edge over the others. All four main detectors remain, in
+practice, statistically indistinguishable from each other at this scale and with this model, on
+both GPUs tested.
+
+The cross-GPU check also showed that individual sampled answers diverge far more than AUROC
+stability suggests: only 50 of 300 TriviaQA questions and 22 of 300 NQ-Open questions produced
+identical sampled answers on the two machines, though the top answer matched on 246 and 157
+questions and the correctness label matched on 291 and 288. The seeding fix (issue #14)
+guarantees repeatability on the same machine, not across different GPUs; see the updated note in
+`../README.md`.
 
 Two explanations for why semantic entropy's advantage does not show up here are plausible but
 not tested. First, closed-book answers here are short phrases, so the model has few ways to

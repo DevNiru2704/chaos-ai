@@ -96,9 +96,17 @@ Rerun it after any new `python -m baseline.evaluate` run.
 
 Running the same `BASELINE_SEED` twice on the same machine produces identical sampled answers
 and identical entropy values, since the random sampling itself is seeded (not just which
-questions get picked). Exact bit-for-bit reproducibility across different GPU hardware is not
-guaranteed even with a fixed seed, since floating point behavior can differ between devices;
-reproducibility is only claimed for repeated runs on the same machine.
+questions get picked). Reproducibility is only claimed for repeated runs on the same machine.
+
+Across different GPU hardware, exact bit-for-bit reproducibility is not guaranteed, and in
+practice the divergence is substantial, not just occasional rounding noise: a same-seed,
+same-question-set 300-question run compared across an RTX 5050 and an RTX 4060 produced
+identical sampled answers on only 50 of 300 TriviaQA questions and 22 of 300 NQ-Open questions.
+The top (most probable) answer still matched more often (246 and 157 questions), and the
+correctness label matched on 291 and 288. Despite that sample-level divergence, every AUROC in
+`results/entropy_comparison_report.md` reproduced within its reported 95 percent interval across
+the two machines, so the run's conclusions hold even though individual answers do not match
+question-by-question across different GPUs.
 
 ## Current scope
 

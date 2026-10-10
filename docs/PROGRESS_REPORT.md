@@ -70,11 +70,13 @@ top answer, another sign of a likely hallucination.
 
 The real finding, once the run was scaled from 100 to 300 questions per dataset: all four
 detectors (semantic entropy, naive entropy, cluster count, and the SelfCheckGPT score) land in
-the same narrow AUROC band, 0.79 to 0.81, on TriviaQA, with overlapping confidence intervals. On
-NQ-Open, three of the four stay in that band and the SelfCheckGPT score comes out a bit higher,
-0.826, but its confidence interval still overlaps the others, so none of them can be shown to
-beat the others at this model size and this question count. See `baseline_results.md` and
-`baseline/results/entropy_comparison_report.md` for the full numbers.
+the same narrow AUROC band, 0.79 to 0.81, with overlapping confidence intervals. A second run on
+different GPU hardware (by Ariyan) reproduced every AUROC within those intervals, which is
+reassuring, but it also showed that which detector ranks highest or lowest on a given dataset
+can flip between machines, so none of them can be shown to beat the others at this model size
+and this question count, and no single detector should be read as "the best one" from either
+run alone. See `baseline_results.md` and `baseline/results/entropy_comparison_report.md` for the
+full numbers.
 
 ## What Phase 1 is trying to achieve
 

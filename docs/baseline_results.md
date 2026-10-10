@@ -86,12 +86,18 @@ question count from 100 to 300 narrowed the 95 percent intervals from roughly 0.
 roughly 0.1 wide, but they still overlap almost completely across every score in the table, so
 this data neither confirms nor refutes the paper's gap. Counting meaning clusters alone
 continues to score as well as semantic entropy (0.805 and 0.793). The SelfCheckGPT NLI score,
-which reuses the same sampled answers and NLI model with no extra generation, is not flat across
-datasets: 0.799 on TriviaQA, in the middle of the other scores, and 0.826 on NQ-Open, the
-highest of the four there, though its interval still overlaps the others. All four detectors
-remain, in practice, statistically indistinguishable from each other at this scale and with this
-model. Two explanations are plausible but untested: the short factual answers here leave little
-wording variation for meaning based clustering to correct, and the probability weighting used
+which reuses the same sampled answers and NLI model with no extra generation, scored 0.799 on
+TriviaQA and 0.826 on NQ-Open on this run, the highest of the four detectors on that dataset
+here. An independent re-run of the same 300-question set and seed on different GPU hardware
+(RTX 4060 versus this run's RTX 5050) reproduced every AUROC within the intervals reported, but
+not this ranking: SelfCheckGPT NLI was the lowest of the four detectors on NQ-Open on that
+hardware (0.777). Which detector ranks highest on NQ-Open is GPU-dependent noise rather than a
+property of any method, so it should not be read as an advantage for SelfCheckGPT NLI; see
+`baseline/results/entropy_comparison_report.md` for the full cross-GPU comparison. All four
+detectors remain, in practice, statistically indistinguishable from each other at this scale and
+with this model, on both GPUs tested. Two explanations are plausible but untested: the short
+factual answers here leave little wording variation for meaning based clustering to correct, and
+the probability weighting used
 here pushes semantic entropy toward the entropy of cluster frequencies, which the cluster count
 and the SelfCheckGPT score already capture in different forms. Testing either would require a
 targeted follow-up.

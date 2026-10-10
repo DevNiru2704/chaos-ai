@@ -73,10 +73,14 @@ by how the baseline is set up.
    only the entailment and contradiction logits, with neutral dropped, not the full three-class
    softmax an earlier version of this implementation used (caught in review on PR #19). On a
    300-question re-run of both datasets, it scores 0.799 AUROC on TriviaQA, in the middle of the
-   other four scores (semantic entropy 0.810, naive entropy 0.797, cluster count 0.805), and
-   0.826 on NQ-Open, the highest of the four there (semantic entropy 0.797, naive entropy 0.800,
-   cluster count 0.793), though its confidence interval still overlaps the others; see
-   `../baseline/results/entropy_comparison_report.md` for the full comparison. Two differences
+   other three main detectors (semantic entropy 0.810, naive entropy 0.797, cluster count
+   0.805), and 0.826 on NQ-Open, the highest of the four there (semantic entropy 0.797, naive
+   entropy 0.800, cluster count 0.793) on that run. An independent re-run of the same question
+   set and seed on different GPU hardware reproduced every AUROC within interval but not this
+   ranking: SelfCheckGPT NLI came out lowest of the four on NQ-Open on that hardware (0.777), so
+   which detector ranks highest on NQ-Open looks like GPU-dependent noise rather than a real
+   effect; see `../baseline/results/entropy_comparison_report.md` for the full cross-GPU
+   comparison. Two differences
    from the paper remain: the paper uses a DeBERTa-v3-large model fine-tuned on MNLI, while the
    baseline uses `microsoft/deberta-large-mnli`, and the paper checks a separately generated main
    response against 20 samples, while this implementation checks one sample (the most probable
