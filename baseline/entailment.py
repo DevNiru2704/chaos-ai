@@ -40,14 +40,18 @@ class EntailmentModel:
 
     @torch.no_grad()
     def contradiction_prob(self, premise: str, hypothesis: str) -> float:
-        """Softmax probability that `premise` contradicts `hypothesis`, for the SelfCheckGPT
-        NLI-variant score (Manakul et al., EMNLP 2023)."""
+        """Probability that `premise` contradicts `hypothesis`, for the SelfCheckGPT NLI-variant
+        score (Manakul et al., EMNLP 2023). Follows the paper's formula exactly: softmax over
+        only the entailment and contradiction logits, with the neutral logit dropped, so the
+        score is not pulled down by an NLI model that often lands on neutral for short answers
+        (flagged by review on PR #19; see docs/semantic_entropy_vs_selfcheckgpt.md)."""
         inputs = self.tokenizer(premise, hypothesis, return_tensors="pt", truncation=True).to(
             self.device
         )
         logits = self.model(**inputs).logits[0]
-        probs = torch.softmax(logits, dim=-1)
-        return probs[self.contradiction_label_id].item()
+        two_class_logits = logits[[self.contradiction_label_id, self.entailment_label_id]]
+        probs = torch.softmax(two_class_logits, dim=-1)
+        return probs[0].item()
 
     def bidirectionally_entails(self, a: str, b: str) -> bool:
         if a.strip().lower() == b.strip().lower():
