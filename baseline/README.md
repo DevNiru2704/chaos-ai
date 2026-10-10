@@ -48,6 +48,17 @@ BASELINE_DATASET=nq_open BASELINE_NUM_QUESTIONS=100 python -m baseline.evaluate
 # writes results/baseline_run_nq_open.json
 ```
 
+## Figures
+
+```bash
+python -m baseline.make_figures
+```
+
+Reads `results/baseline_run_<dataset>.json` for each dataset that has one and writes
+`figures/fig_entropy_distributions.png` (entropy of correct vs. wrong answers) and
+`figures/fig_roc_curves.png` (ROC curves for semantic entropy, naive entropy and cluster count).
+Rerun it after any new `python -m baseline.evaluate` run.
+
 ## Reproducibility
 
 Running the same `BASELINE_SEED` twice on the same machine produces identical sampled answers
