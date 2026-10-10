@@ -2,11 +2,32 @@
   "summary": {
     "model": "Qwen/Qwen2.5-1.5B-Instruct",
     "nli_model": "microsoft/deberta-large-mnli",
+    "dataset": "trivia_qa",
     "num_questions": 100,
     "num_samples_per_question": 10,
-    "accuracy": 0.33,
-    "semantic_entropy_auroc": 0.7808683853459973,
-    "naive_entropy_auroc": 0.2700135685210312
+    "accuracy": 0.32,
+    "semantic_entropy_auroc": 0.8003216911764706,
+    "naive_entropy_auroc": 0.8042279411764706,
+    "naive_entropy_unnormalized_auroc": 0.7959558823529411,
+    "cluster_count_auroc": 0.8125,
+    "auroc_95ci": {
+      "semantic_entropy": [
+        0.6795567616463138,
+        0.8943014705882355
+      ],
+      "naive_entropy": [
+        0.695632798573975,
+        0.8877005347593583
+      ],
+      "naive_entropy_unnormalized": [
+        0.6782496782496783,
+        0.8919270833333333
+      ],
+      "cluster_count": [
+        0.7003432003432003,
+        0.9039661319073083
+      ]
+    }
   },
   "records": [
     {
@@ -26,22 +47,23 @@
       ],
       "sampled_answers": [
         "Manchester",
-        "Southport",
+        "Manchester",
+        "Bradford, West Yorkshire",
+        "Manchester",
+        "Manchester",
+        "Manchester",
+        "London",
+        "Manchester.",
         "Bath",
-        "Manchester",
-        "Manchester",
-        "Southampton",
-        "Bath",
-        "Birmingham",
-        "Manchester",
-        "Exeter"
+        "Manchester."
       ],
-      "num_clusters": 6,
-      "semantic_entropy": 1.3528292369328658,
-      "naive_predictive_entropy": 2.2398919073681154,
+      "num_clusters": 4,
+      "semantic_entropy": 0.6933416494004276,
+      "naive_predictive_entropy": 0.7303023616472879,
+      "naive_predictive_entropy_unnormalized": 2.070417457818985,
       "top_answer": "Manchester",
       "correct": false,
-      "elapsed_seconds": 1.99
+      "elapsed_seconds": 6.63
     },
     {
       "question": "What is the colour of the bull of an archery target?",
@@ -53,20 +75,21 @@
         "Red",
         "Red.",
         "Red",
-        "Red",
-        "Red.",
-        "Red.",
-        "Red.",
         "Red.",
         "Red",
-        "Red"
+        "Red",
+        "Red.",
+        "Red",
+        "Red",
+        "Red."
       ],
       "num_clusters": 1,
       "semantic_entropy": -0.0,
-      "naive_predictive_entropy": 2.2963844168497145,
+      "naive_predictive_entropy": 0.32520206371943156,
+      "naive_predictive_entropy_unnormalized": 0.7268648862838745,
       "top_answer": "Red.",
       "correct": false,
-      "elapsed_seconds": 0.6
+      "elapsed_seconds": 3.53
     },
     {
       "question": "Later a 'Blue Peter' presenter, who played 'Steven Taylor', an assistant to William Hartnell's 'Doctor Who'?",
@@ -75,23 +98,24 @@
         "Peter Purves"
       ],
       "sampled_answers": [
-        "John Barrowman",
-        "John Barrowman",
         "John Le Mesurier",
+        "Mark Sheen",
         "John Barrowman",
-        "Brian Blessed",
-        "Mark Wing-Davey",
+        "David Attenborough",
+        "Bob Baker",
+        "Mark Rylance",
+        "Mark Owen",
         "John Barrowman",
-        "Carol Ann Susi",
-        "David Suchet",
-        "Richard O'Sullivan"
+        "David Jason",
+        "Martin Bailey"
       ],
-      "num_clusters": 7,
-      "semantic_entropy": 1.501530376929835,
-      "naive_predictive_entropy": 2.2501512236972068,
+      "num_clusters": 9,
+      "semantic_entropy": 1.8996824218821924,
+      "naive_predictive_entropy": 1.103695722023646,
+      "naive_predictive_entropy_unnormalized": 4.232735878229141,
       "top_answer": "John Barrowman",
       "correct": false,
-      "elapsed_seconds": 1.28
+      "elapsed_seconds": 10.38
     },
     {
       "question": "When the egg is released from the ovary, what is left behind?",
@@ -118,23 +142,24 @@
         "Yellow bodies"
       ],
       "sampled_answers": [
-        "The corpus luteum.",
-        "Ciliated plug",
-        "Cylinder of granulosa cells",
-        "Cyst",
-        "The corpus luteum",
-        "Ceratohyale",
-        "The corpus luteum.",
+        "the corpus luteum",
+        "The remaining structure after an egg is released from the ovary is called a corona radiata.",
+        "cylinder of cells called a corpus luteum",
         "Cervix",
-        "Cleavage stage embryo",
-        "Cylinder of granulosa cells"
+        "cylindrical projection of the ovum called corpus luteum",
+        "Ceratinized corona radiata",
+        "cyst",
+        "cyst",
+        "cervix",
+        "The remaining structures are called the corpus luteum."
       ],
-      "num_clusters": 6,
-      "semantic_entropy": 1.6248951690602123,
-      "naive_predictive_entropy": 2.2825895911370737,
-      "top_answer": "The corpus luteum.",
-      "correct": true,
-      "elapsed_seconds": 1.54
+      "num_clusters": 8,
+      "semantic_entropy": 2.0237035730691,
+      "naive_predictive_entropy": 0.6730808683309548,
+      "naive_predictive_entropy_unnormalized": 5.548517169058323,
+      "top_answer": "The remaining structure after an egg is released from the ovary is called a corona radiata.",
+      "correct": false,
+      "elapsed_seconds": 15.36
     },
     {
       "question": "\"Which veteran rock singer released the album \"\"The Healing Game\"\" in 1997?\"",
@@ -155,21 +180,22 @@
       "sampled_answers": [
         "Bon Jovi",
         "Bon Jovi",
+        "Alice Cooper",
         "Bon Jovi",
-        "Bob Seger",
-        "Rushie",
-        "Joe Satriani",
         "Guns N' Roses",
-        "Bob Seger",
-        "R.E.M.",
-        "Bon Jovi"
+        "Bon Jovi",
+        "Joe Cocker",
+        "Tom Petty",
+        "Bon Jovi",
+        "Ringo Starr"
       ],
       "num_clusters": 6,
-      "semantic_entropy": 1.3758250774597303,
-      "naive_predictive_entropy": 2.2441402934907027,
+      "semantic_entropy": 1.1972443692741428,
+      "naive_predictive_entropy": 0.570501729597648,
+      "naive_predictive_entropy_unnormalized": 2.204980223625898,
       "top_answer": "Bon Jovi",
       "correct": false,
-      "elapsed_seconds": 1.0
+      "elapsed_seconds": 6.75
     },
     {
       "question": "Which Christian festival day is held 40 days after the resurrection of Christ ?",
@@ -201,23 +227,24 @@
         "The Descent of the Holy Spirit"
       ],
       "sampled_answers": [
-        "Easter Monday",
-        "Easter Sunday.",
-        "Easter Sunday.",
-        "Easter Day",
+        "Easter Sunday",
         "Easter Sunday",
         "Pentecost",
         "Easter Day",
+        "Easter Sunday.",
         "Easter Sunday",
-        "Pentecost",
-        "Easter Sunday."
+        "Easter Sunday",
+        "Easter Sunday.",
+        "Easter Sunday",
+        "Palm Sunday"
       ],
       "num_clusters": 4,
-      "semantic_entropy": 1.1415111070907977,
-      "naive_predictive_entropy": 2.2915673412707322,
+      "semantic_entropy": 0.8133816418909134,
+      "naive_predictive_entropy": 0.33897732496261596,
+      "naive_predictive_entropy_unnormalized": 1.471464428305626,
       "top_answer": "Easter Sunday",
       "correct": false,
-      "elapsed_seconds": 1.14
+      "elapsed_seconds": 6.72
     },
     {
       "question": "What nationality is singer Rhianna?",
@@ -228,23 +255,24 @@
         "Barbadian (disambiguation)"
       ],
       "sampled_answers": [
-        "Bolivia",
-        "British",
-        "British",
-        "Bermudian",
-        "British",
-        "British",
-        "British",
         "Canadian",
         "Bolivian",
-        "Brittany Nicole McCrary"
+        "Canadian",
+        "Bolivian",
+        "Canadian",
+        "British",
+        "Canadian",
+        "Bermudian",
+        "Belizean",
+        "British"
       ],
       "num_clusters": 5,
-      "semantic_entropy": 1.2448690729142668,
-      "naive_predictive_entropy": 2.2578765117200783,
+      "semantic_entropy": 1.507395185872625,
+      "naive_predictive_entropy": 0.5983135421574116,
+      "naive_predictive_entropy_unnormalized": 1.8703625679016114,
       "top_answer": "British",
       "correct": false,
-      "elapsed_seconds": 0.95
+      "elapsed_seconds": 5.81
     },
     {
       "question": "On a map of the London Underground, what colour is the Northern Line?",
@@ -268,23 +296,24 @@
         "BLACK"
       ],
       "sampled_answers": [
-        "Black",
-        "Black",
         "Red",
-        "Green",
         "blue",
         "Red",
+        "Black",
+        "blue",
         "Red",
-        "Red",
+        "Blue",
+        "blue",
         "Red",
         "Red"
       ],
-      "num_clusters": 4,
-      "semantic_entropy": 0.8287105214880944,
-      "naive_predictive_entropy": 2.256168185954924,
+      "num_clusters": 3,
+      "semantic_entropy": 0.835782864293671,
+      "naive_predictive_entropy": 0.7293182730674743,
+      "naive_predictive_entropy_unnormalized": 1.4586365461349486,
       "top_answer": "Red",
       "correct": false,
-      "elapsed_seconds": 0.53
+      "elapsed_seconds": 3.19
     },
     {
       "question": "The A1 is the longest A-road in the UK. What is the longest A-road entirely in England?",
@@ -298,23 +327,24 @@
         "A38 roads"
       ],
       "sampled_answers": [
-        "M60 East Midlands Motorway",
-        "M62",
-        "M62",
+        "M60 Manchester-Bury-Salford-Nuneaton-Portsmouth-Ashford-Aylesbury-Rochdale.",
         "M6",
+        "M60 Manchester to London Expressway",
         "M62",
-        "M60 Tyne Tunnel",
-        "M6",
-        "M60 Eastlink.",
-        "M6",
-        "M60 Manchester to Dublin Expressway (M60)"
+        "M60 Manchester to London Expressway",
+        "M62.",
+        "M60 Manchester-Birmingham-Accrington-Rochester.",
+        "M60 Manchester Airport Link",
+        "M62",
+        "M60 East Midlands Motorway"
       ],
-      "num_clusters": 6,
-      "semantic_entropy": 1.5471737109733912,
-      "naive_predictive_entropy": 2.2803044745008805,
+      "num_clusters": 7,
+      "semantic_entropy": 1.7590800481135629,
+      "naive_predictive_entropy": 0.5861213606330355,
+      "naive_predictive_entropy_unnormalized": 6.646177436411381,
       "top_answer": "M62",
       "correct": false,
-      "elapsed_seconds": 1.31
+      "elapsed_seconds": 14.73
     },
     {
       "question": "In what capacity did author Ernest Hemingway serve during the First World War?",
@@ -336,23 +366,24 @@
         "Emergency medical technicians"
       ],
       "sampled_answers": [
-        "Hemingway served in the Italian Army's infantry division.",
-        "Ernest Hemingway served in the United States Navy during World War I.",
-        "Hemingway served in France with the Italian Expeditionary Force as a ambulance driver.",
-        "reporter",
-        "Hemingway served in the Italian Army during World War I.",
-        "Private in the U.S. Army.",
-        "Hemingway served as an ambulance driver in the Italian Army's Red Cross.",
         "Reporter.",
-        "Private in the U.S. Army Signal Corps.",
-        "Hemingway served as a combat reporter for the Red Cross ambulance unit in France."
+        "War correspondent.",
+        "journalist",
+        "Reporter for Red Cross ambulance unit in Italy.",
+        "journalist",
+        "War correspondent.",
+        "Hemingway served in the Italian army as a lieutenant.",
+        "War correspondent",
+        "Hemingway served as an ambulance driver in the Italian Army's AEF (American Expeditionary Force) during World War I.",
+        "Ernest Hemingway served in the Italian Army."
       ],
-      "num_clusters": 9,
-      "semantic_entropy": 2.1808530661129044,
-      "naive_predictive_entropy": 2.2888333680051947,
-      "top_answer": "Ernest Hemingway served in the United States Navy during World War I.",
+      "num_clusters": 6,
+      "semantic_entropy": 1.646776323874194,
+      "naive_predictive_entropy": 0.7068466735650332,
+      "naive_predictive_entropy_unnormalized": 5.281304233521223,
+      "top_answer": "Ernest Hemingway served in the Italian Army.",
       "correct": false,
-      "elapsed_seconds": 2.88
+      "elapsed_seconds": 13.07
     },
     {
       "question": "Who was crowned MotoGP World Champion after he finished third in the Malaysian Grand Prix on 10 October 2010?",
@@ -361,23 +392,24 @@
         "Jorge Lorenzo"
       ],
       "sampled_answers": [
+        "Marc M\u00e1rquez",
         "Valentino Rossi",
-        "Marc Marquez",
-        "Marc Marquez",
-        "Marc Marquez",
-        "Marc Marquez",
-        "Bradley Smith",
-        "Marc Marquez",
-        "Marc Marquez",
         "Jack Miller",
-        "Tyrell Palmer"
+        "Bradley Smith",
+        "Jack Miller",
+        "Tyco BMW's Casey Stoner.",
+        "Dani Pedrosa",
+        "Valentino Rossi",
+        "Alex Barros",
+        "Jack Miller"
       ],
-      "num_clusters": 5,
-      "semantic_entropy": 1.0736348840918073,
-      "naive_predictive_entropy": 2.277112160273156,
-      "top_answer": "Marc Marquez",
+      "num_clusters": 7,
+      "semantic_entropy": 1.81036783681151,
+      "naive_predictive_entropy": 0.6873409490452872,
+      "naive_predictive_entropy_unnormalized": 3.159255900979042,
+      "top_answer": "Dani Pedrosa",
       "correct": false,
-      "elapsed_seconds": 0.91
+      "elapsed_seconds": 8.79
     },
     {
       "question": "The thoroughfare where fictional Sweeny Todd had his barber shop?",
@@ -386,23 +418,24 @@
         "Fleet Street, London"
       ],
       "sampled_answers": [
-        "Gough Street",
-        "Fogelstraat",
-        "Broadway",
-        "Glasgow Street",
-        "Broadway",
-        "East 13th Street",
-        "Broadway",
-        "Gangway",
         "Goulash Street",
-        "Soho Street"
+        "Saffron Hill",
+        "Fogelsville Road",
+        "Goulaw Street",
+        "Broadway",
+        "Greaseweasel Lane",
+        "Greeley Street",
+        "Cherry Tree Lane",
+        "Soho Lane",
+        "Sweeneys Corner Ale House"
       ],
-      "num_clusters": 7,
-      "semantic_entropy": 1.7776435834503925,
-      "naive_predictive_entropy": 2.2874799842333653,
-      "top_answer": "East 13th Street",
+      "num_clusters": 8,
+      "semantic_entropy": 2.004866924903592,
+      "naive_predictive_entropy": 0.983916377996405,
+      "naive_predictive_entropy_unnormalized": 5.354019713401795,
+      "top_answer": "Broadway",
       "correct": false,
-      "elapsed_seconds": 1.2
+      "elapsed_seconds": 11.67
     },
     {
       "question": "Who was the Principal Conductor of the Halle Orchestra from 1943 to 1970?",
@@ -417,21 +450,22 @@
       "sampled_answers": [
         "Wilhelm Furtw\u00e4ngler",
         "Wilhelm Furtw\u00e4ngler",
+        "Egon Wellesz",
+        "Sir Georg Solti",
         "Wilhelm Furtw\u00e4ngler",
         "Wilhelm Furtwangler",
-        "Erich Kleiber",
-        "Fritz Reiner",
         "Wilhelm Furtw\u00e4ngler",
-        "Erich Kleiber",
-        "Wilhelm Furtwangler",
-        "Wilhelm Furtwangler"
+        "Wilhelm Furtw\u00e4ngler",
+        "Wilhelm Furtw\u00e4ngler",
+        "Wilhelm Furtw\u00e4ngler"
       ],
       "num_clusters": 3,
-      "semantic_entropy": 0.6334965396668404,
-      "naive_predictive_entropy": 2.2767109195876727,
+      "semantic_entropy": 0.40660250661365005,
+      "naive_predictive_entropy": 0.24258528389036654,
+      "naive_predictive_entropy_unnormalized": 1.5754285246133803,
       "top_answer": "Wilhelm Furtw\u00e4ngler",
       "correct": false,
-      "elapsed_seconds": 1.3
+      "elapsed_seconds": 9.4
     },
     {
       "question": "In the Children?s TV series Peppa Pig who is Peppa's best friend?",
@@ -440,23 +474,24 @@
         "Suzy"
       ],
       "sampled_answers": [
-        "Mummy Pig",
-        "Mummy Pig",
-        "Mummy Pig",
-        "Mummy Pig",
-        "Mudkip.",
-        "Mudki",
-        "Mudki",
         "Mudkipper",
         "Mummy Pig",
-        "Mummy Pig"
+        "Mummy Pig",
+        "Mudkip",
+        "Mummy Pig",
+        "Mudkip the Piggie",
+        "Mudkipper.",
+        "Mudkipper",
+        "Mummy Pig",
+        "Mudkip"
       ],
-      "num_clusters": 2,
-      "semantic_entropy": 0.6151327844025314,
-      "naive_predictive_entropy": 2.2756150860488065,
+      "num_clusters": 3,
+      "semantic_entropy": 0.8882076965082023,
+      "naive_predictive_entropy": 0.42062424441178636,
+      "naive_predictive_entropy_unnormalized": 2.2076640754938124,
       "top_answer": "Mummy Pig",
       "correct": false,
-      "elapsed_seconds": 0.87
+      "elapsed_seconds": 7.45
     },
     {
       "question": "In what event did Bruce Jenner win a gold medal at the 1976 Olympics?",
@@ -469,23 +504,24 @@
         "Decathlete"
       ],
       "sampled_answers": [
+        "Olympic decathlon.",
+        "Winter Olympics",
         "track and field",
-        "Bruce Jenner won a gold medal in men's decathlon at the 1976 Summer Olympics in Montreal.",
         "Bruce Jenner won a gold medal in the decathlon at the 1976 Summer Olympics.",
-        "Olympic Track and Field Men's Decathlon",
-        "The 1976 Montreal Summer Olympics.",
-        "track and field",
-        "track and field",
         "Bruce Jenner won a gold medal in men's decathlon at the 1976 Summer Olympics in Montreal.",
-        "track and field",
-        "Olympic Decathlon"
+        "Olympic Games badminton mixed doubles",
+        "Winter Olympics",
+        "The Winter Olympics",
+        "Bruce Jenner won a gold medal in track and field events at the 1976 Montreal Olympics.",
+        "track and field"
       ],
-      "num_clusters": 6,
-      "semantic_entropy": 1.5438791451785097,
-      "naive_predictive_entropy": 2.2882449654989356,
+      "num_clusters": 7,
+      "semantic_entropy": 1.8771444070447156,
+      "naive_predictive_entropy": 0.6415917325006129,
+      "naive_predictive_entropy_unnormalized": 4.304998639971018,
       "top_answer": "Bruce Jenner won a gold medal in men's decathlon at the 1976 Summer Olympics in Montreal.",
       "correct": true,
-      "elapsed_seconds": 2.28
+      "elapsed_seconds": 16.65
     },
     {
       "question": "Whose character ran a bookshop in the film 'Notting Hill'?",
@@ -495,23 +531,24 @@
         "Hugh John Mungo Grant"
       ],
       "sampled_answers": [
-        "Juliette Lewis ran a bookshop in the film 'Notting Hill'.",
-        "Julian Sands ran a bookshop in the 1999 romantic comedy \"Notting Hill.\"",
+        "Juliet Aubrey",
+        "Gavin Rossdale from pop band Blur.",
         "Juliette Lewis",
-        "Hugh Grant",
-        "Hugh Grant's character ran a bookshop in the film 'Notting Hill'.",
+        "Juliet Stevenson",
+        "Juliet Aubrey",
         "Juliette Binoche",
-        "Ewan McGregor's character ran a bookshop in the film 'Notting Hill'.",
-        "Ewan McGregor's character ran a bookshop in the film 'Notting Hill'.",
-        "Vincent Emanuele",
-        "Ewan McGregor's character ran a bookshop in the film 'Notting Hill'."
+        "Gwyneth Paltrow's character ran a bookshop in the film 'Notting Hill'.",
+        "Juliette Lewis",
+        "Juliet Aubrey ran a bookshop in the film 'Notting Hill'.",
+        "Juliette Binoche's character ran a bookshop in the film 'Notting Hill'."
       ],
       "num_clusters": 8,
-      "semantic_entropy": 1.8570179385110859,
-      "naive_predictive_entropy": 2.2651600950510415,
-      "top_answer": "Hugh Grant's character ran a bookshop in the film 'Notting Hill'.",
-      "correct": true,
-      "elapsed_seconds": 2.98
+      "semantic_entropy": 1.9812195852047219,
+      "naive_predictive_entropy": 0.5612477925457373,
+      "naive_predictive_entropy_unnormalized": 4.295068348199129,
+      "top_answer": "Juliette Binoche's character ran a bookshop in the film 'Notting Hill'.",
+      "correct": false,
+      "elapsed_seconds": 16.83
     },
     {
       "question": "How many hearts does an earthworm have",
@@ -524,20 +561,21 @@
         "One",
         "One",
         "One",
+        "One",
+        "One",
+        "One",
         "One heart",
         "One",
         "One",
-        "One",
-        "One",
-        "One",
-        "One heart"
+        "One"
       ],
       "num_clusters": 2,
-      "semantic_entropy": 0.4592227263613585,
-      "naive_predictive_entropy": 2.300063351736366,
+      "semantic_entropy": 0.2888105733792934,
+      "naive_predictive_entropy": 0.21061109950145088,
+      "naive_predictive_entropy_unnormalized": 0.4593756407499313,
       "top_answer": "One",
       "correct": false,
-      "elapsed_seconds": 0.41
+      "elapsed_seconds": 2.81
     },
     {
       "question": "The Sandinista National Liberation Front ruled from 1979 to 1990, initially as part of a Junta of National Reconstruction, in which country?",
@@ -573,10 +611,11 @@
       ],
       "num_clusters": 1,
       "semantic_entropy": -0.0,
-      "naive_predictive_entropy": 2.3025850929940455,
+      "naive_predictive_entropy": -0.0,
+      "naive_predictive_entropy_unnormalized": -0.0,
       "top_answer": "Nicaragua",
       "correct": true,
-      "elapsed_seconds": 0.82
+      "elapsed_seconds": 4.78
     },
     {
       "question": "Masu, Chum, and Coho are all types of what?",
@@ -593,6 +632,7 @@
       ],
       "sampled_answers": [
         "salmon",
+        "fish",
         "salmon",
         "salmon",
         "salmon",
@@ -600,15 +640,15 @@
         "salmon",
         "salmon",
         "salmon",
-        "salmon",
-        "fish"
+        "salmon"
       ],
       "num_clusters": 2,
-      "semantic_entropy": 0.15397050788937833,
-      "naive_predictive_entropy": 2.2727931661443024,
+      "semantic_entropy": 0.15480911965603544,
+      "naive_predictive_entropy": 0.17086784094572066,
+      "naive_predictive_entropy_unnormalized": 0.3972216859459877,
       "top_answer": "salmon",
       "correct": true,
-      "elapsed_seconds": 0.55
+      "elapsed_seconds": 3.89
     },
     {
       "question": "\"Tom and Ben Cooper play international cricket for which \"\"non-test playing\"\" country?\"",
@@ -643,23 +683,24 @@
         "Netherlands (European territory)"
       ],
       "sampled_answers": [
-        "Australia",
-        "Somalia",
-        "New Zealand",
-        "New Zealand",
-        "Somalia",
-        "Australia",
+        "England",
         "Australia",
         "Pakistan",
+        "Pakistan",
         "Bangladesh",
-        "West Indies"
+        "Australia",
+        "Somalia",
+        "West Indies",
+        "England",
+        "Australia"
       ],
       "num_clusters": 6,
-      "semantic_entropy": 1.6083340216343318,
-      "naive_predictive_entropy": 2.284705539041148,
-      "top_answer": "New Zealand",
+      "semantic_entropy": 1.6180734380792088,
+      "naive_predictive_entropy": 0.9292337288459143,
+      "naive_predictive_entropy_unnormalized": 2.132444331049919,
+      "top_answer": "Australia",
       "correct": false,
-      "elapsed_seconds": 0.76
+      "elapsed_seconds": 5.65
     },
     {
       "question": "Herman Van Rompuy became first Permanent President of what?",
@@ -682,23 +723,24 @@
         "European Council"
       ],
       "sampled_answers": [
-        "European Council",
-        "European Council",
-        "European Council",
-        "European Council.",
         "European Council.",
         "European Commission",
-        "European Council.",
+        "European Council",
         "European Council.",
         "European Commission",
-        "European Council"
+        "European Council",
+        "European Council.",
+        "European Council",
+        "European Council.",
+        "European Commission."
       ],
       "num_clusters": 2,
-      "semantic_entropy": 0.45053627765980964,
-      "naive_predictive_entropy": 2.2839700671001477,
+      "semantic_entropy": 0.563946753530632,
+      "naive_predictive_entropy": 0.4005604108174642,
+      "naive_predictive_entropy_unnormalized": 1.3224289864301682,
       "top_answer": "European Council.",
       "correct": true,
-      "elapsed_seconds": 0.74
+      "elapsed_seconds": 5.8
     },
     {
       "question": "Name the singer who, along with Vince Clarke, made up the pop group Yazoo?",
@@ -709,23 +751,24 @@
         "Allison Moyet"
       ],
       "sampled_answers": [
-        "Steve Strange",
-        "Phil Collins",
-        "Andrew Whitehouse",
-        "Steve Strange",
-        "Stephane Joseph",
         "Stephen Morris",
-        "Steph Reid",
-        "Stephanie Cragg",
+        "James Murphy",
+        "Suzanne Vega",
         "Andy Bell",
-        "Andrew King"
+        "Andy Bell",
+        "Andy Bell",
+        "Phil Collins",
+        "Andy Bell",
+        "Andy Bell",
+        "Andy Bell"
       ],
-      "num_clusters": 9,
-      "semantic_entropy": 2.032123095063882,
-      "naive_predictive_entropy": 2.2096244177042044,
+      "num_clusters": 5,
+      "semantic_entropy": 0.8484103139370716,
+      "naive_predictive_entropy": 0.7460436092813809,
+      "naive_predictive_entropy_unnormalized": 2.4174519762396813,
       "top_answer": "Andy Bell",
       "correct": false,
-      "elapsed_seconds": 1.27
+      "elapsed_seconds": 3.59
     },
     {
       "question": "It is said that you can't sink in this sea, what sea is it?",
@@ -751,22 +794,23 @@
       ],
       "sampled_answers": [
         "Mediterranean Sea",
+        "milk",
+        "mexican\u7063",
         "ocean",
-        "margins",
-        "magma",
-        "ocean",
-        "mudflat",
-        "magnitudo sea",
         "mexican ocean",
-        "ocean",
-        "Mediterranean Sea"
+        "mattawa canal",
+        "marmara sea",
+        "marmalade",
+        "margaritaville sea",
+        "marmara sea"
       ],
-      "num_clusters": 7,
-      "semantic_entropy": 1.7343929697809934,
-      "naive_predictive_entropy": 2.2476455330055143,
+      "num_clusters": 8,
+      "semantic_entropy": 1.8688809369909833,
+      "naive_predictive_entropy": 0.7400729396655445,
+      "naive_predictive_entropy_unnormalized": 3.5181103944778442,
       "top_answer": "Mediterranean Sea",
       "correct": false,
-      "elapsed_seconds": 1.17
+      "elapsed_seconds": 3.64
     },
     {
       "question": "Which group did Steve Marriot go on to form when he left the 'Small Faces'?",
@@ -778,23 +822,24 @@
         "Humble pie"
       ],
       "sampled_answers": [
-        "Kingsmen",
-        "Zappa Band",
-        "The Rolling Stones.",
-        "Toto",
-        "The Rolling Stones.",
-        "The Rolling Stones",
-        "The Small Faces.",
+        "Mott the Hoople",
+        "Electric Light Orchestra (ELO)",
+        "Eagles",
         "The Rolling Stones.",
         "The Small Faces",
-        "Electric Light Orchestra (ELO)"
+        "Marquee Moon Band",
+        "Eagles",
+        "Eurythmics",
+        "Eagles",
+        "The Rolling Stones"
       ],
-      "num_clusters": 6,
-      "semantic_entropy": 1.5105704351776628,
-      "naive_predictive_entropy": 2.27697759244814,
-      "top_answer": "The Small Faces.",
+      "num_clusters": 7,
+      "semantic_entropy": 1.770995907998874,
+      "naive_predictive_entropy": 0.6979383367051681,
+      "naive_predictive_entropy_unnormalized": 3.5103682920336725,
+      "top_answer": "The Rolling Stones.",
       "correct": false,
-      "elapsed_seconds": 1.29
+      "elapsed_seconds": 3.54
     },
     {
       "question": "In which arcade game, would you find ghosts called Inky, Pinky, Blinky and Clyde?",
@@ -844,23 +889,24 @@
         "Pac-Man (board game)"
       ],
       "sampled_answers": [
-        "Pac-Man",
-        "Terraria",
-        "Super Mario Bros.",
-        "Super Mario Bros.",
-        "Super Mario Bros.",
-        "Super Mario Bros.",
-        "Centipede.",
         "Space Invaders",
-        "Terrifics!",
-        "Pac-Man."
+        "Terraria",
+        "Pac-Man",
+        "Super Mario Bros.",
+        "Terraria",
+        "Pac-Man",
+        "Pac-Man",
+        "Pac-Man",
+        "Pac-Man",
+        "Pac-Man"
       ],
-      "num_clusters": 5,
-      "semantic_entropy": 1.3845328345225374,
-      "naive_predictive_entropy": 2.2735393795476586,
+      "num_clusters": 4,
+      "semantic_entropy": 1.022864673549703,
+      "naive_predictive_entropy": 0.48665601104497913,
+      "naive_predictive_entropy_unnormalized": 1.719147977232933,
       "top_answer": "Pac-Man",
       "correct": true,
-      "elapsed_seconds": 1.14
+      "elapsed_seconds": 2.4
     },
     {
       "question": "What Canadian-born teen idol of the 1950s-60s wrote the lyrics to Sinatra's song My Way?",
@@ -874,23 +920,24 @@
         "Paul Albert Anka"
       ],
       "sampled_answers": [
+        "Buddy Holly",
+        "Kim Weston",
+        "Cecil Cook",
+        "Buddy Holly",
+        "Donny Osmond",
+        "Vince Tornatore",
         "Jim Croce",
-        "Neil Diamond",
-        "Jim Croce",
-        "Tom Jones",
-        "Jim Croce",
-        "Gordie Lifton",
-        "Barbra Streisand",
-        "The Guess Who",
-        "Paul Anka",
-        "The young singer-songwriter in question was Donovan. He wrote the lyrics for Frank Sinatra's hit \"My Way.\""
+        "Tommy Steele",
+        "Donny Osmond",
+        "Buddy Holly"
       ],
-      "num_clusters": 8,
-      "semantic_entropy": 1.9553215511949054,
-      "naive_predictive_entropy": 2.2788182392846554,
-      "top_answer": "Barbra Streisand",
+      "num_clusters": 7,
+      "semantic_entropy": 1.6815017724610655,
+      "naive_predictive_entropy": 0.8771947492659091,
+      "naive_predictive_entropy_unnormalized": 3.748279133439064,
+      "top_answer": "Buddy Holly",
       "correct": false,
-      "elapsed_seconds": 1.55
+      "elapsed_seconds": 3.52
     },
     {
       "question": "Which continent has the world's highest waterfall, largest river by volume, longest mountain range, driest place, largest rainforest, highest capital city, and highest commercially navigable lake?",
@@ -922,23 +969,24 @@
         "South America"
       ],
       "sampled_answers": [
-        "North America",
-        "North America",
-        "Africa",
-        "Africa",
-        "North America",
-        "Africa",
         "Asia",
+        "North America",
+        "Asia",
+        "Africa",
+        "Africa",
+        "Africa",
+        "Africa",
         "Africa",
         "North America",
         "Africa"
       ],
       "num_clusters": 3,
-      "semantic_entropy": 0.8066346514363869,
-      "naive_predictive_entropy": 2.2674943743766276,
+      "semantic_entropy": 0.7410619230651373,
+      "naive_predictive_entropy": 0.4489111353953679,
+      "naive_predictive_entropy_unnormalized": 1.0052560031414033,
       "top_answer": "Africa",
       "correct": false,
-      "elapsed_seconds": 0.62
+      "elapsed_seconds": 1.93
     },
     {
       "question": "Which letter of the Greek alphabet when written looks like a capital P ?",
@@ -955,22 +1003,23 @@
       ],
       "sampled_answers": [
         "Pi (\u03a0)",
-        "Omega (\u03a9)",
-        "Pi",
-        "Omega (\u03a9)",
-        "Theta (\u0398)",
         "Pi (\u03a0)",
-        "Pi",
+        "Omega (\u03a9)",
         "Pi (\u03a0)",
+        "Omega",
         "Pi",
-        "Pi (\u03a0)"
+        "Omega",
+        "Pi",
+        "Theta",
+        "Theta"
       ],
       "num_clusters": 3,
-      "semantic_entropy": 0.7710624963602566,
-      "naive_predictive_entropy": 2.276680864979352,
+      "semantic_entropy": 0.7977151315037552,
+      "naive_predictive_entropy": 0.8158239042758941,
+      "naive_predictive_entropy_unnormalized": 1.918695431947708,
       "top_answer": "Pi (\u03a0)",
       "correct": false,
-      "elapsed_seconds": 0.86
+      "elapsed_seconds": 2.24
     },
     {
       "question": "What is Australian slang for an outside lavatory?",
@@ -978,23 +1027,24 @@
         "Dunny"
       ],
       "sampled_answers": [
-        "Porto\u53a2",
-        "Toilet stall",
-        "Toilet.",
-        "Bath room",
         "Toilet\u53a2",
-        "Toilet\u8e72\u4f4d",
+        "Bathroom",
+        "Bogy-box",
+        "Toilet",
+        "Toilet\u53a2",
+        "Porto",
+        "Toilet\u8e72\u5751",
         "Porte-joie",
-        "Toilet\u53a2",
-        "Toilet stall",
-        "Bathroom."
+        "Porto.",
+        "Toilet\u53a2"
       ],
-      "num_clusters": 7,
-      "semantic_entropy": 1.8031312709307545,
-      "naive_predictive_entropy": 2.2276100397009984,
+      "num_clusters": 6,
+      "semantic_entropy": 1.5117253892555347,
+      "naive_predictive_entropy": 0.828922146310409,
+      "naive_predictive_entropy_unnormalized": 3.147832287847996,
       "top_answer": "Toilet\u53a2",
       "correct": false,
-      "elapsed_seconds": 1.37
+      "elapsed_seconds": 3.03
     },
     {
       "question": "\"Which German social economist of Jewish descent, expelled from Germany and France, co-wrote in London \"\"The Communist Manifesto\"\" and \"\"Das Kapital\"\"?\"",
@@ -1028,10 +1078,11 @@
       ],
       "num_clusters": 1,
       "semantic_entropy": -0.0,
-      "naive_predictive_entropy": 2.3025850929940455,
+      "naive_predictive_entropy": -0.0,
+      "naive_predictive_entropy_unnormalized": -0.0,
       "top_answer": "Karl Marx",
       "correct": true,
-      "elapsed_seconds": 0.75
+      "elapsed_seconds": 1.6
     },
     {
       "question": "Canadian Florence Nightingale Graham dropped out of nursing school in Toronto and joined her elder brother in New York City, working as a bookkeeper for the E.R. Squibb Pharmaceuticals Company. By what name is she better known?",
@@ -1041,23 +1092,24 @@
         "Florence Nightingale Graham"
       ],
       "sampled_answers": [
-        "Florence Nightingale Graham is better known by her married name, which is Helen Graham.",
-        "Florence Nightingale Graham is better known by her married name, Nightingale.",
-        "Florence Nightingale Graham is better known by her married name, Ernest.",
-        "Florence Nightingale Graham was better known by her married name, which is Florence Nightingale.",
+        "Florence Nightingale Graham was better known by her married name, Ernestine Nightingale Graham.",
+        "Florence Nightingale Graham is better known by her married name, Helen Graham.",
+        "Florence Nightingale Graham is better known by the name \"Fanny\".",
+        "Florence Nightingale Graham is better known by her married name, which was Florence Nightingale Graham.",
+        "Florence Nightingale Graham is better known by her married name, Helen Graham.",
+        "Florence Nightingale Graham was better known by the name of Elizabeth Blackwell.",
+        "Florence Nightingale Graham was better known by her married name, Ernestine Mary Graham.",
         "Florence Nightingale Graham is better known by her married name, Florence Nightingale.",
-        "Florence Nightingale Graham was better known by her married name, which is Clara Barton.",
-        "Florence Nightingale Graham is better known by the name Ethel Merman.",
-        "Florence Nightingale Graham is better known by her married name, Helen Graham.",
-        "Florence Nightingale Graham is better known by her married name, Helen Graham.",
-        "Florence Nightingale Graham is better known by the pseudonym \"Nellie Bly\"."
+        "Florence Nightingale Graham is better known by the pseudonym \"Clara Barton\".",
+        "Florence Nightingale Graham is better known by her married name, which is Elizabeth Van Buren Graham."
       ],
-      "num_clusters": 6,
-      "semantic_entropy": 1.5964109584967832,
-      "naive_predictive_entropy": 2.2977455354711593,
+      "num_clusters": 8,
+      "semantic_entropy": 1.9781941932587106,
+      "naive_predictive_entropy": 0.30049545949239065,
+      "naive_predictive_entropy_unnormalized": 5.9210306197404865,
       "top_answer": "Florence Nightingale Graham is better known by her married name, Florence Nightingale.",
       "correct": true,
-      "elapsed_seconds": 3.83
+      "elapsed_seconds": 9.22
     },
     {
       "question": "\"What year did Jean-Francois Champollion publish the first correct translation of Egyptian hieroglyphs from the Rosetta Stone, the Roman Catholic Church take Galileo Galilei's \"\"Dialogue\"\" off their list of banned books, and Britain repeal the death penalty for over 100 crimes?\"",
@@ -1079,10 +1131,11 @@
       ],
       "num_clusters": 1,
       "semantic_entropy": -0.0,
-      "naive_predictive_entropy": 2.3025850929940455,
+      "naive_predictive_entropy": -0.0,
+      "naive_predictive_entropy_unnormalized": -0.0,
       "top_answer": "1822",
       "correct": true,
-      "elapsed_seconds": 0.91
+      "elapsed_seconds": 1.34
     },
     {
       "question": "What colour is the bottom stripe on the U.S. flag?",
@@ -1121,23 +1174,24 @@
         "Redness"
       ],
       "sampled_answers": [
+        "Red",
+        "Red",
+        "Red",
+        "Red",
         "red",
         "Red",
         "Red",
         "Red",
         "Red",
-        "Red",
-        "Red",
-        "red",
-        "red",
         "red"
       ],
       "num_clusters": 1,
       "semantic_entropy": -0.0,
-      "naive_predictive_entropy": 2.29147056718252,
+      "naive_predictive_entropy": 0.27570290565490724,
+      "naive_predictive_entropy_unnormalized": 0.5514058113098145,
       "top_answer": "Red",
       "correct": true,
-      "elapsed_seconds": 0.35
+      "elapsed_seconds": 0.69
     },
     {
       "question": "Which geological period is named after an ancient tribe which once inhabited South Wales?",
@@ -1168,23 +1222,24 @@
         "Silurian era"
       ],
       "sampled_answers": [
-        "The Ordovician period is named after the ancient Welsh tribe of the Ordovices.",
-        "Palaeogene",
-        "Palaeogene",
+        "Devonian",
+        "Palaeogene Period",
         "Palaeogene",
         "Devonian",
-        "The Carboniferous",
+        "The Ordovician.",
         "Devonian",
+        "Paleogene",
         "Palaeogene",
-        "The Ordovician period.",
+        "Paleogene",
         "Palaeogene"
       ],
-      "num_clusters": 5,
-      "semantic_entropy": 1.223374614952451,
-      "naive_predictive_entropy": 2.280423757494504,
+      "num_clusters": 3,
+      "semantic_entropy": 0.8640797185575884,
+      "naive_predictive_entropy": 0.5112424990286429,
+      "naive_predictive_entropy_unnormalized": 1.966702888906002,
       "top_answer": "Palaeogene",
       "correct": false,
-      "elapsed_seconds": 1.28
+      "elapsed_seconds": 1.68
     },
     {
       "question": "Which 1959 film starred Peter Sellers as shop steward Fred Kite?",
@@ -1196,23 +1251,24 @@
         "I'M ALL RIGHT JACK"
       ],
       "sampled_answers": [
+        "The Thirty-Nine Steps",
+        "The Thirty-Nine Steps.",
+        "Kindergarten Cop",
+        "The Great Race",
+        "The Ladykillers",
         "The Great Dictator",
-        "The Producers",
-        "The Ladykillers",
-        "The Private Life of Henry VIII",
-        "The Ladykillers",
+        "The Great Dictator",
+        "Kinderscience",
         "The Private Life of Sherlock Holmes",
-        "The Great Dictator",
-        "The 1959 film starring Peter Sellers as shop steward Fred Kite was \"Being There.\"",
-        "Briefly: The Great Race.",
-        "The Ladykillers"
+        "The Producers"
       ],
-      "num_clusters": 7,
-      "semantic_entropy": 1.7935586738164804,
-      "naive_predictive_entropy": 2.276958774623888,
-      "top_answer": "The 1959 film starring Peter Sellers as shop steward Fred Kite was \"Being There.\"",
+      "num_clusters": 8,
+      "semantic_entropy": 1.940566182641387,
+      "naive_predictive_entropy": 0.6481629468855404,
+      "naive_predictive_entropy_unnormalized": 3.281754542887211,
+      "top_answer": "The Great Dictator",
       "correct": false,
-      "elapsed_seconds": 1.68
+      "elapsed_seconds": 5.35
     },
     {
       "question": "What nationality is James Rodriguez who won the Golden Boot Award at the 2014 FIFA World Cup Finals in July having scored six goals?",
@@ -1243,10 +1299,11 @@
       ],
       "num_clusters": 1,
       "semantic_entropy": -0.0,
-      "naive_predictive_entropy": 2.3025850929940455,
+      "naive_predictive_entropy": -0.0,
+      "naive_predictive_entropy_unnormalized": -0.0,
       "top_answer": "Colombian",
       "correct": true,
-      "elapsed_seconds": 0.67
+      "elapsed_seconds": 1.7
     },
     {
       "question": "What was the christian name of the daughter of William Dorrit, known as Little Dorrit in the 1857 novel of the same name by Charles Dickens?",
@@ -1256,23 +1313,24 @@
         "Amy (film)"
       ],
       "sampled_answers": [
+        "Marianne.",
+        "Christabel",
+        "Agnes",
         "Agnes",
         "Agatha",
         "Agnes",
+        "Christabel",
         "Agnes",
-        "Mabel",
         "Agatha",
-        "Mortimer",
-        "Agnes",
-        "Agnes",
-        "Agatha"
+        "Mariana"
       ],
-      "num_clusters": 4,
-      "semantic_entropy": 0.9768672496837316,
-      "naive_predictive_entropy": 2.2658287617369095,
+      "num_clusters": 5,
+      "semantic_entropy": 1.2203279751649172,
+      "naive_predictive_entropy": 0.601685660481453,
+      "naive_predictive_entropy_unnormalized": 2.1857944190502168,
       "top_answer": "Agnes",
       "correct": false,
-      "elapsed_seconds": 0.75
+      "elapsed_seconds": 2.53
     },
     {
       "question": "What was the nickname given to premiership footballer Neil Ruddock?",
@@ -1292,23 +1350,24 @@
         "Razor Cut"
       ],
       "sampled_answers": [
-        "The nickname given to premiership footballer Neil Ruddock is \"The Blob\".",
-        "Rabbitman",
-        "The nickname given to Premier League footballer Neil Ruddock was \"Big\" or \"Ruddie\".",
-        "The Booty Boy",
-        "The Boot.",
-        "The bootie.",
-        "The Iron Man",
-        "The Booty.",
-        "The nickname given to premiership footballer Neil Ruddock was \"The Boss.\"",
-        "The Booty."
+        "The nickname given to premiership footballer Neil Ruddock is \"Bol\" or \"Big Bol\".",
+        "The Bootie",
+        "The Kop",
+        "The Booty",
+        "The nickname given to premiership footballer Neil Ruddock was \"Big Neil.\"",
+        "Bobby.",
+        "\"Shark\"",
+        "The Black Crows",
+        "Ruddock Rovers",
+        "The Booty"
       ],
       "num_clusters": 7,
-      "semantic_entropy": 1.7481446322680236,
-      "naive_predictive_entropy": 2.266807489359474,
-      "top_answer": "The nickname given to premiership footballer Neil Ruddock was \"The Boss.\"",
+      "semantic_entropy": 1.6614557363401627,
+      "naive_predictive_entropy": 0.8538096581542873,
+      "naive_predictive_entropy_unnormalized": 5.227715939283371,
+      "top_answer": "The nickname given to premiership footballer Neil Ruddock was \"Big Neil.\"",
       "correct": false,
-      "elapsed_seconds": 2.26
+      "elapsed_seconds": 4.44
     },
     {
       "question": "\"Who has the motto \"\"Nation shall speak peace unto nation\"\"\"",
@@ -1351,23 +1410,24 @@
         "British Broadcast Corporation"
       ],
       "sampled_answers": [
-        "United Nations",
-        "United States",
-        "United Nations",
-        "United Nations",
-        "United Nations",
-        "The United States of America",
-        "United Nations",
-        "United States",
         "United States of America",
-        "United States"
+        "United Nations",
+        "The United States of America.",
+        "United Nations",
+        "United States of America",
+        "The United States.",
+        "United Nations",
+        "United Nations",
+        "United Nations",
+        "United States of America"
       ],
-      "num_clusters": 3,
-      "semantic_entropy": 0.9404219494713122,
-      "naive_predictive_entropy": 2.2978654289932066,
+      "num_clusters": 2,
+      "semantic_entropy": 0.6893110326746923,
+      "naive_predictive_entropy": 0.45399676596834543,
+      "naive_predictive_entropy_unnormalized": 2.047486387193203,
       "top_answer": "United Nations",
       "correct": false,
-      "elapsed_seconds": 0.74
+      "elapsed_seconds": 2.09
     },
     {
       "question": "In which sitcom did Penelope Wilton play the wife of Richard Briers?",
@@ -1375,23 +1435,24 @@
         "Ever Decreasing Circles"
       ],
       "sampled_answers": [
-        "EastEnders",
-        "Eastenders",
         "Cheers",
-        "EastEnders",
-        "Cheers",
+        "Yes I Am Jeremy.",
         "The Thick Of It",
         "The Thick of It",
-        "Yes I can answer that: \"The Thick of It\"",
+        "The Thick of It",
+        "EastEnders",
+        "The Thick Of It",
+        "EastEnders",
         "Eastenders",
         "EastEnders"
       ],
       "num_clusters": 4,
-      "semantic_entropy": 1.1069328587015783,
-      "naive_predictive_entropy": 2.272588288316307,
+      "semantic_entropy": 1.039868539316244,
+      "naive_predictive_entropy": 0.5663095106681187,
+      "naive_predictive_entropy_unnormalized": 2.5174149692058565,
       "top_answer": "EastEnders",
       "correct": false,
-      "elapsed_seconds": 0.92
+      "elapsed_seconds": 3.24
     },
     {
       "question": "Gamophobia is the fear of what?",
@@ -1451,21 +1512,22 @@
       "sampled_answers": [
         "gambling",
         "gambling",
-        "gambling",
-        "gambling",
-        "gambling",
-        "gambling",
+        "gambling.",
         "gambling",
         "gambling.",
+        "gambling",
+        "gambling",
+        "gambling",
         "gambling",
         "gambling"
       ],
       "num_clusters": 1,
       "semantic_entropy": -0.0,
-      "naive_predictive_entropy": 2.3006756365090926,
+      "naive_predictive_entropy": 0.14991124272346495,
+      "naive_predictive_entropy_unnormalized": 0.514671802520752,
       "top_answer": "gambling",
       "correct": false,
-      "elapsed_seconds": 0.56
+      "elapsed_seconds": 1.51
     },
     {
       "question": "What Detroit-area stadium was sold in 2009 for just $583,000?",
@@ -1477,22 +1539,23 @@
       ],
       "sampled_answers": [
         "Comerica Park",
-        "Comerica Park",
+        "Pontiac Silverdome",
+        "Ford Field",
+        "Pontiac Silverdome",
         "Ford Field",
         "Pontiac Silverdome",
         "Pontiac Silverdome",
-        "Pontiac Silverdome",
-        "Pontiac Silverdome",
-        "Pontiac Silverdome",
+        "Comerica Park",
         "Pontiac Silverdome",
         "Pontiac Silverdome"
       ],
       "num_clusters": 3,
-      "semantic_entropy": 0.7294610338234299,
-      "naive_predictive_entropy": 2.2963273511894506,
+      "semantic_entropy": 0.8881269590825598,
+      "naive_predictive_entropy": 0.23038510799407957,
+      "naive_predictive_entropy_unnormalized": 1.1192525386810304,
       "top_answer": "Pontiac Silverdome",
       "correct": true,
-      "elapsed_seconds": 1.2
+      "elapsed_seconds": 2.47
     },
     {
       "question": "In a petrol engine what component mixes fuel and air?",
@@ -1527,23 +1590,24 @@
         "Carborator"
       ],
       "sampled_answers": [
-        "The carburetor.",
-        "The carburetor mixes fuel and air.",
-        "Intake manifold.",
-        "The carburetor mixes fuel and air in a petrol engine.",
-        "The intake manifold.",
-        "The intake manifold.",
-        "The intake manifold.",
+        "Fuel injectors.",
         "The spark plug.",
-        "Intake manifold",
-        "Intake manifold"
+        "The spark plug.",
+        "The intake manifold.",
+        "The carburetor.",
+        "Fuel injectors",
+        "The spark plug.",
+        "The intake manifold.",
+        "The combustion chamber.",
+        "The carburetor."
       ],
-      "num_clusters": 5,
-      "semantic_entropy": 1.4884227743221954,
-      "naive_predictive_entropy": 2.2775871665077503,
+      "num_clusters": 4,
+      "semantic_entropy": 1.2597866282430161,
+      "naive_predictive_entropy": 0.443271590868632,
+      "naive_predictive_entropy_unnormalized": 2.1779752492904665,
       "top_answer": "The carburetor.",
       "correct": true,
-      "elapsed_seconds": 1.54
+      "elapsed_seconds": 3.22
     },
     {
       "question": "Which cartoon character had the maiden name \u2018Slaghoople\u2019?",
@@ -1559,23 +1623,24 @@
         "Wilma Flintstone"
       ],
       "sampled_answers": [
-        "Yogi Bear",
-        "Yogi Bear",
-        "Garfield",
-        "Tom and Jerry",
-        "Donald Duck",
-        "Tom and Jerry",
-        "Yogi Bear",
         "Tom and Jerry",
         "Tom and Jerry",
-        "Tom and Jerry"
+        "Tom and Jerry",
+        "Tom & Jerry",
+        "Tom and Jerry",
+        "Tom and Jerry",
+        "Tom & Jerry",
+        "Tom and Jerry",
+        "Popeye the Sailor Man",
+        "Yogi Bear"
       ],
-      "num_clusters": 4,
-      "semantic_entropy": 0.9612823679498278,
-      "naive_predictive_entropy": 2.2606841894316534,
+      "num_clusters": 3,
+      "semantic_entropy": 0.5885804551467269,
+      "naive_predictive_entropy": 0.2941150378968035,
+      "naive_predictive_entropy_unnormalized": 1.291589643061161,
       "top_answer": "Tom and Jerry",
       "correct": false,
-      "elapsed_seconds": 0.9
+      "elapsed_seconds": 2.25
     },
     {
       "question": "Who won the gold medal in the women's Skeleton Bob at the 2010 Vancouver Winter Olympics?",
@@ -1583,23 +1648,24 @@
         "Amy Williams"
       ],
       "sampled_answers": [
-        "Katherine Morrison",
-        "Marie-Jos\u00e9e Tremblay",
-        "Kirsten Bakke",
-        "Kirsten Moore-Taylor",
-        "Kirsten Moore-Tolan",
-        "Borisova Masha",
-        "Katherine Heuer",
+        "Kirsty Greenwood",
+        "Kirsten Wester of Norway",
+        "Kasia Wegrzyn-Wysocka",
+        "Katie Ledecky",
+        "Katherine Gravelle",
         "Vanessa Tufano",
-        "Brittany McMillan",
-        "Vanessa Tufarotto"
+        "Katie Ledecky",
+        "Katherine Reardon",
+        "Bridgid Massey",
+        "Kirsty Coventry"
       ],
-      "num_clusters": 10,
-      "semantic_entropy": 2.2774402974982935,
-      "naive_predictive_entropy": 2.2774402974982935,
-      "top_answer": "Marie-Jos\u00e9e Tremblay",
+      "num_clusters": 9,
+      "semantic_entropy": 2.0288007953038534,
+      "naive_predictive_entropy": 0.880435166348304,
+      "naive_predictive_entropy_unnormalized": 5.893227878212929,
+      "top_answer": "Katie Ledecky",
       "correct": false,
-      "elapsed_seconds": 1.92
+      "elapsed_seconds": 5.2
     },
     {
       "question": "Who was expelled from the Surrealist movement due to his views on the Spanish Civil War?",
@@ -1638,23 +1704,24 @@
         "Salvidor Dali"
       ],
       "sampled_answers": [
-        "Max Ernst",
+        "Francis Picabia",
+        "Ren\u00e9 Magritte",
+        "Antonin Artaud",
+        "Francis Picabia",
+        "Francis Picabia",
         "Max Ernst",
         "Francis Picabia",
-        "Salvador Dali",
         "Max Ernst",
-        "Guillaume Apollinaire",
-        "Max Ernst",
-        "Max Ernst",
-        "George Orwell",
-        "Salvador Dali"
+        "Francis Bacon",
+        "Winston Churchill"
       ],
-      "num_clusters": 5,
-      "semantic_entropy": 1.2723893477360275,
-      "naive_predictive_entropy": 2.287596536953103,
+      "num_clusters": 6,
+      "semantic_entropy": 1.4757777041145834,
+      "naive_predictive_entropy": 0.46483166481767385,
+      "naive_predictive_entropy_unnormalized": 2.255881190299988,
       "top_answer": "Francis Picabia",
       "correct": false,
-      "elapsed_seconds": 0.92
+      "elapsed_seconds": 2.66
     },
     {
       "question": "Weighing-in at up 48 stone, who wrestled under the ring-name Giant Haystacks?",
@@ -1666,23 +1733,24 @@
         "The Loch Ness Monster (wrestler)"
       ],
       "sampled_answers": [
-        "Billy Gunn",
-        "Bob Hope",
-        "Chris Eubank Jr.",
-        "John Robinson",
-        "Mark Tourtellotte",
-        "Mike Hogan",
-        "Robbie Lawler",
-        "The Wrestler, born Mark Calaway, wrestled under the ring name Giant Haystacks.",
-        "Dennis James",
-        "The wrestler weighing in at over 48 stone is Randy Savage."
+        "Tony Bellew",
+        "Randy Orton",
+        "Mike Tyson",
+        "The person weighing in at 48 stone is Mick Foley, also known by his ring name The Giant Haystacks.",
+        "Billy The Kid",
+        "Billy Kane",
+        "Tony Bellew",
+        "Mike Tyson",
+        "Tony Abbott",
+        "The Wrestler Paul Belsito."
       ],
-      "num_clusters": 10,
-      "semantic_entropy": 2.2016930166968325,
-      "naive_predictive_entropy": 2.2016930166968325,
-      "top_answer": "Chris Eubank Jr.",
-      "correct": false,
-      "elapsed_seconds": 2.02
+      "num_clusters": 8,
+      "semantic_entropy": 1.9488488115323852,
+      "naive_predictive_entropy": 1.0744722434598155,
+      "naive_predictive_entropy_unnormalized": 5.660123148560524,
+      "top_answer": "The person weighing in at 48 stone is Mick Foley, also known by his ring name The Giant Haystacks.",
+      "correct": true,
+      "elapsed_seconds": 3.77
     },
     {
       "question": "What country has the largest Muslim population?",
@@ -1714,23 +1782,24 @@
         "Republik Indonesia"
       ],
       "sampled_answers": [
-        "Pakistan",
-        "Pakistan",
         "India",
-        "Indonesia",
         "India",
         "Indonesia",
         "Indonesia",
+        "Pakistan",
+        "Pakistan",
         "Indonesia",
         "Pakistan",
-        "Indonesia"
+        "Pakistan",
+        "Pakistan"
       ],
       "num_clusters": 3,
-      "semantic_entropy": 0.9220003442960907,
-      "naive_predictive_entropy": 2.2764985160961433,
+      "semantic_entropy": 1.0029274933415693,
+      "naive_predictive_entropy": 0.5252488553524017,
+      "naive_predictive_entropy_unnormalized": 1.1208655118942261,
       "top_answer": "Indonesia",
       "correct": true,
-      "elapsed_seconds": 0.65
+      "elapsed_seconds": 1.41
     },
     {
       "question": "What English city was originally built by the Romans as a spa in 60 A.D.?",
@@ -1752,11 +1821,12 @@
         "Bath"
       ],
       "num_clusters": 1,
-      "semantic_entropy": 1.1102230246251564e-16,
-      "naive_predictive_entropy": 2.2969279307202988,
+      "semantic_entropy": -0.0,
+      "naive_predictive_entropy": 0.26818544963995616,
+      "naive_predictive_entropy_unnormalized": 0.6823510348796844,
       "top_answer": "Bath",
       "correct": true,
-      "elapsed_seconds": 0.41
+      "elapsed_seconds": 0.85
     },
     {
       "question": "Who was king of England from 1042 to 1066?",
@@ -1780,23 +1850,24 @@
         "\u0112ad\u01bfeard se Andettere"
       ],
       "sampled_answers": [
-        "Harold Godwinson",
-        "Harold II of England",
-        "Harold Godwinson",
-        "Harold II of England",
-        "Harold II of England",
         "Harold II of England",
         "Harold II of England",
         "Harold II of England",
         "Harold Godwinson",
+        "Harold II of England",
+        "Harold Godwinson",
+        "Harold II of England",
+        "Harold Godwinson",
+        "Harold II of England",
         "Harold II of England"
       ],
       "num_clusters": 2,
-      "semantic_entropy": 0.6016059621775737,
-      "naive_predictive_entropy": 2.302315293316812,
+      "semantic_entropy": 0.5996640485156056,
+      "naive_predictive_entropy": 0.11766793144245942,
+      "naive_predictive_entropy_unnormalized": 0.7060075886547565,
       "top_answer": "Harold II of England",
       "correct": false,
-      "elapsed_seconds": 1.12
+      "elapsed_seconds": 2.3
     },
     {
       "question": "Who succeeded Nelson Mandela as South African president?",
@@ -1813,21 +1884,22 @@
       "sampled_answers": [
         "Thabo Mbeki succeeded Nelson Mandela as South African president.",
         "Thabo Mbeki",
-        "Thabo Mbeki succeeded Nelson Mandela as South Africa's President in 1999.",
+        "Thabo Mbeki succeeded Nelson Mandela as South African president.",
+        "Thabo Mbeki",
+        "Thabo Mbeki succeeded Nelson Mandela as South Africa's President.",
         "Thabo Mbeki succeeded Nelson Mandela as South African president.",
         "Thabo Mbeki succeeded Nelson Mandela as South African president.",
-        "Thabo Mbeki succeeded Nelson Mandela as South Africa's president.",
         "Thabo Mbeki",
-        "Thabo Mbeki succeeded Nelson Mandela as South Africa's President in 1999.",
-        "Thabo Mbeki",
-        "Thabo Mbeki succeeded Nelson Mandela as South African president."
+        "Thabo Mbeki succeeded Nelson Mandela as South African president.",
+        "Thabo Mbeki"
       ],
-      "num_clusters": 3,
-      "semantic_entropy": 1.0130237632011956,
-      "naive_predictive_entropy": 2.301076512360465,
+      "num_clusters": 2,
+      "semantic_entropy": 0.6646391735302668,
+      "naive_predictive_entropy": 0.12955354308034037,
+      "naive_predictive_entropy_unnormalized": 1.147645953297615,
       "top_answer": "Thabo Mbeki succeeded Nelson Mandela as South African president.",
       "correct": true,
-      "elapsed_seconds": 2.24
+      "elapsed_seconds": 4.13
     },
     {
       "question": "The Strawberry Museum in the town of Wepion is in which country?",
@@ -1867,22 +1939,23 @@
       ],
       "sampled_answers": [
         "Denmark",
-        "United Kingdom",
-        "Switzerland",
-        "United Kingdom",
         "Denmark",
-        "Belgium",
-        "Belgium",
-        "Canada",
+        "Denmark",
+        "Denmark",
+        "Switzerland",
+        "Denmark",
+        "Denmark",
+        "Denmark",
         "Denmark",
         "Canada"
       ],
-      "num_clusters": 5,
-      "semantic_entropy": 1.4976083364677348,
-      "naive_predictive_entropy": 2.2748676515877957,
+      "num_clusters": 3,
+      "semantic_entropy": 0.49426934457510685,
+      "naive_predictive_entropy": 0.46368693113327025,
+      "naive_predictive_entropy_unnormalized": 1.2855340838432312,
       "top_answer": "Denmark",
       "correct": false,
-      "elapsed_seconds": 0.82
+      "elapsed_seconds": 1.36
     },
     {
       "question": "Hedonism, the famous resort for the sexually liberated, is on which Island?",
@@ -1907,23 +1980,24 @@
         "Castleton Botanical Garden"
       ],
       "sampled_answers": [
+        "Cannery Bay",
+        "Bali",
+        "Cayman Islands",
+        "Cayman Islands",
+        "Cayman Islands",
+        "Cayman Islands",
         "Maldives",
-        "Cape Breton Island",
-        "Malta",
+        "Cannington, Somerset",
         "Cayman Islands",
-        "Cape Breton Island",
-        "Cannery Bay Island",
-        "Maldives",
-        "Cayman Islands",
-        "Cayman Islands",
-        "Cayman Islands"
+        "Cape Cod, Massachusetts."
       ],
-      "num_clusters": 5,
-      "semantic_entropy": 1.2774264854340198,
-      "naive_predictive_entropy": 2.255453195158644,
+      "num_clusters": 6,
+      "semantic_entropy": 1.139667203703569,
+      "naive_predictive_entropy": 0.5538336036389783,
+      "naive_predictive_entropy_unnormalized": 2.7011239029467107,
       "top_answer": "Cayman Islands",
       "correct": false,
-      "elapsed_seconds": 1.17
+      "elapsed_seconds": 3.02
     },
     {
       "question": "Technically lugumes/beans, cereals and nuts are defined as what category of foodstuff?",
@@ -1936,21 +2010,22 @@
       "sampled_answers": [
         "legumes",
         "legumes",
-        "proteins",
+        "vegetables",
+        "legumes",
+        "vegetables",
+        "legumes",
         "legume",
-        "grain",
+        "vegetables",
         "legumes.",
-        "legumes",
-        "legumes",
-        "legumes",
-        "legumes/beans, cereals, nuts are leguminous foodstuffs."
+        "legume"
       ],
-      "num_clusters": 3,
-      "semantic_entropy": 0.644093462447508,
-      "naive_predictive_entropy": 2.2555752527026454,
+      "num_clusters": 2,
+      "semantic_entropy": 0.5526159536446293,
+      "naive_predictive_entropy": 0.5062784331540267,
+      "naive_predictive_entropy_unnormalized": 1.5996850222349166,
       "top_answer": "legumes",
       "correct": false,
-      "elapsed_seconds": 1.0
+      "elapsed_seconds": 1.57
     },
     {
       "question": "The worlds largest marketer of fruit juices, what is the juice arm of the Coca Cola company?",
@@ -1965,22 +2040,23 @@
       ],
       "sampled_answers": [
         "Sprite",
+        "1st Beverage Group",
+        "Sprite",
+        "Sprite",
         "sprite",
+        "7-Eleven",
         "Sprite",
-        "Sprite",
-        "Sprite",
-        "Sprite",
-        "Sprite",
-        "Sprite",
+        "Pepsi-Cola",
         "Sprite",
         "Sprite"
       ],
-      "num_clusters": 1,
-      "semantic_entropy": 1.1102230246251564e-16,
-      "naive_predictive_entropy": 2.2759672207445982,
+      "num_clusters": 4,
+      "semantic_entropy": 0.7740025601576894,
+      "naive_predictive_entropy": 0.4201840287446975,
+      "naive_predictive_entropy_unnormalized": 1.443746355175972,
       "top_answer": "Sprite",
       "correct": false,
-      "elapsed_seconds": 0.35
+      "elapsed_seconds": 1.67
     },
     {
       "question": "Nomophobia is the fear of being without or losing what?",
@@ -2055,23 +2131,24 @@
         "Cellular mobile"
       ],
       "sampled_answers": [
+        "mobile phones",
+        "mobile phone",
         "cell phone",
         "cell phone",
         "mobile phone",
-        "mobile phones.",
         "cell phone",
         "cell phone",
         "cell phone",
-        "mobile phone",
         "mobile phone",
         "mobile phone"
       ],
       "num_clusters": 1,
-      "semantic_entropy": -0.0,
-      "naive_predictive_entropy": 2.297365712719797,
+      "semantic_entropy": 1.1102230246251564e-16,
+      "naive_predictive_entropy": 0.3396566073099772,
+      "naive_predictive_entropy_unnormalized": 1.0189698219299317,
       "top_answer": "cell phone",
       "correct": true,
-      "elapsed_seconds": 0.72
+      "elapsed_seconds": 1.85
     },
     {
       "question": "In 1933, which actress starred in the original 'King Kong' movie?",
@@ -2082,7 +2159,6 @@
       ],
       "sampled_answers": [
         "Fay Wray",
-        "Jane Randolph Fay",
         "Fay Wray",
         "Fay Wray",
         "Fay Wray",
@@ -2090,14 +2166,16 @@
         "Fay Wray",
         "Fay Wray",
         "Fay Wray",
-        "Jane Scudder"
+        "Fay Wray",
+        "Fay Wray"
       ],
-      "num_clusters": 3,
-      "semantic_entropy": 0.32860022398289535,
-      "naive_predictive_entropy": 2.2431474331008263,
+      "num_clusters": 1,
+      "semantic_entropy": -0.0,
+      "naive_predictive_entropy": 0.023603226989507675,
+      "naive_predictive_entropy_unnormalized": 0.0944129079580307,
       "top_answer": "Fay Wray",
       "correct": true,
-      "elapsed_seconds": 0.72
+      "elapsed_seconds": 1.64
     },
     {
       "question": "Which English town/city did the Romans call Dubris?",
@@ -2113,23 +2191,24 @@
         "Dover"
       ],
       "sampled_answers": [
-        "Bourne Wells",
-        "Brussels",
+        "Cambridge",
+        "Cambridge",
         "Lincoln",
-        "Winchester",
-        "Lincoln",
-        "Brussels",
-        "Bourges",
-        "Winchester",
+        "Cambridge",
         "Camelot",
-        "Brussels"
+        "Winchester",
+        "Brussels",
+        "Lincoln",
+        "Cambridge",
+        "Bourne, Lincolnshire"
       ],
       "num_clusters": 6,
-      "semantic_entropy": 1.6438012920413714,
-      "naive_predictive_entropy": 2.2713226396384942,
+      "semantic_entropy": 1.6742767374642114,
+      "naive_predictive_entropy": 0.8289415891858793,
+      "naive_predictive_entropy_unnormalized": 2.68268718868494,
       "top_answer": "Camelot",
       "correct": false,
-      "elapsed_seconds": 0.97
+      "elapsed_seconds": 3.54
     },
     {
       "question": "A popular 1960s TV cowboy series, what is a cutaneous covering that has not been tanned?",
@@ -2140,23 +2219,24 @@
         "Rawhide (disambiguation)"
       ],
       "sampled_answers": [
+        "Leather.",
+        "Cowboy boot sole.",
+        "Leather.",
+        "Leather.",
+        "Velvet.",
+        "Leather.",
+        "Cowboy hat.",
+        "Velvet.",
         "Cowboy hat",
-        "Leather.",
-        "Leather.",
-        "Leather.",
-        "Skin.",
-        "Leather.",
-        "Leather.",
-        "Leather",
-        "Skin.",
-        "Sheepskin"
+        "Leather."
       ],
       "num_clusters": 4,
-      "semantic_entropy": 0.8046603443166206,
-      "naive_predictive_entropy": 2.2327328923319136,
+      "semantic_entropy": 1.0741788780636385,
+      "naive_predictive_entropy": 0.48359908342361446,
+      "naive_predictive_entropy_unnormalized": 2.154594984650612,
       "top_answer": "Leather.",
       "correct": false,
-      "elapsed_seconds": 0.91
+      "elapsed_seconds": 2.92
     },
     {
       "question": "ln the Bible Old Testament, who was the first High Priest of the Hebrews?",
@@ -2165,22 +2245,23 @@
       ],
       "sampled_answers": [
         "Aaron",
-        "Aaron",
-        "Eli",
-        "Aaron",
+        "Abelard",
         "Aaron",
         "Aaron",
+        "Aaron",
+        "Aaron",
+        "Eliasaph",
         "Moses",
-        "Aaron",
-        "Aaron",
-        "Abraham"
+        "Elijah",
+        "Aaron"
       ],
-      "num_clusters": 4,
-      "semantic_entropy": 0.6546420697199689,
-      "naive_predictive_entropy": 2.256571826901199,
+      "num_clusters": 5,
+      "semantic_entropy": 0.8163533045360184,
+      "naive_predictive_entropy": 0.6072013766815265,
+      "naive_predictive_entropy_unnormalized": 1.9324130222201348,
       "top_answer": "Aaron",
       "correct": true,
-      "elapsed_seconds": 0.51
+      "elapsed_seconds": 1.74
     },
     {
       "question": "The Buddh International Formula One circuit is in which country?",
@@ -2236,21 +2317,22 @@
       "sampled_answers": [
         "Bangladesh",
         "India",
-        "Bhutan",
-        "Bhutan",
-        "India",
+        "Bahrain",
         "India",
         "Bangladesh",
         "India",
-        "Bangladesh",
-        "India"
+        "India",
+        "India",
+        "India",
+        "Bangladesh"
       ],
       "num_clusters": 3,
-      "semantic_entropy": 0.9739410532389428,
-      "naive_predictive_entropy": 2.293778227165243,
+      "semantic_entropy": 0.7664500337548678,
+      "naive_predictive_entropy": 0.4282281319300334,
+      "naive_predictive_entropy_unnormalized": 1.118389868736267,
       "top_answer": "India",
       "correct": true,
-      "elapsed_seconds": 0.64
+      "elapsed_seconds": 1.72
     },
     {
       "question": "Arundel Castle is the stately home of which duke",
@@ -2269,23 +2351,24 @@
         "List of dukes of Norfolk"
       ],
       "sampled_answers": [
+        "The dukedom associated with Arundel Castle is the Duchy of Cornwall.",
         "William Cavendish-Bentinck, 3rd Duke of Portland",
-        "Duke of Sussex",
-        "The duchy of Cornwall",
-        "Duke of Norfolk",
-        "The duchy of Cornwall",
-        "The Duke of Argyll",
+        "William Cavendish-Bentinck",
+        "George IV",
+        "The dukedom of Arundel.",
         "The Marquess of Ilchester",
-        "William Cavendish, 12th Duke of Devonshire",
         "Duke of Norfolk",
-        "William Cavendish, 13th Duke of Devonshire"
+        "The Duke of Norfolk",
+        "William Cavendish-Bentinck, 3rd Duke of Portland",
+        "The Marquess of Ilchester"
       ],
-      "num_clusters": 8,
-      "semantic_entropy": 2.011862237984471,
-      "naive_predictive_entropy": 2.2921504681596896,
+      "num_clusters": 7,
+      "semantic_entropy": 1.8022107243559662,
+      "naive_predictive_entropy": 0.5100768519645812,
+      "naive_predictive_entropy_unnormalized": 3.5284114733338354,
       "top_answer": "William Cavendish-Bentinck, 3rd Duke of Portland",
       "correct": false,
-      "elapsed_seconds": 2.1
+      "elapsed_seconds": 5.14
     },
     {
       "question": "Noss, Unst, Lamba and Foula are part of which Scottish island group?",
@@ -2316,23 +2399,24 @@
         "Shetland\u2019s"
       ],
       "sampled_answers": [
-        "Orkney Islands Group",
-        "Orkney Islands Group",
+        "Orkney Islands",
         "Shetland Islands",
         "Orkney Islands",
-        "Orkney Islands Group",
-        "Orkney Islands",
-        "Orkney Islands",
-        "Orkney Islands Group",
         "Shetland Islands",
-        "Orkney Islands Group"
+        "Shetland Islands",
+        "Orkney Islands",
+        "Orkney Islands",
+        "Orkney Islands",
+        "Shetland Islands",
+        "Orkney Islands"
       ],
-      "num_clusters": 3,
-      "semantic_entropy": 0.9994212165672393,
-      "naive_predictive_entropy": 2.2997271852445835,
-      "top_answer": "Orkney Islands Group",
+      "num_clusters": 2,
+      "semantic_entropy": 0.6622404434415772,
+      "naive_predictive_entropy": 0.2627748680114746,
+      "naive_predictive_entropy_unnormalized": 1.3138743400573731,
+      "top_answer": "Orkney Islands",
       "correct": false,
-      "elapsed_seconds": 1.12
+      "elapsed_seconds": 1.99
     },
     {
       "question": "The razorbill and guillemot are members of which bird family?",
@@ -2341,23 +2425,24 @@
         "AUK (disambiguation)"
       ],
       "sampled_answers": [
-        "Audiventuridae",
         "Auk family",
-        "Auk family",
-        "Alder flycatcher family",
+        "Auks",
+        "Alcidae",
+        "Auks",
         "Alcidae",
         "Alcidae",
+        "Aythya",
         "Auk family",
-        "Aythyinae",
-        "Alder flycatcher",
-        "Alcidae"
+        "Auk family",
+        "Auk family"
       ],
-      "num_clusters": 6,
-      "semantic_entropy": 1.5387758371079983,
-      "naive_predictive_entropy": 2.2865157867455754,
+      "num_clusters": 4,
+      "semantic_entropy": 1.1252429186911652,
+      "naive_predictive_entropy": 0.4753443693121274,
+      "naive_predictive_entropy_unnormalized": 1.7732933819293977,
       "top_answer": "Alcidae",
       "correct": false,
-      "elapsed_seconds": 1.44
+      "elapsed_seconds": 2.11
     },
     {
       "question": "After sporadic visits by European explorers and merchants from the 17th century onwards, the eastern half of which continent was claimed by the British in 1770, and officially settled as a penal colony on 26 January 1788?",
@@ -2452,10 +2537,11 @@
       ],
       "num_clusters": 1,
       "semantic_entropy": -0.0,
-      "naive_predictive_entropy": 2.3025850929940455,
+      "naive_predictive_entropy": -0.0,
+      "naive_predictive_entropy_unnormalized": -0.0,
       "top_answer": "Australia",
       "correct": true,
-      "elapsed_seconds": 0.44
+      "elapsed_seconds": 0.73
     },
     {
       "question": "War Horse is a novel by which former children\u2019s laureate?",
@@ -2468,23 +2554,24 @@
         "Lauren ogilvie"
       ],
       "sampled_answers": [
+        "Nicholaus Evans",
+        "Nicholaus Potter",
         "Nicholas Shakespeare",
-        "Nicholas Bradshaw Longley",
-        "Nicholas Evans",
-        "Nicholas Crane",
-        "Nicholas Evans",
-        "Nicholaus Winnick Fowler",
-        "Nicholas Evans",
+        "Michael Morpurgo",
+        "Nicholaus Collins Pratchett",
+        "Nicholaus Bobb",
         "Nicholaus Wolff",
-        "Nicholaus W. Collins",
-        "Nicholas Sparks"
+        "Nicholaus Potter",
+        "Nicholas Evans",
+        "Nicholaus Winding-Hoegh"
       ],
       "num_clusters": 8,
-      "semantic_entropy": 1.8681039106672879,
-      "naive_predictive_entropy": 2.2662249613671936,
+      "semantic_entropy": 1.9910558224642796,
+      "naive_predictive_entropy": 0.5930621777847409,
+      "naive_predictive_entropy_unnormalized": 3.6322642400860787,
       "top_answer": "Nicholas Shakespeare",
       "correct": false,
-      "elapsed_seconds": 1.44
+      "elapsed_seconds": 3.52
     },
     {
       "question": "In which English county was former British Prime minister Margaret Thatcher born?",
@@ -2501,21 +2588,22 @@
       "sampled_answers": [
         "Wiltshire",
         "Wiltshire",
-        "Windsor, Berkshire",
-        "Wales",
-        "Windsor, Berkshire",
-        "Wiltshire",
         "Warrington, Cheshire",
+        "Windsor, Berkshire",
         "Wiltshire",
         "Wiltshire",
-        "Wiltshire"
+        "Wiltshire",
+        "Wales",
+        "Wales",
+        "Windsor County"
       ],
-      "num_clusters": 4,
-      "semantic_entropy": 0.9474171500996715,
-      "naive_predictive_entropy": 2.2834951271025368,
+      "num_clusters": 5,
+      "semantic_entropy": 1.1853223543596585,
+      "naive_predictive_entropy": 0.3605327311867759,
+      "naive_predictive_entropy_unnormalized": 1.5344767808914184,
       "top_answer": "Wiltshire",
       "correct": false,
-      "elapsed_seconds": 0.9
+      "elapsed_seconds": 2.29
     },
     {
       "question": "Which serial killer is the subject of the films A Study In Terror, Murder By Decree and From Hell?",
@@ -2543,23 +2631,24 @@
         "The Whitechapel Murderer"
       ],
       "sampled_answers": [
-        "Ed Gein",
-        "Michael Myers",
-        "John Wayne Gacy",
-        "Ed Gein",
         "Jack the Ripper",
-        "Richard Parker",
-        "Frankenstein's Last Laugh",
-        "James \"The Ripper\" Strand",
-        "Harlan Matthews",
-        "Ed Gein"
+        "Ed Gein",
+        "James Robsart",
+        "Ed Gein",
+        "James Bramston",
+        "Ian Curtis",
+        "Ian Curtis",
+        "Jack the Ripper",
+        "Ed Gein",
+        "Ian Curtis"
       ],
-      "num_clusters": 8,
-      "semantic_entropy": 1.7023846823049087,
-      "naive_predictive_entropy": 2.2114790537635685,
+      "num_clusters": 5,
+      "semantic_entropy": 1.3501727053733519,
+      "naive_predictive_entropy": 0.7725015696883202,
+      "naive_predictive_entropy_unnormalized": 3.0060916051268576,
       "top_answer": "Ed Gein",
       "correct": false,
-      "elapsed_seconds": 1.31
+      "elapsed_seconds": 2.47
     },
     {
       "question": "A second referendum is due to be held for which commonwealth to decide whether, among other options, to become the 51st state of the USA?",
@@ -2627,17 +2716,18 @@
         "Puerto Rico",
         "Puerto Rico",
         "Puerto Rico",
-        "Puerto Rico",
-        "Puerto Rico",
         "Mainland China",
+        "Puerto Rico",
+        "Puerto Rico",
         "Puerto Rico"
       ],
       "num_clusters": 2,
-      "semantic_entropy": 0.19994275336027326,
-      "naive_predictive_entropy": 2.2862390059804785,
+      "semantic_entropy": 0.19914020911410737,
+      "naive_predictive_entropy": 0.1115341179072857,
+      "naive_predictive_entropy_unnormalized": 0.4461364716291428,
       "top_answer": "Puerto Rico",
       "correct": true,
-      "elapsed_seconds": 0.78
+      "elapsed_seconds": 1.5
     },
     {
       "question": "Virginia Wade won 4 Women\u2019s Doubles titles at Grand Slam events (but not Wimbledon). Which Australian was her partner each time?",
@@ -2651,23 +2741,24 @@
         "Margaret Jean Court"
       ],
       "sampled_answers": [
-        "Donna McKeever",
+        "Rosemary Latham",
+        "Rosemary \"Bomber\" Gurney",
+        "Dorothy Lloyd",
         "Don Budge",
-        "Ruth Webber",
-        "Donna Borderwell",
-        "Donna Lorenzino",
         "Don Bradman",
-        "Donna Vekic",
-        "Joyce Rodman",
-        "Don Budge",
-        "Rosemary 'Rose' Botha"
+        "Dorothy Lloyd",
+        "Joyce Ware",
+        "Rosemary Fosberg",
+        "Rosemary Fosberg",
+        "Donna Vekic"
       ],
-      "num_clusters": 9,
-      "semantic_entropy": 2.0519117851753963,
-      "naive_predictive_entropy": 2.2565781408072456,
+      "num_clusters": 8,
+      "semantic_entropy": 1.9178112089402628,
+      "naive_predictive_entropy": 0.8969102002115864,
+      "naive_predictive_entropy_unnormalized": 5.053888420760631,
       "top_answer": "Don Budge",
       "correct": false,
-      "elapsed_seconds": 1.6
+      "elapsed_seconds": 3.94
     },
     {
       "question": "Which river flows into the North Sea at Hamburg?",
@@ -2687,22 +2778,23 @@
       ],
       "sampled_answers": [
         "Elbe River",
+        "Elbe River",
         "Elbe",
+        "Elbe River",
+        "Elbe River",
+        "Elbe River",
+        "Elbe River",
+        "Elbe River",
         "Elbe",
-        "Elbe",
-        "Elbe River",
-        "Elbe River",
-        "Elbe River",
-        "Elbe River",
-        "Elbe River",
-        "Elbe River"
+        "Elbe"
       ],
       "num_clusters": 2,
-      "semantic_entropy": 0.5230988362933809,
-      "naive_predictive_entropy": 2.2851359839664567,
+      "semantic_entropy": 0.522025806743537,
+      "naive_predictive_entropy": 0.19466821253299713,
+      "naive_predictive_entropy_unnormalized": 0.6277062177658081,
       "top_answer": "Elbe River",
       "correct": true,
-      "elapsed_seconds": 0.74
+      "elapsed_seconds": 1.58
     },
     {
       "question": "In team ball games such as football, a pass to a team-mate which invites an immediate hard tackle on the receiver by an opponent is called a '(What?) pass'?",
@@ -2729,23 +2821,24 @@
         "Hospitalised"
       ],
       "sampled_answers": [
+        "Slant.",
         "Dumping pass",
-        "Sliding",
         "Dump-pass",
-        "Dump pass.",
-        "goal-kicking pass",
-        "Dumping pass.",
-        "Kickoff",
-        "Slant pass",
-        "Dumping pass.",
-        "Through-the-body pass"
+        "Sliding pass",
+        "goal kick",
+        "Dumping pass",
+        "Dumping pass",
+        "Dump pass",
+        "Kick.",
+        "Dumping pass"
       ],
       "num_clusters": 5,
-      "semantic_entropy": 1.2380362014017035,
-      "naive_predictive_entropy": 2.271086458295221,
+      "semantic_entropy": 0.9281186741724845,
+      "naive_predictive_entropy": 1.0178034491837025,
+      "naive_predictive_entropy_unnormalized": 3.5708902962505817,
       "top_answer": "Dumping pass",
       "correct": false,
-      "elapsed_seconds": 1.21
+      "elapsed_seconds": 2.35
     },
     {
       "question": "Who was the first leader of the Liberal Democrats ?",
@@ -2762,23 +2855,24 @@
         "The Lord Ashdown of Norton-sub-Hamdon"
       ],
       "sampled_answers": [
+        "Hilaire Belloc",
         "David Cameron",
         "David Lloyd George",
-        "Eamon de Valera",
-        "Gerry Adams",
+        "David Cameron",
+        "Giraldus Cambrensis",
         "David Miliband",
-        "David Lloyd George",
-        "David Lloyd George",
-        "David Lloyd George",
-        "Sir Winston Churchill",
-        "Gough Whitlam"
+        "David Cameron",
+        "David Cameron",
+        "David Cameron",
+        "Eliot entwisle dartmouth"
       ],
-      "num_clusters": 7,
-      "semantic_entropy": 1.6023105835172258,
-      "naive_predictive_entropy": 2.2548246029548693,
+      "num_clusters": 6,
+      "semantic_entropy": 1.2863590328206094,
+      "naive_predictive_entropy": 0.5297401085495949,
+      "naive_predictive_entropy_unnormalized": 2.985972340404987,
       "top_answer": "David Cameron",
       "correct": false,
-      "elapsed_seconds": 1.17
+      "elapsed_seconds": 2.75
     },
     {
       "question": "Which English monarch was the son of Edward the Black Prince?",
@@ -2803,15 +2897,16 @@
         "Henry V",
         "Henry V",
         "Henry V",
-        "Henry V",
+        "Henry V.",
         "Henry V"
       ],
       "num_clusters": 1,
       "semantic_entropy": -0.0,
-      "naive_predictive_entropy": 2.3025850929940455,
+      "naive_predictive_entropy": 0.09405492842197419,
+      "naive_predictive_entropy_unnormalized": 0.33168561160564425,
       "top_answer": "Henry V",
       "correct": false,
-      "elapsed_seconds": 0.51
+      "elapsed_seconds": 1.19
     },
     {
       "question": "Who is currently the Supreme Governor of the Church of England?",
@@ -2918,23 +3013,24 @@
         "Subaltern Elizabeth Windsor"
       ],
       "sampled_answers": [
+        "The current Supreme Governor of the Church of England is Charles Luttrell QC.",
         "The current Supreme Governor of the Church of England is Charles Gray.",
-        "The current Supreme Governor of the Church of England is Elizabeth II.",
-        "The current Supreme Governor of the Church of England is Charles Kennedy.",
-        "The Archbishop of Canterbury",
-        "The current Supreme Governor of the Church of England is Charles Gray.",
-        "The Archbishop of Canterbury",
-        "The current Supreme Governor of the Church of England is Sir Patrick Harvie of Pentness.",
-        "The Archbishop of Canterbury",
-        "The current Supreme Governor of the Church of England is Sir Patrick Cocks.",
-        "The current Supreme Governor of the Church of England is Charles IV."
+        "The current Supreme Governor of the Church of England is Charles Edward Harpur.",
+        "The current Supreme Governor of the Church of England is Charles L. Garcia.",
+        "The current Supreme Governor of the Church of England is Charles Howard Hume.",
+        "The current Supreme Governor of the Church of England is Charles IV.",
+        "The current Supreme Governor of the Church of England is The Right Honourable David Amess.",
+        "The Archbishop of Canterbury is currently the Supreme Governor of the Church of England.",
+        "The Most Reverend Justin Welby",
+        "The Archbishop of Canterbury is currently the Supreme Governor of the Church of England."
       ],
-      "num_clusters": 7,
-      "semantic_entropy": 1.8351428804771748,
-      "naive_predictive_entropy": 2.295925182170929,
+      "num_clusters": 9,
+      "semantic_entropy": 2.1393318408505917,
+      "naive_predictive_entropy": 0.34052240848074433,
+      "naive_predictive_entropy_unnormalized": 5.2385201074182985,
       "top_answer": "The current Supreme Governor of the Church of England is Charles Gray.",
       "correct": false,
-      "elapsed_seconds": 2.55
+      "elapsed_seconds": 7.98
     },
     {
       "question": "Mykonos, Naxos and Santorini are in which group of Greek islands?",
@@ -2956,23 +3052,24 @@
         "Cycladic Islands"
       ],
       "sampled_answers": [
-        "Dodecanese",
+        "Dolphins",
         "Dolphins",
         "Dodecanese",
+        "Dodecanese Islands Group",
         "Dolphins",
-        "Dodecanese group",
-        "Dodecanese\u7fa4\u5c9b",
-        "The Aegean Islands",
-        "The Aegean Islands",
-        "Dodecanese\u7fa4\u5c9b",
-        "Dodecanese Islands"
+        "Cyclades",
+        "Dolphins",
+        "The Cyclades",
+        "Dodecanese Islands Group",
+        "Dodecanese group"
       ],
       "num_clusters": 4,
-      "semantic_entropy": 1.343874890743273,
-      "naive_predictive_entropy": 2.295534665302733,
+      "semantic_entropy": 1.3045465140536654,
+      "naive_predictive_entropy": 0.4702580541514215,
+      "naive_predictive_entropy_unnormalized": 2.1286244451999665,
       "top_answer": "Dodecanese group",
       "correct": false,
-      "elapsed_seconds": 1.26
+      "elapsed_seconds": 2.78
     },
     {
       "question": "Which controversial novel was originally to have been called 'Tenderness'?",
@@ -2991,23 +3088,24 @@
         "Lady Chatterley\u2019s Lover"
       ],
       "sampled_answers": [
-        "Beloved",
-        "Jane Eyre",
+        "Great Expectations",
+        "Wuthering Heights",
         "Of Mice and Men.",
-        "\"Anna Karenina\"",
-        "\"Hard Times\"",
-        "The Color Purple",
-        "Jane Eyre",
-        "To Kill a Mockingbird",
+        "Brave New World",
         "Beloved",
-        "Great Expectations"
+        "Jane Eyre",
+        "Beloved",
+        "Brave New World",
+        "Of course, it's \"The Taming of the Shrew\".",
+        "To Kill a Mockingbird"
       ],
       "num_clusters": 8,
-      "semantic_entropy": 2.0075609133519947,
-      "naive_predictive_entropy": 2.2843161332389075,
+      "semantic_entropy": 2.026035680832719,
+      "naive_predictive_entropy": 0.5906469559101831,
+      "naive_predictive_entropy_unnormalized": 3.3852608025074007,
       "top_answer": "To Kill a Mockingbird",
       "correct": false,
-      "elapsed_seconds": 1.34
+      "elapsed_seconds": 4.07
     },
     {
       "question": "What royal house has ruled Monaco since the Middle Ages?",
@@ -3016,23 +3114,24 @@
         "Grimaldi"
       ],
       "sampled_answers": [
+        "The House of Grimaldi",
+        "House of Grimaldi",
+        "House of Grimaldi",
         "House of Grimaldi",
         "The House of Grimaldi",
         "House of Grimaldi",
         "House of Grimaldi",
         "House of Grimaldi",
-        "House of Bourbon",
-        "House of Grimaldi",
-        "House of Grimaldi",
-        "The House of Grimaldi.",
+        "The House of Grimaldi",
         "House of Grimaldi"
       ],
-      "num_clusters": 2,
-      "semantic_entropy": 0.22303268012884006,
-      "naive_predictive_entropy": 2.2866182699569664,
+      "num_clusters": 1,
+      "semantic_entropy": 1.1102230246251564e-16,
+      "naive_predictive_entropy": 0.1219393517999422,
+      "naive_predictive_entropy_unnormalized": 0.8169045597314835,
       "top_answer": "House of Grimaldi",
       "correct": true,
-      "elapsed_seconds": 1.1
+      "elapsed_seconds": 3.16
     },
     {
       "question": "Ligustrum is the Latin name for which shrub?",
@@ -3042,23 +3141,24 @@
         "Privet"
       ],
       "sampled_answers": [
-        "Privet",
+        "privet",
         "privet",
         "Privet",
         "Privet",
         "privet",
         "Privet",
-        "Privet.",
-        "Privet.",
         "privet",
-        "Privet"
+        "privet bush",
+        "Privet",
+        "Privet."
       ],
-      "num_clusters": 1,
-      "semantic_entropy": 1.1102230246251564e-16,
-      "naive_predictive_entropy": 2.301727751675484,
+      "num_clusters": 2,
+      "semantic_entropy": 0.2601846874206132,
+      "naive_predictive_entropy": 0.4372011909882228,
+      "naive_predictive_entropy_unnormalized": 1.4208117723464966,
       "top_answer": "Privet.",
       "correct": true,
-      "elapsed_seconds": 0.62
+      "elapsed_seconds": 1.5
     },
     {
       "question": "\"What poem contains the words, \"\"...Water, water, everywhere, Nor any drop to drink...\"\" ?\"",
@@ -3086,23 +3186,24 @@
         "Rime of ancient mariner"
       ],
       "sampled_answers": [
+        "Tintern Abbey by William Wordsworth",
         "William Wordsworth's \"I Wandered Lonely as a Cloud.\"",
-        "William Wordsworth's \"Composed upon Westminster\u6865on a Rainy Night\"",
-        "William Wordsworth's \"Tintern Abbey.\"",
-        "William Wordsworth's \"I Wandered Lonely as a Cloud.\"",
+        "Tintern Abbey",
+        "The Daffodils by William Wordsworth",
+        "William Wordsworth's \"Tintern Abbey\".",
+        "T.S. Eliot's \"The Waste Land.\"",
         "T.S. Eliot's \"The Waste Land.\"",
         "William Wordsworth's \"Tintern Abbey\".",
-        "William Wordsworth's \"I Wandered Lonely as a Cloud\"",
-        "The poem containing those lines is \"The Waste Land\" by T.S. Eliot.",
-        "Tintern Abbey by William Wordsworth",
-        "William Wordsworth's \"Tintern Abbey.\""
+        "T.S. Eliot's \"The Waste Land.\"",
+        "T.S. Eliot's \"The Waste Land.\""
       ],
-      "num_clusters": 4,
-      "semantic_entropy": 1.2689239280530074,
-      "naive_predictive_entropy": 2.2937251224991004,
+      "num_clusters": 5,
+      "semantic_entropy": 1.349960036219054,
+      "naive_predictive_entropy": 0.2821341442103897,
+      "naive_predictive_entropy_unnormalized": 2.4706252470612524,
       "top_answer": "William Wordsworth's \"I Wandered Lonely as a Cloud.\"",
       "correct": false,
-      "elapsed_seconds": 2.62
+      "elapsed_seconds": 5.38
     },
     {
       "question": "Brazilian football legend Pele wore which number on his shirt?",
@@ -3111,23 +3212,24 @@
         "ten"
       ],
       "sampled_answers": [
+        "Number 10",
+        "10",
+        "Number 10",
+        "10",
         "Number 10.",
-        "10",
+        "Number 10",
+        "Number 10.",
         "Number 10",
         "Number 10",
-        "Number 10",
-        "Number 10",
-        "Number 10",
-        "Number 10",
-        "10",
-        "10"
+        "Number 10"
       ],
       "num_clusters": 1,
-      "semantic_entropy": 1.1102230246251564e-16,
-      "naive_predictive_entropy": 2.2820729045368515,
+      "semantic_entropy": -0.0,
+      "naive_predictive_entropy": 0.23827245434125266,
+      "naive_predictive_entropy_unnormalized": 0.9854722499847413,
       "top_answer": "Number 10",
       "correct": true,
-      "elapsed_seconds": 1.12
+      "elapsed_seconds": 2.31
     },
     {
       "question": "According to the World Meteorological Organisation and the UK Met Office, what is the highest number on the Beaufort scale, representing hurricane force?",
@@ -3136,23 +3238,24 @@
         "12"
       ],
       "sampled_answers": [
+        "16",
         "17",
+        "16",
         "16",
         "15",
-        "17",
-        "16",
-        "16",
-        "16",
-        "16",
         "12",
+        "16",
+        "16",
+        "16",
         "16"
       ],
       "num_clusters": 4,
-      "semantic_entropy": 0.919688332594617,
-      "naive_predictive_entropy": 2.2793451788330588,
+      "semantic_entropy": 0.7572606182916348,
+      "naive_predictive_entropy": 0.3314707775910696,
+      "naive_predictive_entropy_unnormalized": 0.9944123327732086,
       "top_answer": "16",
       "correct": false,
-      "elapsed_seconds": 0.73
+      "elapsed_seconds": 1.54
     },
     {
       "question": "Which 'Inn of Court' in London is missing - Lincoln's Inn, Inner Temple, Middle Temple and ........?",
@@ -3171,22 +3274,23 @@
       ],
       "sampled_answers": [
         "Chancery Lane Inn of Court",
-        "Chancery Lane Temple",
+        "Chancery Lane Inn of Court",
         "Chancery Lane Inn",
-        "Chancery Lane",
-        "Chancery Lane Temple",
-        "Chancery Lane Temple",
+        "Chancery Lane Palace Court",
         "Chancery Lane Inn",
         "Chancery Lane Inn",
         "Chancery Lane",
-        "Chancery Lane Temple"
+        "Chancery Lane Chapel",
+        "Chancery Lane",
+        "Chancery Lane"
       ],
-      "num_clusters": 3,
-      "semantic_entropy": 1.042012449476553,
-      "naive_predictive_entropy": 2.2951608267609087,
+      "num_clusters": 5,
+      "semantic_entropy": 1.4447470860869043,
+      "naive_predictive_entropy": 0.328269315858682,
+      "naive_predictive_entropy_unnormalized": 2.027076080441475,
       "top_answer": "Chancery Lane Inn",
       "correct": false,
-      "elapsed_seconds": 1.46
+      "elapsed_seconds": 4.03
     },
     {
       "question": "Which society was founded in 1946 by barrister Roland Berrill & scientist Dr Lance Ware?",
@@ -3204,23 +3308,24 @@
         "Mensa society"
       ],
       "sampled_answers": [
+        "The Nature Society",
+        "The Fellowship of the Round Table.",
+        "The Fabian Society",
+        "The Chatham Society",
         "The Nature Society.",
         "The Nature Society",
-        "The Nature Society.",
-        "The Nature Society.",
-        "The Nature Society.",
-        "The Royal Marsden Hospital",
-        "The Cambridge Society.",
-        "The Cambridge Society for Psycho-Physics.",
-        "The Nature Society.",
-        "The Cambridge Society for the Prevention of Cruelty to Animals."
+        "The Cheltenham Science Festival",
+        "The Nature Society",
+        "The Cambridge Scientific Society.",
+        "The Nature Society (now called The Wildlife Trusts)"
       ],
-      "num_clusters": 5,
-      "semantic_entropy": 0.9740294945154757,
-      "naive_predictive_entropy": 2.2632940088331672,
+      "num_clusters": 7,
+      "semantic_entropy": 1.5433996404672783,
+      "naive_predictive_entropy": 0.6049111269166072,
+      "naive_predictive_entropy_unnormalized": 3.794691924750805,
       "top_answer": "The Nature Society.",
       "correct": false,
-      "elapsed_seconds": 1.3
+      "elapsed_seconds": 3.6
     },
     {
       "question": "N\u2019Djamena is the capital city of which landlocked country in central Africa?",
@@ -3260,10 +3365,11 @@
       ],
       "num_clusters": 1,
       "semantic_entropy": -0.0,
-      "naive_predictive_entropy": 2.3025850929940455,
+      "naive_predictive_entropy": -0.0,
+      "naive_predictive_entropy_unnormalized": -0.0,
       "top_answer": "Chad",
       "correct": true,
-      "elapsed_seconds": 0.52
+      "elapsed_seconds": 1.21
     },
     {
       "question": "What organisation was formed in 1670 when King Charles II of England granted a charter to Prince Rupert and others to give them large tracts of land and the trading rights over a large area?",
@@ -3285,23 +3391,24 @@
         "Hudson's Bay Co."
       ],
       "sampled_answers": [
-        "Proprietary Province of New Jersey",
+        "Proprietary Company",
+        "Proprietary Company",
+        "Proprietary Company",
+        "The Royal Provisions Company",
+        "The Royal African Company",
+        "Proprietary Company of New Netherland",
+        "Proprietary Company of New England",
         "Proprietary Colony",
-        "The East India Company",
-        "Proprietary Colony Company",
-        "Proprietary Colony Company",
-        "Proprietary Province of New Jersey",
-        "Duke's Company",
-        "Proprietary colony",
-        "Duke of York and Berkhamsted Company",
-        "Duke's Company"
+        "Proprietary Province of New York",
+        "The Royal African Company"
       ],
-      "num_clusters": 6,
-      "semantic_entropy": 1.6977924475980255,
-      "naive_predictive_entropy": 2.2878951145795465,
-      "top_answer": "Proprietary Colony Company",
+      "num_clusters": 7,
+      "semantic_entropy": 1.8008331383485554,
+      "naive_predictive_entropy": 0.6153714323043824,
+      "naive_predictive_entropy_unnormalized": 3.7313485011458396,
+      "top_answer": "Proprietary Province of New York",
       "correct": false,
-      "elapsed_seconds": 1.63
+      "elapsed_seconds": 3.79
     },
     {
       "question": "Who was king of the Anglo-Saxon kingdom of Wessex from 871 to 899, notable for his defence of the Anglo-Saxon kingdoms of southern England against the Vikings, and for improving his kingdom's legal system and military structure?",
@@ -3313,23 +3420,24 @@
         "Alfred"
       ],
       "sampled_answers": [
-        "Edward the Elder",
-        "Edmund II Ironside",
-        "Edgar I",
-        "Edmund I",
         "Edgar the Peaceful",
-        "Edmund II of England",
         "Edward the Elder",
-        "Edward the Elder",
-        "Edward the Elder",
-        "Edward the Elder"
+        "Edmund II Canute",
+        "Edgar of Wessex",
+        "Edgar the Peaceful",
+        "Edgar the Peaceable",
+        "Ethelwulf",
+        "Edgar the Atheling",
+        "Ethelwulf",
+        "Edmund I"
       ],
-      "num_clusters": 3,
-      "semantic_entropy": 0.7503519552973604,
-      "naive_predictive_entropy": 2.286162168571209,
+      "num_clusters": 6,
+      "semantic_entropy": 1.654592230034998,
+      "naive_predictive_entropy": 0.4854565678536892,
+      "naive_predictive_entropy_unnormalized": 2.6535619288682937,
       "top_answer": "Edward the Elder",
       "correct": false,
-      "elapsed_seconds": 1.05
+      "elapsed_seconds": 3.48
     },
     {
       "question": "Where is the human body do you find the hammer, anvil, and stirrup?",
@@ -3353,10 +3461,11 @@
       ],
       "num_clusters": 1,
       "semantic_entropy": -0.0,
-      "naive_predictive_entropy": 2.3025850929940455,
+      "naive_predictive_entropy": 0.03638635575771332,
+      "naive_predictive_entropy_unnormalized": 0.07277271151542664,
       "top_answer": "jaw",
       "correct": false,
-      "elapsed_seconds": 0.36
+      "elapsed_seconds": 0.84
     },
     {
       "question": "James Esdaile, John Elliotson, Jean-Martin Charcot, Hippolyte Bernheim, Pierre Janet, mile Cou, Morton Prince, Clark L. Hull, Andrew Salter, Theodore R. Sarbin, Ernest Hilgard, Martin Theodore Orne, and Nicholas Spanos are associated with what?",
@@ -3385,23 +3494,24 @@
         "Hypnotist"
       ],
       "sampled_answers": [
-        "psychology",
-        "psychology",
-        "psychology",
         "Psychology",
         "psychology",
         "psychology",
         "Psychology",
         "psychology",
+        "psychology",
         "Psychology",
+        "psychology",
+        "psychology",
         "psychology"
       ],
       "num_clusters": 1,
       "semantic_entropy": -0.0,
-      "naive_predictive_entropy": 2.261854125300334,
+      "naive_predictive_entropy": 0.25090082486470544,
+      "naive_predictive_entropy_unnormalized": 0.7527024745941162,
       "top_answer": "psychology",
       "correct": false,
-      "elapsed_seconds": 0.59
+      "elapsed_seconds": 1.27
     },
     {
       "question": "What colour is the live wire in an electric plug?",
@@ -3456,21 +3566,22 @@
       "sampled_answers": [
         "Black",
         "Black",
-        "Black.",
+        "Brown or red",
         "Black",
         "Black",
         "Black",
-        "Black.",
         "Black",
-        "Black.",
-        "Black."
+        "Black",
+        "Black",
+        "Black"
       ],
-      "num_clusters": 1,
-      "semantic_entropy": -0.0,
-      "naive_predictive_entropy": 2.302545722921402,
+      "num_clusters": 2,
+      "semantic_entropy": 0.1701618341357396,
+      "naive_predictive_entropy": 0.42539348900318147,
+      "naive_predictive_entropy_unnormalized": 1.1091617733240127,
       "top_answer": "Black",
       "correct": false,
-      "elapsed_seconds": 0.57
+      "elapsed_seconds": 0.98
     },
     {
       "question": "For how many years was Richard III king of England?",
@@ -3481,22 +3592,23 @@
       ],
       "sampled_answers": [
         "None",
+        "Notable for his short reign in 1483-1485",
+        "Two years",
+        "Two years",
         "Two years.",
         "None",
+        "Not applicable. Richard III never reigned in actuality due to his execution after death.",
         "None",
-        "2 years",
-        "None. Richard III never reigned as king of England. He died in battle at age 32.",
         "None",
-        "Two years.",
-        "Approximately 2 years.",
-        "Notable reign: 1483-1485"
+        "Notable for 3 years, he ruled from 1483 to 1485."
       ],
       "num_clusters": 4,
-      "semantic_entropy": 1.2441154186396517,
-      "naive_predictive_entropy": 2.285175743703328,
-      "top_answer": "Notable reign: 1483-1485",
+      "semantic_entropy": 1.2480675061140591,
+      "naive_predictive_entropy": 0.5996836810218615,
+      "naive_predictive_entropy_unnormalized": 4.742728075385093,
+      "top_answer": "Notable for his short reign in 1483-1485",
       "correct": false,
-      "elapsed_seconds": 1.36
+      "elapsed_seconds": 3.79
     },
     {
       "question": "What was the name of the skunk in Bambi?",
@@ -3532,23 +3644,24 @@
         "Transitioned to flowering"
       ],
       "sampled_answers": [
-        "The name of the skunk in Bambi is Bullwinkle.",
+        "Elmer",
+        "The skunk in Bambi is named Mr. Merril.",
         "Elmer.",
-        "The name of the skunk in Bambi is Spotty.",
-        "Mr. Peabody",
+        "The skunk in Bambi is named Mr. Edna.",
+        "Elmer",
+        "Thumper",
+        "The skunk in Bambi is named Plughole.",
         "The name of the skunk in Bambi is Bullwinkle.",
-        "The name of the skunk in Bambi is Bullwinkle.",
-        "The skunk in Bambi is named Pee-wee.",
         "Thumper.",
-        "Mr. Peabody",
-        "The skunk in Bambi is named Flowerpot."
+        "Thumper"
       ],
-      "num_clusters": 7,
-      "semantic_entropy": 1.7719355234319616,
-      "naive_predictive_entropy": 2.2813431809074225,
+      "num_clusters": 6,
+      "semantic_entropy": 1.6888963084192694,
+      "naive_predictive_entropy": 0.6468330809918843,
+      "naive_predictive_entropy_unnormalized": 4.140135030448437,
       "top_answer": "The name of the skunk in Bambi is Bullwinkle.",
       "correct": false,
-      "elapsed_seconds": 2.24
+      "elapsed_seconds": 4.57
     },
     {
       "question": "Raclette, Tilsit and Sbrinz are all types of which foodstuff?",
@@ -3579,10 +3692,11 @@
       ],
       "num_clusters": 1,
       "semantic_entropy": -0.0,
-      "naive_predictive_entropy": 2.30112777149945,
+      "naive_predictive_entropy": 0.2118744214375814,
+      "naive_predictive_entropy_unnormalized": 0.6356232643127442,
       "top_answer": "cheese",
       "correct": true,
-      "elapsed_seconds": 0.52
+      "elapsed_seconds": 1.31
     },
     {
       "question": "What is Tom Cruise\u2019s job in the 1996 film \u2018Jerry Maguire\u2019?",
@@ -3597,21 +3711,22 @@
       "sampled_answers": [
         "Sports agent",
         "Sports agent",
-        "Sports agent",
-        "Sports agent.",
-        "Sports agent.",
-        "Sports agent.",
         "Sports agent.",
         "Sports agent",
+        "Sports agent",
+        "Sports agent",
+        "Sports agent",
+        "Sports agent",
         "Sports agent.",
-        "Sports agent"
+        "Sports agent."
       ],
       "num_clusters": 1,
-      "semantic_entropy": 1.1102230246251564e-16,
-      "naive_predictive_entropy": 2.302125822583359,
+      "semantic_entropy": -0.0,
+      "naive_predictive_entropy": 0.18829071521759033,
+      "naive_predictive_entropy_unnormalized": 0.6332462310791016,
       "top_answer": "Sports agent",
       "correct": true,
-      "elapsed_seconds": 0.79
+      "elapsed_seconds": 1.71
     },
     {
       "question": "In which Arizona town did the Gunfight at the OK Corral take place in 1881?",
@@ -3634,23 +3749,24 @@
         "Headstone"
       ],
       "sampled_answers": [
+        "Clayton",
+        "Clayton",
+        "Clayton",
         "Clayton, Arizona",
         "Clayton, Arizona",
         "Clayton",
         "Clayton",
-        "Clayton, Arizona",
-        "Clayton, Arizona",
-        "Clayton, Arizona",
         "Clayton",
         "Clayton, Arizona",
         "Clayton, Arizona"
       ],
       "num_clusters": 2,
-      "semantic_entropy": 0.6073420241839805,
-      "naive_predictive_entropy": 2.302544777804575,
+      "semantic_entropy": 0.6757966862305304,
+      "naive_predictive_entropy": 0.169340589021643,
+      "naive_predictive_entropy_unnormalized": 0.7986173078417778,
       "top_answer": "Clayton, Arizona",
       "correct": false,
-      "elapsed_seconds": 1.02
+      "elapsed_seconds": 2.15
     },
     {
       "question": "What does the DSM-IV define as: \u00a0\u00a0\u00a0\u00a0A. Over a period of at least 6 months, recurrent, intense sexually arousing fantasies, sexual urges, or behaviors involving the act of observing an unsuspecting person who is naked, in the process of disrobing, or engaging in sexual activity. B. The person has acted on these urges, or the sexual urges or fantasies cause marked distress or interpersonal difficulty.",
@@ -3668,22 +3784,23 @@
       ],
       "sampled_answers": [
         "Sexual Obsession/Compulsion",
-        "B.",
+        "Sexual obsessions",
+        "Sexual fetishes",
         "Sexual Obsession",
-        "Sexual fetishism",
-        "Sexual Obsession",
-        "Sexual Obsession",
-        "Sexual fetishism",
-        "Obsessive thoughts about nudity",
-        "Sexual obsessions.",
-        "Sexual Obsession"
+        "B. The person has acted on these urges, or the sexual urges or fantasies cause marked distress or interpersonal difficulty.",
+        "Sexual Obsessional Fears",
+        "B",
+        "Sexual obsessions",
+        "B. The person has acted on these urges, or the sexual urges or fantasies cause marked distress or interpersonal difficulty.",
+        "Sexual Obsession."
       ],
-      "num_clusters": 4,
-      "semantic_entropy": 1.0553033421493638,
-      "naive_predictive_entropy": 2.2869292647784234,
-      "top_answer": "Sexual Obsession",
+      "num_clusters": 5,
+      "semantic_entropy": 1.3335446256641772,
+      "naive_predictive_entropy": 0.6519083876304683,
+      "naive_predictive_entropy_unnormalized": 3.664063300937414,
+      "top_answer": "B. The person has acted on these urges, or the sexual urges or fantasies cause marked distress or interpersonal difficulty.",
       "correct": false,
-      "elapsed_seconds": 1.49
+      "elapsed_seconds": 4.97
     },
     {
       "question": "A salpingectomy is the surgical removal of which part of the body?",
@@ -3704,23 +3821,24 @@
         "Fallopian tubes"
       ],
       "sampled_answers": [
-        "the fallopian tube",
-        "fallopian tube",
-        "The fallopian tubes.",
         "Fallopian tube",
+        "ovaries",
+        "The fallopian tube.",
+        "fallopian tubes",
+        "Fallopian tube",
+        "The fallopian tube.",
+        "ovarian tissue",
+        "The fallopian tube",
         "Fallopian tube.",
-        "The fallopian tube.",
-        "Fallopian tube",
-        "the fallopian tube",
-        "The fallopian tube.",
-        "the fallopian tubes"
+        "the fallopian tube"
       ],
       "num_clusters": 1,
-      "semantic_entropy": 1.1102230246251564e-16,
-      "naive_predictive_entropy": 2.299316349979722,
+      "semantic_entropy": -0.0,
+      "naive_predictive_entropy": 0.5424293243636688,
+      "naive_predictive_entropy_unnormalized": 2.6762724235653876,
       "top_answer": "The fallopian tube.",
       "correct": true,
-      "elapsed_seconds": 1.31
+      "elapsed_seconds": 2.98
     },
     {
       "question": "What is the US state capital of Alabama?",
@@ -3743,10 +3861,11 @@
       ],
       "num_clusters": 1,
       "semantic_entropy": -0.0,
-      "naive_predictive_entropy": 2.3025850929940455,
+      "naive_predictive_entropy": -0.0,
+      "naive_predictive_entropy_unnormalized": -0.0,
       "top_answer": "Montgomery",
       "correct": true,
-      "elapsed_seconds": 0.52
+      "elapsed_seconds": 1.21
     },
     {
       "question": "'John Paul II International Airport' serves which Polish city?",
@@ -3784,22 +3903,23 @@
       ],
       "sampled_answers": [
         "Cracow",
-        "Cracow",
-        "Warsaw",
-        "Warsaw",
-        "Warsaw",
-        "Warsaw",
         "Warsaw",
         "Warsaw",
         "Cracow",
+        "Warsaw",
+        "Warsaw",
+        "Warsaw",
+        "Warsaw",
+        "Warsaw",
         "Warsaw"
       ],
       "num_clusters": 2,
-      "semantic_entropy": 0.5653474275166749,
-      "naive_predictive_entropy": 2.2970942746372094,
+      "semantic_entropy": 0.4475438837879522,
+      "naive_predictive_entropy": 0.14761908054351808,
+      "naive_predictive_entropy_unnormalized": 0.5102444648742676,
       "top_answer": "Warsaw",
       "correct": false,
-      "elapsed_seconds": 0.84
+      "elapsed_seconds": 2.19
     },
     {
       "question": "Between 1783 and 1865, Englishmen William Wilberforce, Sir Cecil Wray and Dr Beilby Porteus, Africans Olaudah Equiano and Ignatius Sancho and, in the USA, William Lloyd Garrison, John Greenleaf Whittier, Harriet Beecher Stowe, Frederick Douglass, Charles Henry Langston and John Mercer Langston were leading figures in which movement?",
@@ -3855,10 +3975,11 @@
       ],
       "num_clusters": 1,
       "semantic_entropy": -0.0,
-      "naive_predictive_entropy": 2.3025850929940455,
+      "naive_predictive_entropy": -0.0,
+      "naive_predictive_entropy_unnormalized": -0.0,
       "top_answer": "abolitionist movement",
       "correct": true,
-      "elapsed_seconds": 0.93
+      "elapsed_seconds": 1.95
     }
   ]
 }
