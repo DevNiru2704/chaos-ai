@@ -27,6 +27,7 @@ class EntailmentModel:
         self.model.eval()
         # deberta-large-mnli label order: 0=contradiction, 1=neutral, 2=entailment
         self.entailment_label_id = 2
+        self.contradiction_label_id = 0
 
     @torch.no_grad()
     def entails(self, premise: str, hypothesis: str) -> bool:
@@ -36,6 +37,17 @@ class EntailmentModel:
         logits = self.model(**inputs).logits
         predicted = logits.argmax(dim=-1).item()
         return predicted == self.entailment_label_id
+
+    @torch.no_grad()
+    def contradiction_prob(self, premise: str, hypothesis: str) -> float:
+        """Softmax probability that `premise` contradicts `hypothesis`, for the SelfCheckGPT
+        NLI-variant score (Manakul et al., EMNLP 2023)."""
+        inputs = self.tokenizer(premise, hypothesis, return_tensors="pt", truncation=True).to(
+            self.device
+        )
+        logits = self.model(**inputs).logits[0]
+        probs = torch.softmax(logits, dim=-1)
+        return probs[self.contradiction_label_id].item()
 
     def bidirectionally_entails(self, a: str, b: str) -> bool:
         if a.strip().lower() == b.strip().lower():
