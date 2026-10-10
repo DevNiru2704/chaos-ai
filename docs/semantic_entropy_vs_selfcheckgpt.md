@@ -56,8 +56,9 @@ by how the baseline is set up.
   Semantic entropy gives one score per question, so AUROC is well defined. SelfCheckGPT's
   sentence-level scores would need sentence-level factuality labels, which these datasets lack.
 - **A concrete target to reproduce.** The paper reports about 0.79 average AUROC, which gives the
-  reproduction a number to check against. Our 100 question runs (0.781 on TriviaQA, 0.766 on
-  NQ-Open) land close to it, with the caveat that each rests on only 23 to 33 correct answers.
+  reproduction a number to check against. Our seeded 100 question runs (0.800 on TriviaQA, 0.772 on
+  NQ-Open) land close to it, with the caveat that each rests on only 23 to 32 correct answers,
+  so the 95 percent bootstrap intervals are wide (0.68 to 0.89 and 0.64 to 0.88).
 - **Meaning-level uncertainty.** It scores disagreement in meaning rather than wording, which is
   the closest published analogue to the semantic blast radius idea the multi-agent phase builds
   on.
@@ -71,10 +72,13 @@ by how the baseline is set up.
    paper uses a DeBERTa-v3-large model fine-tuned on MNLI, while the baseline uses
    `microsoft/deberta-large-mnli`, and the paper draws 20 samples per prompt against our 10.
 2. **A plain agreement score.** SelfCheckGPT's consistency scores are unweighted agreement. In
-   the current 100 question runs, counting clusters alone gives an AUROC about equal to semantic
-   entropy's, and the paper reports that its own frequency-only discrete variant performs
-   similarly to the probability-weighted one. A frequency-only score is a fair benchmark to run
-   alongside.
+   the seeded 100 question runs (after the naive entropy fix in issue #15), counting clusters
+   alone gives an AUROC of 0.813 on TriviaQA and 0.764 on NQ-Open, against 0.800 and 0.772 for
+   semantic entropy, with overlapping 95 percent bootstrap intervals (TriviaQA 0.70 to 0.90 vs
+   0.68 to 0.89; NQ-Open 0.64 to 0.87 vs 0.64 to 0.88). These come from the `summary` fields of
+   `baseline_run_trivia_qa.json` and `baseline_run_nq_open.json`. The paper also reports that its
+   own frequency-only discrete variant performs similarly to the probability-weighted one. A
+   frequency-only score is a fair benchmark to run alongside.
 3. **Sentence-level localization.** Messages passed between agents in Phase B will be longer
    than the short answers used here. SelfCheckGPT points at which sentence is unreliable.
    Semantic entropy can do the same through claim decomposition, but our baseline does not
