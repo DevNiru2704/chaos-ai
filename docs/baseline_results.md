@@ -91,8 +91,8 @@ TriviaQA and 0.826 on NQ-Open on this run, the highest of the four detectors on 
 here. An independent re-run of the same 300-question set and seed on different GPU hardware
 (RTX 4060 versus this run's RTX 5050) reproduced every AUROC within the intervals reported, but
 not this ranking: SelfCheckGPT NLI was the lowest of the four detectors on NQ-Open on that
-hardware (0.777). Which detector ranks highest on NQ-Open is GPU-dependent noise rather than a
-property of any method, so it should not be read as an advantage for SelfCheckGPT NLI; see
+hardware (0.777). With only two runs this is consistent with noise rather than a confirmed
+cause, but at minimum it should not be read as an advantage for SelfCheckGPT NLI; see
 `baseline/results/entropy_comparison_report.md` for the full cross-GPU comparison. All four
 detectors remain, in practice, statistically indistinguishable from each other at this scale and
 with this model, on both GPUs tested. Two explanations are plausible but untested: the short

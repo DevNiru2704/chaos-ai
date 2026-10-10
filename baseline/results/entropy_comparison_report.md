@@ -79,10 +79,11 @@ An independent re-run of this same 300-question set and seed, on different GPU h
 4060 versus this run's RTX 5050, run by Ariyan Mondal), reproduced every AUROC in this table
 within the 95 percent intervals above, which supports the overall conclusion. It did not
 reproduce the NQ-Open ranking: on that hardware SelfCheckGPT NLI was the lowest of the four main
-detectors on NQ-Open (0.777), not the highest. Which detector ranks highest on NQ-Open is
-therefore noise that depends on GPU hardware, not a property of the method, and should not be
-read as any detector having a real edge over the others. All four main detectors remain, in
-practice, statistically indistinguishable from each other at this scale and with this model, on
+detectors on NQ-Open (0.777), not the highest. With only two runs this is consistent with noise
+rather than a confirmed cause, but at minimum it means which detector ranks highest on NQ-Open
+should not be read as any detector having a real edge over the others. All four main detectors
+remain, in practice, statistically indistinguishable from each other at this scale and with this
+model, on
 both GPUs tested.
 
 The cross-GPU check also showed that individual sampled answers diverge far more than AUROC
