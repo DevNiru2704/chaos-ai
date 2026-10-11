@@ -131,3 +131,28 @@ radius system, per the supervisor's instruction captured in `CONTEXT.md`: implem
 benchmark the existing single-agent method first, then build the proposed system and compare
 results directly, rather than asserting an improvement without a baseline to measure it
 against.
+
+**What this baseline shows.** Semantic entropy separates wrong answers from correct ones well
+above chance, with an AUROC of 0.810 on TriviaQA and 0.797 on NQ-Open (95 percent intervals
+about 0.1 wide), close to the paper's reported average of about 0.79. These are the numbers the
+multi-agent system is compared against in November.
+
+**What this baseline does not show.** That semantic entropy beats simpler scores. Naive
+predictive entropy (0.797 and 0.800), the number of meaning clusters alone (0.805 and 0.793),
+and the adapted SelfCheckGPT NLI score (0.799 and 0.826) all land in the same band with
+overlapping intervals, so the paper's gap between semantic and naive entropy is not reproduced
+at this model size. An independent re-run on different GPU hardware reproduced every AUROC
+within its interval but not the NQ-Open ranking of the methods, which is consistent with noise.
+
+**Limitations carried into the multi-agent phase:**
+
+- One model and two datasets; the paper's claim rests on 30 model and dataset combinations.
+- Correctness is a loose substring match, not the paper's full evaluation.
+- No comparison against P(True) or the supervised embedding-regression baseline.
+- The SelfCheckGPT score checks the top sampled answer against nine other samples, not a
+  separate main response against twenty, so it is an adaptation and not the original method.
+- The task is short-answer question answering, so the baseline says nothing yet about longer
+  messages passed between agents, where sentence-level scoring (SelfCheckGPT's design) may
+  matter.
+- Sampling is repeatable on one machine but diverges across GPUs, so run the baseline and the
+  multi-agent system on the same machine, re-running the baseline there if needed.
