@@ -154,5 +154,5 @@ within its interval but not the NQ-Open ranking of the methods, which is consist
 - The task is short-answer question answering, so the baseline says nothing yet about longer
   messages passed between agents, where sentence-level scoring (SelfCheckGPT's design) may
   matter.
-- Sampling is repeatable on one machine but diverges across GPUs, so any later comparison
-  against this baseline should be run on the same machine the baseline numbers above came from.
+- Sampling is repeatable on one machine but diverges across GPUs, so run the baseline and the
+  multi-agent system on the same machine, re-running the baseline there if needed.
