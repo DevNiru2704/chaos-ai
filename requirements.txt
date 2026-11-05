@@ -22,3 +22,6 @@ pandas==3.0.6
 tqdm==4.70.1
 python-dotenv==1.2.3
 PyYAML==6.0.3
+
+# Phase B: multi-agent semantic blast radius system (agents/, chaos/, telemetry/, evaluation/)
+sentence-transformers==6.2.0
