@@ -93,14 +93,15 @@ def inject_and_run(
     retrieval_index: RetrievalIndex,
     memory: MemoryStore,
     fault: FaultSpec | None,
+    call=None,
 ) -> PipelineRun:
     """fault=None is exactly run_pipeline, so the clean run is not a degenerate faulted one."""
     if fault is None:
-        return run_pipeline(client, example, retrieval_index, memory)
+        return run_pipeline(client, example, retrieval_index, memory, call=call)
 
     kind, level = fault.fault_type, fault.intensity
     seed = config.SEED + zlib.crc32(example.id.encode())  # same drift for the same question
-    hooks = {}
+    hooks = {"call": call}
     if kind == "stale_vector_index":
         hooks["embed_fn"] = lambda index, context: stale_vector_index(index, context, level)
     elif kind == "embedding_drift":
