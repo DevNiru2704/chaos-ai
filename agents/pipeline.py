@@ -81,28 +81,41 @@ def run_pipeline(
     embed_fn: Callable[[RetrievalIndex, list[tuple[str, list[str]]]], np.ndarray] | None = None,
     rank_fn: Callable[[list[int]], list[int]] | None = None,
     note_fn: Callable[[str], str] | None = None,
+    call: Callable | None = None,
 ) -> PipelineRun:
     """The optional hooks are where chaos/injector.py corrupts the retrieval and memory
     substrate. With none given this is the clean pipeline, so a faulted run takes the same code
     path as a clean one and differs only in what the hooks return.
-    """
-    query = plan(client, example.question)
 
-    embed_fn = embed_fn or (lambda index, context: index.embed_paragraphs(context))
-    paragraph_embeddings = embed_fn(retrieval_index, example.context)
-    retrieved_indices = retrieval_index.search(query, paragraph_embeddings)
-    if rank_fn:
-        retrieved_indices = rank_fn(retrieved_indices)
+    `call(node_name, fn, *args)` runs each node's step; telemetry/trace.py passes a tracer here
+    to time every node. By default it just calls fn.
+    """
+    call = call or (lambda node, fn, *args: fn(*args))
+
+    def retrieve(query):
+        embed = embed_fn or (lambda index, context: index.embed_paragraphs(context))
+        indices = retrieval_index.search(query, embed(retrieval_index, example.context))
+        return rank_fn(indices) if rank_fn else indices
+
+    def read_memory():
+        note = memory.read(example.id)
+        return note_fn(note) if note_fn else note
+
+    def top_answer(samples):
+        return max(samples, key=lambda s: s.length_normalized_log_prob).text
+
+    query = call("planner", plan, client, example.question)
+    retrieved_indices = call("retriever", retrieve, query)
     retrieved_context = ["".join(example.context[i][1]) for i in retrieved_indices]
 
-    memory_note = memory.read(example.id)
-    if note_fn:
-        memory_note = note_fn(memory_note)
-    researcher_samples = research(client, example.question, retrieved_context, memory_note)
-    draft_answer = max(researcher_samples, key=lambda s: s.length_normalized_log_prob).text
+    memory_note = call("memory", read_memory)
+    researcher_samples = call(
+        "researcher", research, client, example.question, retrieved_context, memory_note
+    )
+    draft_answer = top_answer(researcher_samples)
 
-    verifier_samples = verify(client, draft_answer, retrieved_context)
-    final_answer = max(verifier_samples, key=lambda s: s.length_normalized_log_prob).text
+    verifier_samples = call("verifier", verify, client, draft_answer, retrieved_context)
+    final_answer = call("answer", top_answer, verifier_samples)
 
     return PipelineRun(
         query=query,
