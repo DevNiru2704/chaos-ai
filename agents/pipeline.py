@@ -8,7 +8,10 @@ Every intermediate value is kept on PipelineRun so later issues (fault injection
 signals) can inspect or corrupt any step without touching this file again.
 """
 
+from collections.abc import Callable
 from dataclasses import dataclass
+
+import numpy as np
 
 from agents import config
 from agents.dataset import HotpotExample
@@ -75,14 +78,26 @@ def run_pipeline(
     example: HotpotExample,
     retrieval_index: RetrievalIndex,
     memory: MemoryStore,
+    embed_fn: Callable[[RetrievalIndex, list[tuple[str, list[str]]]], np.ndarray] | None = None,
+    rank_fn: Callable[[list[int]], list[int]] | None = None,
+    note_fn: Callable[[str], str] | None = None,
 ) -> PipelineRun:
+    """The optional hooks are where chaos/injector.py corrupts the retrieval and memory
+    substrate. With none given this is the clean pipeline, so a faulted run takes the same code
+    path as a clean one and differs only in what the hooks return.
+    """
     query = plan(client, example.question)
 
-    paragraph_embeddings = retrieval_index.embed_paragraphs(example.context)
+    embed_fn = embed_fn or (lambda index, context: index.embed_paragraphs(context))
+    paragraph_embeddings = embed_fn(retrieval_index, example.context)
     retrieved_indices = retrieval_index.search(query, paragraph_embeddings)
+    if rank_fn:
+        retrieved_indices = rank_fn(retrieved_indices)
     retrieved_context = ["".join(example.context[i][1]) for i in retrieved_indices]
 
     memory_note = memory.read(example.id)
+    if note_fn:
+        memory_note = note_fn(memory_note)
     researcher_samples = research(client, example.question, retrieved_context, memory_note)
     draft_answer = max(researcher_samples, key=lambda s: s.length_normalized_log_prob).text
 
