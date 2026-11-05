@@ -16,6 +16,7 @@ from agents import config
 
 @dataclass
 class HotpotExample:
+    id: str
     question: str
     answer: str
     # Each entry is (paragraph title, list of sentences), HotpotQA's native shape.
@@ -41,6 +42,7 @@ def load_questions(
         )
         examples.append(
             HotpotExample(
+                id=row["id"],
                 question=row["question"],
                 answer=row["answer"],
                 context=context,

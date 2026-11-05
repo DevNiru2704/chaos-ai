@@ -26,6 +26,11 @@ EMBEDDING_MODEL_NAME = os.environ.get(
 # full 300-question Phase A run.
 NUM_QUESTIONS = int(os.environ.get("AGENT_NUM_QUESTIONS", "8"))
 
+# Number of completions sampled per researcher/verifier call (issue 3), the same entropy-style
+# multi-sampling baseline/config.py's NUM_SAMPLES does for issue 8's cheap-signal detectors. The
+# planner step always samples once, since it only needs a single rewritten query.
+NUM_SAMPLES = int(os.environ.get("AGENT_NUM_SAMPLES", "10"))
+
 # Random seed, matching baseline/config.py's SEED value so Phase A and Phase B results are
 # comparable under the same seed when issue 11 writes up the final comparison.
 SEED = int(os.environ.get("AGENT_SEED", "20260922"))
