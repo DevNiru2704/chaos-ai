@@ -1,12 +1,12 @@
 """Acceptance check for issue 27: damage at the directly faulted node should be higher than
 damage at nodes upstream of it, the first real (not simulated) evidence that node_damage behaves
-sensibly, before issue 7 builds a weighted sum on top of it.
+sensibly, before issue #28 builds a weighted sum on top of it.
 
 Runs the same 5 questions through a clean run and each of the 4 "high" intensity faults from
-issue 25/26's own checks (20 paired runs), scores every node, and compares the directly faulted
-node's damage against each node upstream of it (a node the fault could not have reached, by data
-dependency in agents/pipeline.py's run_pipeline, not just call order: `memory` does not depend on
-`retriever`'s output or vice versa, even though retriever runs first).
+PR #38 and PR #39's own checks (20 paired runs), scores every node, and compares the directly
+faulted node's damage against each node upstream of it (a node the fault could not have reached,
+by data dependency in agents/pipeline.py's run_pipeline, not just call order: `memory` does not
+depend on `retriever`'s output or vice versa, even though retriever runs first).
 
 Each question's clean run and its 4 faulted runs are reseeded to the same per-question seed
 (common random numbers) right before each one starts. Without this, the planner resamples its
