@@ -26,6 +26,14 @@ Revised per Ariyan's PR #42 review, which found two problems with the first vers
   common-random-numbers reseeding keeps upstream damage at 0, but a real noisy run would leak
   sampling noise into the metric through exactly this path. Fixed by restricting to directed
   descendants of `source` and measuring hops on the directed graph.
+
+Two non-blocking notes from Ariyan's re-review: `user` has no incoming edge, so it can never be an
+affected node (only ever a possible fault source), which means it still counts in `_TOTAL_WEIGHT`
+but can never contribute to the sum. SBR's [0, 1] bound above is therefore true but not tight for
+any source other than `user` itself; the actual reachable maximum is lower. Also,
+`propagation_breadth` is currently always equal to `affected_nodes` on this linear-ish topology
+(both just count affected nodes); kept as two fields since issue 28 names both, in case a future
+topology with branching paths gives them different values.
 """
 
 import math
