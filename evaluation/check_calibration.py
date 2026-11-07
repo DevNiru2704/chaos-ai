@@ -25,6 +25,20 @@ Revised per Ariyan's PR #43 review:
   baseline/evaluate.py's own save convention, so this run does not need to be repeated to see
   the numbers again.
 
+Revised again per Ariyan's re-review (non-blocking; wording and one small addition, not new
+experiments per his own comment):
+- Raw final-answer incorrectness is mostly question difficulty (whatever fault is injected, a
+  small model gets some questions wrong regardless). Each record now also carries
+  `fault_induced_error`: correct on the clean run of the same question but incorrect under the
+  fault. This isolates damage the fault actually caused from baseline question difficulty, and is
+  reported as a third, more targeted independent AUROC check.
+- The best score's rho is negative, so its AUROC below 0.5 is a flipped signal, not a weak one;
+  printed explicitly now instead of being left for a reader to work out, and monotonicity is
+  checked in whichever direction the correlation's sign implies (decreasing counts as monotonic
+  when rho < 0).
+- Stability (n=3 repeats) and the cluster-bootstrapped CIs (5 questions, few distinct resamples)
+  are both printed with an explicit small-sample caveat instead of being called conclusive.
+
 The best-correlating score is still picked by |rho| on this same run set (an in-sample choice);
 with only 5 questions available before issue 31's campaign exists, there isn't a larger held-out
 set to pick it on instead. Flagged here rather than hidden.
@@ -73,7 +87,10 @@ STABILITY_REPEATS = 3
 STABILITY_FAULT, STABILITY_INTENSITY = "embedding_drift", "high"
 
 
-def _record(ex, fault_type, intensity, clean_trace, faulted_trace, faulted_run, entailment_model):
+def _record(
+    ex, fault_type, intensity, clean_run, clean_trace, faulted_trace, faulted_run,
+    entailment_model,
+):
     damages = {
         n: node_damage(
             n, clean_trace.nodes[n].output, faulted_trace.nodes[n].output, entailment_model
@@ -84,6 +101,7 @@ def _record(ex, fault_type, intensity, clean_trace, faulted_trace, faulted_run, 
     scores = score_run(faulted_run, entailment_model)
     flat = {f"{node}_{metric}": v for node, s in scores.items() for metric, v in s.items()}
     correct = is_correct(faulted_run.final_answer, [ex.answer])
+    clean_correct = is_correct(clean_run.final_answer, [ex.answer])
     return {
         "question_id": ex.id,
         "fault_type": fault_type,
@@ -91,6 +109,10 @@ def _record(ex, fault_type, intensity, clean_trace, faulted_trace, faulted_run, 
         "sbr": sbr,
         "correct": correct,
         "incorrect": int(not correct),
+        # Isolates damage the fault actually caused from baseline question difficulty (point 2,
+        # Ariyan's re-review): raw incorrectness also fires on questions the model gets wrong
+        # regardless of the fault.
+        "fault_induced_error": int(clean_correct and not correct),
         **flat,
     }
 
@@ -111,7 +133,7 @@ def main():
 
         memory.write(ex.id, first_supporting_sentence(ex))
         _reseed(seed)
-        _, clean_trace = run_traced(client, ex, index, memory, None)
+        clean_run, clean_trace = run_traced(client, ex, index, memory, None)
 
         for fault_type, target in FAULT_TARGETS.items():
             for intensity in INTENSITIES:
@@ -121,8 +143,8 @@ def main():
                 faulted_run, faulted_trace = run_traced(client, ex, index, memory, spec)
                 records.append(
                     _record(
-                        ex, fault_type, intensity, clean_trace, faulted_trace, faulted_run,
-                        entailment_model,
+                        ex, fault_type, intensity, clean_run, clean_trace, faulted_trace,
+                        faulted_run, entailment_model,
                     )
                 )
 
@@ -143,12 +165,17 @@ def main():
     best_rho, best_p = correlations[best]
     print(f"\nbest-correlating score (picked in-sample, on this same 60-run set): {best} "
           f"(rho={best_rho:+.3f}, p={best_p:.3g})")
+    if best_rho < 0:
+        print(f"rho is negative: low {best} coincides with high sbr. An AUROC below 0.5 is this "
+              f"sign flip, not weak discrimination (equivalently, AUROC against the flipped "
+              f"score is 1 - that value).")
 
     print(f"\ndegraded threshold (median sbr over faulted runs): {threshold:.3f}")
+    print("(all AUROC confidence intervals below are cluster-bootstrapped by question, over only "
+          "5 questions, so treat them as indicative rather than precise)")
     sbr_auroc = auroc_for(records, best, "sbr_degraded")
     print(f"AUROC of {best} against sbr_degraded: {sbr_auroc['auroc']:.3f} "
-          f"(95% CI {sbr_auroc['ci'][0]:.3f}-{sbr_auroc['ci'][1]:.3f}, cluster-bootstrapped by "
-          f"question)")
+          f"(95% CI {sbr_auroc['ci'][0]:.3f}-{sbr_auroc['ci'][1]:.3f})")
 
     n_incorrect = sum(r["incorrect"] for r in records)
     if 0 < n_incorrect < len(records):
@@ -162,12 +189,30 @@ def main():
         print(f"AUROC against final-answer incorrectness: not computable, "
               f"{n_incorrect}/{len(records)} runs incorrect (no variation in the label)")
 
+    # Raw incorrectness is mostly question difficulty; this label isolates damage the fault
+    # actually caused (correct on the clean run of the same question, wrong under the fault).
+    n_fault_induced = sum(r["fault_induced_error"] for r in records)
+    if 0 < n_fault_induced < len(records):
+        fault_induced_auroc = auroc_for(records, best, "fault_induced_error")
+        print(f"AUROC of {best} against fault_induced_error (correct clean, wrong faulted, "
+              f"{n_fault_induced}/{len(records)} runs): {fault_induced_auroc['auroc']:.3f} "
+              f"(95% CI {fault_induced_auroc['ci'][0]:.3f}-{fault_induced_auroc['ci'][1]:.3f})")
+    else:
+        fault_induced_auroc = None
+        print(f"AUROC against fault_induced_error: not computable, "
+              f"{n_fault_induced}/{len(records)} runs fault-induced (no variation in the label)")
+
     means = mean_by_intensity(records, best)
-    monotonic = means.get("low", 0) < means.get("medium", 0) < means.get("high", 0)
+    if best_rho >= 0:
+        monotonic = means.get("low", 0) < means.get("medium", 0) < means.get("high", 0)
+        direction = "increases low -> medium -> high"
+    else:
+        monotonic = means.get("low", 0) > means.get("medium", 0) > means.get("high", 0)
+        direction = "decreases low -> medium -> high (consistent with the negative rho above)"
     print(f"\nmonotonicity by intensity for {best}: " + ", ".join(
         f"{k}={means[k]:.3f}" for k in ("low", "medium", "high") if k in means
     ))
-    print(f"increases low < medium < high: {monotonic}")
+    print(f"{direction}: {monotonic}")
 
     a_vals = [r[best] for r in records if r["fault_type"] == "stale_vector_index" and r["intensity"] == "high"]
     b_vals = [r[best] for r in records if r["fault_type"] == "reranker_degradation" and r["intensity"] == "high"]
@@ -184,14 +229,14 @@ def main():
         seed = config.SEED + zlib.crc32(ex.id.encode()) + rep
         memory.write(ex.id, first_supporting_sentence(ex))
         _reseed(seed)
-        _, clean_trace = run_traced(client, ex, index, memory, None)
+        clean_run, clean_trace = run_traced(client, ex, index, memory, None)
         memory.write(ex.id, first_supporting_sentence(ex))
         spec = FaultSpec(STABILITY_FAULT, FAULT_TARGETS[STABILITY_FAULT], STABILITY_INTENSITY)
         _reseed(seed)
         faulted_run, faulted_trace = run_traced(client, ex, index, memory, spec)
         rec = _record(
-            ex, STABILITY_FAULT, STABILITY_INTENSITY, clean_trace, faulted_trace, faulted_run,
-            entailment_model,
+            ex, STABILITY_FAULT, STABILITY_INTENSITY, clean_run, clean_trace, faulted_trace,
+            faulted_run, entailment_model,
         )
         stability_vals.append(rec[best])
     stability_variance = statistics.pvariance(stability_vals)
@@ -203,7 +248,8 @@ def main():
           f"{[f'{v:.3f}' for v in stability_vals]}, variance={stability_variance:.5f}")
     print(f"variance across that same question's other {len(same_question_vals)} "
           f"fault/intensity configurations: {same_question_variance:.5f}")
-    print(f"stability variance small relative to that: "
+    print(f"stability variance small relative to that (n={STABILITY_REPEATS} repeats, so this "
+          f"comparison is itself noisy, not conclusive): "
           f"{stability_variance < same_question_variance}")
 
     os.makedirs(config.RESULTS_DIR, exist_ok=True)
@@ -217,6 +263,7 @@ def main():
                 "sbr_threshold": threshold,
                 "sbr_auroc": sbr_auroc,
                 "correctness_auroc": correctness_auroc,
+                "fault_induced_auroc": fault_induced_auroc,
                 "mean_by_intensity": means,
                 "discrimination": {
                     "stale_vector_index": {"mean": a_mean, "sd": a_sd, "n": len(a_vals)},
