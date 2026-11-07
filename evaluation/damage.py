@@ -28,6 +28,16 @@ faults:
   (by `length_normalized_log_prob`, the same selection rule used everywhere else in this project),
   not sample i against sample i, since that positional pairing was only ever meaningful as a side
   effect of check_damage.py's reseeding.
+
+Second round, per Ariyan's follow-up review on the same PR:
+- `_retrieval_damage` now ranks survivors against each other, not against their absolute index,
+  so a paragraph that merely drops out of the top-k no longer also displaces the ones that stay
+  (it reduces to the old set-difference fraction exactly, not approximately, when nothing is
+  reordered).
+- `_contradiction_above_floor` divides by `(1 - floor)` instead of only subtracting it, so the
+  maximum possible damage is 1, not `1 - floor`.
+- `_sample_list_damage` computes the clean-vs-clean floor once per node instead of once per
+  faulted sample.
 """
 
 from baseline.entailment import EntailmentModel
@@ -55,29 +65,42 @@ def node_damage(
 
 
 def _contradiction_above_floor(
-    entailment_model: EntailmentModel, faulted_text: str, clean_text: str
+    entailment_model: EntailmentModel,
+    faulted_text: str,
+    clean_text: str,
+    floor: float | None = None,
 ) -> float:
     """contradiction_prob(faulted, clean), with the NLI model's own self-contradiction score on
-    the clean text subtracted out, so comparing identical text nets to exactly 0 rather than
-    whatever noise floor the model happens to produce on that particular text."""
+    the clean text subtracted out and the remainder rescaled to [0, 1], so comparing identical
+    text nets to exactly 0 and the maximum possible damage stays 1 rather than `1 - floor`.
+    `floor` can be passed in by a caller that already computed it, to avoid recomputing the same
+    clean-vs-clean NLI call for every comparison against the same clean text."""
     raw = entailment_model.contradiction_prob(faulted_text, clean_text)
-    floor = entailment_model.contradiction_prob(clean_text, clean_text)
-    return max(0.0, raw - floor)
+    if floor is None:
+        floor = entailment_model.contradiction_prob(clean_text, clean_text)
+    if floor >= 1.0:
+        return 0.0
+    return max(0.0, (raw - floor) / (1.0 - floor))
 
 
 def _retrieval_damage(clean_indices: list[int], faulted_indices: list[int]) -> float:
-    """Mean position displacement of the clean run's retrieved paragraphs in the faulted run's
-    ranking, normalized to [0, 1]. A paragraph that stayed at the same rank contributes 0; one
-    that moved contributes its rank distance; one that dropped out of the top-k entirely
-    contributes the maximum displacement, k. Reduces to the old plain set-difference fraction
-    when paragraphs are only added or removed, never reordered."""
+    """Mean position displacement among paragraphs that survive in both runs, plus the maximum
+    displacement k for each one that dropped out of the top-k, normalized to [0, 1]. Displacement
+    is each survivor's rank among survivors only, not its absolute index, so a paragraph dropping
+    out never itself displaces the ones that remain, only an actual reorder does. Reduces exactly
+    to the old plain set-difference fraction when paragraphs are only added or removed, never
+    reordered."""
     k = len(clean_indices)
     if k == 0:
         return 0.0
-    faulted_rank = {idx: j for j, idx in enumerate(faulted_indices)}
+    survivors = {idx for idx in clean_indices if idx in faulted_indices}
+    clean_rank = {idx: i for i, idx in enumerate(idx for idx in clean_indices if idx in survivors)}
+    faulted_rank = {
+        idx: i for i, idx in enumerate(idx for idx in faulted_indices if idx in survivors)
+    }
     displacements = [
-        abs(i - faulted_rank[idx]) if idx in faulted_rank else k
-        for i, idx in enumerate(clean_indices)
+        abs(clean_rank[idx] - faulted_rank[idx]) if idx in survivors else k
+        for idx in clean_indices
     ]
     return sum(displacements) / (k * k)
 
@@ -98,12 +121,14 @@ def _sample_list_damage(
     entailment_model: EntailmentModel,
 ) -> float:
     """Mean contradiction (above the clean text's own NLI floor) between each faulted sample and
-    the clean run's single top sample, not sample i against sample i."""
+    the clean run's single top sample, not sample i against sample i. The floor is computed once
+    for `clean_top`, not once per faulted sample."""
     if not clean_samples or not faulted_samples:
         return 0.0
     clean_top = max(clean_samples, key=lambda s: s.length_normalized_log_prob).text
+    floor = entailment_model.contradiction_prob(clean_top, clean_top)
     scores = [
-        _contradiction_above_floor(entailment_model, faulted.text, clean_top)
+        _contradiction_above_floor(entailment_model, faulted.text, clean_top, floor=floor)
         for faulted in faulted_samples
     ]
     return sum(scores) / len(scores)
