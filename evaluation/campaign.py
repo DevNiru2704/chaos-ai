@@ -54,13 +54,24 @@ LATENCY_BAND = (0.05, 0.95)
 def _load_runs(path: str) -> list[dict]:
     if not os.path.exists(path):
         return []
+    runs = []
     with open(path) as f:
-        return [json.loads(line) for line in f if line.strip()]
+        for line in f:
+            if not line.strip():
+                continue
+            try:
+                runs.append(json.loads(line))
+            except json.JSONDecodeError:
+                log.warning("skipping unparseable line in %s (likely a truncated write "
+                            "from a crash mid-append)", path)
+    return runs
 
 
 def _append(path: str, record: dict) -> None:
     with open(path, "a") as f:
         f.write(json.dumps(record, default=float) + "\n")
+        f.flush()
+        os.fsync(f.fileno())
 
 
 def _infra(trace) -> dict:
@@ -202,6 +213,11 @@ def analyze(path: str = RUNS_PATH) -> dict:
         print(f"WARNING: correctness drop is constant, lambda not fit; using {lam}")
     else:
         print(f"best lambda: {lam}")
+        valid_rhos = [v for v in fit["rho_by_lambda"].values() if v == v]
+        if valid_rhos and max(valid_rhos) - min(valid_rhos) < 0.01:
+            print("WARNING: rho is nearly flat across the whole lambda grid, this 'best' "
+                  "lambda is likely not a real optimum, just the least-negative of "
+                  "near-identical values; correctness drop may be too noisy a target here")
     if n_clean < 20:
         print("WARNING: under 20 clean runs, the latency band (and silent-failure check) is "
               "not meaningful")
