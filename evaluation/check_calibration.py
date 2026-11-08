@@ -9,7 +9,9 @@ pick, the three AUROCs, monotonicity, discrimination) is shared unchanged betwee
 only depends on the record shape, not on how the records were collected. The one check that
 cannot be shared as-is is stability, since the live check reruns one fixed config three times
 live, while the campaign already has three repeats of all 360 configs recorded; see
-`_campaign_stability`.
+`_campaign_stability`. `--campaign` also reports the same correlation/AUROC/monotonicity numbers
+a second time on repeat-averaged records (`_average_over_repeats`), to see whether the per-run
+noise `_campaign_stability` finds changes that picture once it is averaged away.
 
 Reuses check_sbr.py's 5-question x 4-fault x 3-intensity sweep and reseeding, adding score_run's
 six cheap-signal numbers per run plus 3 reseeded repeats of one fixed configuration for the
@@ -188,6 +190,34 @@ def _campaign_stability(records: list[dict], score_name: str) -> dict:
     }
 
 
+def _average_over_repeats(records: list[dict]) -> list[dict]:
+    """One record per (question_id, fault_type, intensity), averaging sbr and the six
+    cheap-signal scores across its repeats, to check whether _campaign_stability's per-run noise
+    finding changes the correlation/AUROC picture once that noise is averaged out. correct and
+    fault_induced_error become a majority vote across repeats rather than a continuous value,
+    since AUROC needs a binary label."""
+    groups: dict[tuple, list[dict]] = {}
+    for r in records:
+        groups.setdefault((r["question_id"], r["fault_type"], r["intensity"]), []).append(r)
+
+    averaged = []
+    for (qid, fault_type, intensity), group in groups.items():
+        rec = {
+            "question_id": qid,
+            "fault_type": fault_type,
+            "intensity": intensity,
+            "sbr": statistics.mean(r["sbr"] for r in group),
+            **{s: statistics.mean(r[s] for r in group) for s in SCORE_NAMES},
+        }
+        rec["correct"] = int(statistics.mean(r["correct"] for r in group) >= 0.5)
+        rec["incorrect"] = int(not rec["correct"])
+        rec["fault_induced_error"] = int(
+            statistics.mean(r["fault_induced_error"] for r in group) >= 0.5
+        )
+        averaged.append(rec)
+    return averaged
+
+
 def _report(records: list[dict], label: str = "") -> dict:
     """The correlation table, best-score pick, the three AUROCs, monotonicity, and discrimination
     check: shared unchanged between the live 5-question check and the campaign-scale check, since
@@ -295,6 +325,13 @@ def main_campaign():
           f"variance={stability['mean_across_config_variance']:.5f}")
     print(f"stable (mean within-config variance smaller): {stability['stable']}")
     summary["stability"] = stability
+
+    averaged_records = _average_over_repeats(records)
+    print(f"\n[campaign-averaged] {len(averaged_records)} configs, sbr and scores averaged "
+          f"across their 3 repeats (correct/fault_induced_error are a majority vote across "
+          f"repeats, not a continuous value) - does the instability above wash out once "
+          f"per-run noise is averaged away:")
+    summary["averaged"] = _report(averaged_records, label="[campaign-averaged] ")
 
     os.makedirs(config.RESULTS_DIR, exist_ok=True)
     with open(CAMPAIGN_OUTPUT_PATH, "w") as f:
