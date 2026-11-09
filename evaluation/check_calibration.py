@@ -133,14 +133,16 @@ def _record(
     }
 
 
-def _load_campaign_records() -> list[dict]:
+def _load_campaign_records() -> tuple[list[dict], dict]:
     """Reshapes issue 31's real faulted runs into this module's record shape. Reuses the lambda
     already fit and reviewed in campaign_summary.json rather than refitting it a second time;
     every other field this module needs is already on each faulted campaign record except sbr
     itself, which campaign.py stores as per-node damages instead so lambda could be refit without
-    rerunning anything."""
+    rerunning anything. Also returns that lambda fit's own rho_by_lambda, so main_campaign can
+    flag how little it actually constrains lambda (per Ariyan's PR #45 review)."""
     with open(CAMPAIGN_SUMMARY_PATH) as f:
-        lam = json.load(f)["lambda_fit"]["best_lambda"]
+        lambda_fit = json.load(f)["lambda_fit"]
+    lam = lambda_fit["best_lambda"]
 
     records = []
     with open(CAMPAIGN_RUNS_PATH) as f:
@@ -161,7 +163,7 @@ def _load_campaign_records() -> list[dict]:
                 **{s: r[s] for s in SCORE_NAMES},
             })
     assert len(records) == 1080, f"expected 1080 faulted campaign runs, got {len(records)}"
-    return records
+    return records, lambda_fit
 
 
 def _campaign_stability(records: list[dict], score_name: str) -> dict:
@@ -235,6 +237,10 @@ def _report(records: list[dict], label: str = "") -> dict:
     print(f"{label}Spearman(score, sbr):")
     for name, (rho, p) in correlations.items():
         print(f"  {name:28} rho={rho:+.3f} p={p:.3g}")
+    n_questions = len({r["question_id"] for r in records})
+    print(f"(these p-values treat all {len(records)} runs as independent draws; they are really "
+          f"{n_questions} questions, so they are overconfident in the same way the unclustered "
+          f"AUROC CI was in #43 - read the rho's sign and size, not the p-value's magnitude)")
     best = max(correlations, key=lambda n: abs(correlations[n][0]))
     best_rho, best_p = correlations[best]
     print(f"\n{label}best-correlating score (picked in-sample, on this same {len(records)}-run "
@@ -316,8 +322,21 @@ def _report(records: list[dict], label: str = "") -> dict:
 def main_campaign():
     """Issue 30's acceptance check, run against issue 31's real campaign instead of a fresh
     5-question check. Pure analysis over already-computed data: no model calls, no GPU."""
-    records = _load_campaign_records()
+    records, lambda_fit = _load_campaign_records()
+    rho_by_lambda = lambda_fit["rho_by_lambda"]
+    print(f"[campaign] sbr uses lambda={lambda_fit['best_lambda']} (campaign.py's own fit); "
+          f"rho(sbr, correctness drop) by lambda: "
+          + ", ".join(f"{k}={v:+.3f}" for k, v in rho_by_lambda.items()))
+    if all(v < 0 for v in rho_by_lambda.values()):
+        spread = max(rho_by_lambda.values()) - min(rho_by_lambda.values())
+        print(f"every lambda in the grid gives a negative rho (spread {spread:.3f}): this "
+              f"'best' lambda is not a meaningfully constrained fit, just the least-negative "
+              f"option, and the negative sign means higher sbr went with a *smaller* "
+              f"correctness drop on this campaign - the opposite of sbr's intended direction, "
+              f"and the open question for the metric itself, not something this PR resolves.")
+
     summary = _report(records, label="[campaign] ")
+    summary["lambda_fit"] = lambda_fit
     stability = _campaign_stability(records, summary["best_score"])
     print(f"\n[campaign] stability across all {stability['n_configs']} (question, fault, "
           f"intensity) configs' 3 repeats each: mean within-config variance="
@@ -332,6 +351,12 @@ def main_campaign():
           f"repeats, not a continuous value) - does the instability above wash out once "
           f"per-run noise is averaged away:")
     summary["averaged"] = _report(averaged_records, label="[campaign-averaged] ")
+    if summary["averaged"]["best_score"] != summary["best_score"]:
+        print(f"\nnote: the best-correlating score differs between the raw pass "
+              f"({summary['best_score']}) and the averaged pass ({summary['averaged']['best_score']}), "
+              f"so their monotonicity/discrimination results above are two different scores, not "
+              f"the same score measured before and after averaging - only the correlation and "
+              f"AUROC *magnitudes* are a fair before/after comparison.")
 
     os.makedirs(config.RESULTS_DIR, exist_ok=True)
     with open(CAMPAIGN_OUTPUT_PATH, "w") as f:
