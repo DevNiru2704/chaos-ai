@@ -1,8 +1,17 @@
 """Acceptance check for issue 30: a short, honest written summary of how well the cheap-signal
 detectors (issue 29) track measured SBR (issue 28), on the run sets each of those issues' own
-acceptance checks already produce. Full calibration against issue 31's experiment campaign
-(which does not exist yet) is explicitly out of scope; this issue's own text says starting here
-and finishing later is fine.
+acceptance checks already produce.
+
+Issue 31's experiment campaign now exists (evaluation/campaign.py, 1170 real runs in
+evaluation/results/campaign_runs.jsonl). `--campaign` reruns this same analysis against that real
+data instead of generating a fresh 5-question check: `_report` (the correlation table, best-score
+pick, the three AUROCs, monotonicity, discrimination) is shared unchanged between both, since it
+only depends on the record shape, not on how the records were collected. The one check that
+cannot be shared as-is is stability, since the live check reruns one fixed config three times
+live, while the campaign already has three repeats of all 360 configs recorded; see
+`_campaign_stability`. `--campaign` also reports the same correlation/AUROC/monotonicity numbers
+a second time on repeat-averaged records (`_average_over_repeats`), to see whether the per-run
+noise `_campaign_stability` finds changes that picture once it is averaged away.
 
 Reuses check_sbr.py's 5-question x 4-fault x 3-intensity sweep and reseeding, adding score_run's
 six cheap-signal numbers per run plus 3 reseeded repeats of one fixed configuration for the
@@ -43,9 +52,12 @@ The best-correlating score is still picked by |rho| on this same run set (an in-
 with only 5 questions available before issue 31's campaign exists, there isn't a larger held-out
 set to pick it on instead. Flagged here rather than hidden.
 
-Run from the repo root: python -m evaluation.check_calibration
+Run from the repo root:
+    python -m evaluation.check_calibration             # live 5-question check
+    python -m evaluation.check_calibration --campaign  # analysis against the real campaign
 """
 
+import argparse
 import json
 import math
 import os
@@ -86,6 +98,10 @@ STABILITY_REPEATS = 3
 # Fixed configuration for the stability check: same question, fault, and intensity each repeat.
 STABILITY_FAULT, STABILITY_INTENSITY = "embedding_drift", "high"
 
+CAMPAIGN_RUNS_PATH = os.path.join(config.RESULTS_DIR, "campaign_runs.jsonl")
+CAMPAIGN_SUMMARY_PATH = os.path.join(config.RESULTS_DIR, "campaign_summary.json")
+CAMPAIGN_OUTPUT_PATH = os.path.join(config.RESULTS_DIR, "calibration_check_campaign.json")
+
 
 def _record(
     ex, fault_type, intensity, clean_run, clean_trace, faulted_trace, faulted_run,
@@ -117,37 +133,97 @@ def _record(
     }
 
 
-def main():
-    examples = load_questions(num_questions=NUM_CHECKED)
-    client = ModelClient(model_name=config.AGENT_MODEL_NAME)
-    index = RetrievalIndex()
-    memory = MemoryStore()
-    entailment_model = EntailmentModel()
-
-    memory.write(examples[0].id, first_supporting_sentence(examples[0]))
-    run_traced(client, examples[0], index, memory, None)
+def _load_campaign_records() -> tuple[list[dict], dict]:
+    """Reshapes issue 31's real faulted runs into this module's record shape. Reuses the lambda
+    already fit and reviewed in campaign_summary.json rather than refitting it a second time;
+    every other field this module needs is already on each faulted campaign record except sbr
+    itself, which campaign.py stores as per-node damages instead so lambda could be refit without
+    rerunning anything. Also returns that lambda fit's own rho_by_lambda, so main_campaign can
+    flag how little it actually constrains lambda (per Ariyan's PR #45 review)."""
+    with open(CAMPAIGN_SUMMARY_PATH) as f:
+        lambda_fit = json.load(f)["lambda_fit"]
+    lam = lambda_fit["best_lambda"]
 
     records = []
-    for ex in examples:
-        seed = config.SEED + zlib.crc32(ex.id.encode())
+    with open(CAMPAIGN_RUNS_PATH) as f:
+        for line in f:
+            r = json.loads(line)
+            if r["kind"] != "faulted":
+                continue
+            sbr = semantic_blast_radius(r["damages"], _FAULT_NODE[r["fault_type"]], lam=lam)["sbr"]
+            records.append({
+                "question_id": r["question_id"],
+                "repeat": r["repeat"],
+                "fault_type": r["fault_type"],
+                "intensity": r["intensity"],
+                "sbr": sbr,
+                "correct": r["correct"],
+                "incorrect": int(not r["correct"]),
+                "fault_induced_error": int(r["clean_correct"] and not r["correct"]),
+                **{s: r[s] for s in SCORE_NAMES},
+            })
+    assert len(records) == 1080, f"expected 1080 faulted campaign runs, got {len(records)}"
+    return records, lambda_fit
 
-        memory.write(ex.id, first_supporting_sentence(ex))
-        _reseed(seed)
-        clean_run, clean_trace = run_traced(client, ex, index, memory, None)
 
-        for fault_type, target in FAULT_TARGETS.items():
-            for intensity in INTENSITIES:
-                memory.write(ex.id, first_supporting_sentence(ex))
-                spec = FaultSpec(fault_type, target, intensity)
-                _reseed(seed)
-                faulted_run, faulted_trace = run_traced(client, ex, index, memory, spec)
-                records.append(
-                    _record(
-                        ex, fault_type, intensity, clean_run, clean_trace, faulted_trace,
-                        faulted_run, entailment_model,
-                    )
-                )
+def _campaign_stability(records: list[dict], score_name: str) -> dict:
+    """Generalizes the live check's single-config stability check to the whole campaign: every
+    one of the 360 (question, fault_type, intensity) configs already has 3 repeats recorded, so
+    the within-config-vs-across-config variance comparison can be averaged over all of them
+    instead of one hand-picked question and config."""
+    configs: dict[tuple, list[float]] = {}
+    for r in records:
+        configs.setdefault((r["question_id"], r["fault_type"], r["intensity"]), []).append(
+            r[score_name]
+        )
+    within = [statistics.pvariance(v) for v in configs.values() if len(v) > 1]
 
+    by_question: dict[str, list[float]] = {}
+    for (qid, _, _), vals in configs.items():
+        by_question.setdefault(qid, []).append(statistics.mean(vals))
+    across = [statistics.pvariance(v) for v in by_question.values() if len(v) > 1]
+
+    mean_within, mean_across = statistics.mean(within), statistics.mean(across)
+    return {
+        "mean_within_config_variance": mean_within,
+        "mean_across_config_variance": mean_across,
+        "n_configs": len(within),
+        "stable": mean_within < mean_across,
+    }
+
+
+def _average_over_repeats(records: list[dict]) -> list[dict]:
+    """One record per (question_id, fault_type, intensity), averaging sbr and the six
+    cheap-signal scores across its repeats, to check whether _campaign_stability's per-run noise
+    finding changes the correlation/AUROC picture once that noise is averaged out. correct and
+    fault_induced_error become a majority vote across repeats rather than a continuous value,
+    since AUROC needs a binary label."""
+    groups: dict[tuple, list[dict]] = {}
+    for r in records:
+        groups.setdefault((r["question_id"], r["fault_type"], r["intensity"]), []).append(r)
+
+    averaged = []
+    for (qid, fault_type, intensity), group in groups.items():
+        rec = {
+            "question_id": qid,
+            "fault_type": fault_type,
+            "intensity": intensity,
+            "sbr": statistics.mean(r["sbr"] for r in group),
+            **{s: statistics.mean(r[s] for r in group) for s in SCORE_NAMES},
+        }
+        rec["correct"] = int(statistics.mean(r["correct"] for r in group) >= 0.5)
+        rec["incorrect"] = int(not rec["correct"])
+        rec["fault_induced_error"] = int(
+            statistics.mean(r["fault_induced_error"] for r in group) >= 0.5
+        )
+        averaged.append(rec)
+    return averaged
+
+
+def _report(records: list[dict], label: str = "") -> dict:
+    """The correlation table, best-score pick, the three AUROCs, monotonicity, and discrimination
+    check: shared unchanged between the live 5-question check and the campaign-scale check, since
+    it only depends on the record shape above, not on how the records were collected."""
     assert all(
         math.isfinite(r["sbr"]) and all(math.isfinite(r[s]) for s in SCORE_NAMES)
         for r in records
@@ -158,21 +234,24 @@ def main():
         r["sbr_degraded"] = int(r["sbr"] > threshold)
 
     correlations = spearman_correlations(records, SCORE_NAMES)
-    print("Spearman(score, sbr):")
+    print(f"{label}Spearman(score, sbr):")
     for name, (rho, p) in correlations.items():
         print(f"  {name:28} rho={rho:+.3f} p={p:.3g}")
+    n_questions = len({r["question_id"] for r in records})
+    print(f"(these p-values treat all {len(records)} runs as independent draws; they are really "
+          f"{n_questions} questions, so they are overconfident in the same way the unclustered "
+          f"AUROC CI was in #43 - read the rho's sign and size, not the p-value's magnitude)")
     best = max(correlations, key=lambda n: abs(correlations[n][0]))
     best_rho, best_p = correlations[best]
-    print(f"\nbest-correlating score (picked in-sample, on this same 60-run set): {best} "
-          f"(rho={best_rho:+.3f}, p={best_p:.3g})")
+    print(f"\n{label}best-correlating score (picked in-sample, on this same {len(records)}-run "
+          f"set): {best} (rho={best_rho:+.3f}, p={best_p:.3g})")
     if best_rho < 0:
         print(f"rho is negative: low {best} coincides with high sbr. An AUROC below 0.5 is this "
               f"sign flip, not weak discrimination (equivalently, AUROC against the flipped "
               f"score is 1 - that value).")
 
-    print(f"\ndegraded threshold (median sbr over faulted runs): {threshold:.3f}")
-    print("(all AUROC confidence intervals below are cluster-bootstrapped by question, over only "
-          "5 questions, so treat them as indicative rather than precise)")
+    print(f"\n{label}degraded threshold (median sbr over faulted runs): {threshold:.3f}")
+    print(f"{label}(AUROC confidence intervals below are cluster-bootstrapped by question)")
     sbr_auroc = auroc_for(records, best, "sbr_degraded")
     print(f"AUROC of {best} against sbr_degraded: {sbr_auroc['auroc']:.3f} "
           f"(95% CI {sbr_auroc['ci'][0]:.3f}-{sbr_auroc['ci'][1]:.3f})")
@@ -209,7 +288,7 @@ def main():
     else:
         monotonic = means.get("low", 0) > means.get("medium", 0) > means.get("high", 0)
         direction = "decreases low -> medium -> high (consistent with the negative rho above)"
-    print(f"\nmonotonicity by intensity for {best}: " + ", ".join(
+    print(f"\n{label}monotonicity by intensity for {best}: " + ", ".join(
         f"{k}={means[k]:.3f}" for k in ("low", "medium", "high") if k in means
     ))
     print(f"{direction}: {monotonic}")
@@ -219,9 +298,105 @@ def main():
     a_mean, a_sd = sum(a_vals) / len(a_vals), statistics.pstdev(a_vals)
     b_mean, b_sd = sum(b_vals) / len(b_vals), statistics.pstdev(b_vals)
     u, u_p = mannwhitneyu(a_vals, b_vals)
-    print(f"\ndiscrimination at 'high': stale_vector_index={a_mean:.3f}+/-{a_sd:.3f} (n={len(a_vals)}) "
-          f"vs reranker_degradation={b_mean:.3f}+/-{b_sd:.3f} (n={len(b_vals)}), "
-          f"Mann-Whitney U p={u_p:.3g}")
+    print(f"\n{label}discrimination at 'high': stale_vector_index={a_mean:.3f}+/-{a_sd:.3f} "
+          f"(n={len(a_vals)}) vs reranker_degradation={b_mean:.3f}+/-{b_sd:.3f} "
+          f"(n={len(b_vals)}), Mann-Whitney U p={u_p:.3g}")
+
+    return {
+        "records": records,
+        "correlations": {k: list(v) for k, v in correlations.items()},
+        "best_score": best,
+        "sbr_threshold": threshold,
+        "sbr_auroc": sbr_auroc,
+        "correctness_auroc": correctness_auroc,
+        "fault_induced_auroc": fault_induced_auroc,
+        "mean_by_intensity": means,
+        "discrimination": {
+            "stale_vector_index": {"mean": a_mean, "sd": a_sd, "n": len(a_vals)},
+            "reranker_degradation": {"mean": b_mean, "sd": b_sd, "n": len(b_vals)},
+            "mannwhitneyu_p": u_p,
+        },
+    }
+
+
+def main_campaign():
+    """Issue 30's acceptance check, run against issue 31's real campaign instead of a fresh
+    5-question check. Pure analysis over already-computed data: no model calls, no GPU."""
+    records, lambda_fit = _load_campaign_records()
+    rho_by_lambda = lambda_fit["rho_by_lambda"]
+    print(f"[campaign] sbr uses lambda={lambda_fit['best_lambda']} (campaign.py's own fit); "
+          f"rho(sbr, correctness drop) by lambda: "
+          + ", ".join(f"{k}={v:+.3f}" for k, v in rho_by_lambda.items()))
+    if all(v < 0 for v in rho_by_lambda.values()):
+        spread = max(rho_by_lambda.values()) - min(rho_by_lambda.values())
+        print(f"every lambda in the grid gives a negative rho (spread {spread:.3f}): this "
+              f"'best' lambda is not a meaningfully constrained fit, just the least-negative "
+              f"option, and the negative sign means higher sbr went with a *smaller* "
+              f"correctness drop on this campaign - the opposite of sbr's intended direction, "
+              f"and the open question for the metric itself, not something this PR resolves.")
+
+    summary = _report(records, label="[campaign] ")
+    summary["lambda_fit"] = lambda_fit
+    stability = _campaign_stability(records, summary["best_score"])
+    print(f"\n[campaign] stability across all {stability['n_configs']} (question, fault, "
+          f"intensity) configs' 3 repeats each: mean within-config variance="
+          f"{stability['mean_within_config_variance']:.5f}, mean across-config (same question) "
+          f"variance={stability['mean_across_config_variance']:.5f}")
+    print(f"stable (mean within-config variance smaller): {stability['stable']}")
+    summary["stability"] = stability
+
+    averaged_records = _average_over_repeats(records)
+    print(f"\n[campaign-averaged] {len(averaged_records)} configs, sbr and scores averaged "
+          f"across their 3 repeats (correct/fault_induced_error are a majority vote across "
+          f"repeats, not a continuous value) - does the instability above wash out once "
+          f"per-run noise is averaged away:")
+    summary["averaged"] = _report(averaged_records, label="[campaign-averaged] ")
+    if summary["averaged"]["best_score"] != summary["best_score"]:
+        print(f"\nnote: the best-correlating score differs between the raw pass "
+              f"({summary['best_score']}) and the averaged pass ({summary['averaged']['best_score']}), "
+              f"so their monotonicity/discrimination results above are two different scores, not "
+              f"the same score measured before and after averaging - only the correlation and "
+              f"AUROC *magnitudes* are a fair before/after comparison.")
+
+    os.makedirs(config.RESULTS_DIR, exist_ok=True)
+    with open(CAMPAIGN_OUTPUT_PATH, "w") as f:
+        json.dump(summary, f, indent=2, default=float)
+    print(f"\nwrote {CAMPAIGN_OUTPUT_PATH}")
+
+
+def main():
+    examples = load_questions(num_questions=NUM_CHECKED)
+    client = ModelClient(model_name=config.AGENT_MODEL_NAME)
+    index = RetrievalIndex()
+    memory = MemoryStore()
+    entailment_model = EntailmentModel()
+
+    memory.write(examples[0].id, first_supporting_sentence(examples[0]))
+    run_traced(client, examples[0], index, memory, None)
+
+    records = []
+    for ex in examples:
+        seed = config.SEED + zlib.crc32(ex.id.encode())
+
+        memory.write(ex.id, first_supporting_sentence(ex))
+        _reseed(seed)
+        clean_run, clean_trace = run_traced(client, ex, index, memory, None)
+
+        for fault_type, target in FAULT_TARGETS.items():
+            for intensity in INTENSITIES:
+                memory.write(ex.id, first_supporting_sentence(ex))
+                spec = FaultSpec(fault_type, target, intensity)
+                _reseed(seed)
+                faulted_run, faulted_trace = run_traced(client, ex, index, memory, spec)
+                records.append(
+                    _record(
+                        ex, fault_type, intensity, clean_run, clean_trace, faulted_trace,
+                        faulted_run, entailment_model,
+                    )
+                )
+
+    summary = _report(records)
+    best = summary["best_score"]
 
     stability_vals = []
     for rep in range(STABILITY_REPEATS):
@@ -252,30 +427,17 @@ def main():
           f"comparison is itself noisy, not conclusive): "
           f"{stability_variance < same_question_variance}")
 
+    summary["stability"] = {
+        "values": stability_vals,
+        "variance": stability_variance,
+        "same_question_variance": same_question_variance,
+    }
+
     os.makedirs(config.RESULTS_DIR, exist_ok=True)
     output_path = os.path.join(config.RESULTS_DIR, "calibration_check.json")
     with open(output_path, "w") as f:
         json.dump(
-            {
-                "records": records,
-                "correlations": {k: list(v) for k, v in correlations.items()},
-                "best_score": best,
-                "sbr_threshold": threshold,
-                "sbr_auroc": sbr_auroc,
-                "correctness_auroc": correctness_auroc,
-                "fault_induced_auroc": fault_induced_auroc,
-                "mean_by_intensity": means,
-                "discrimination": {
-                    "stale_vector_index": {"mean": a_mean, "sd": a_sd, "n": len(a_vals)},
-                    "reranker_degradation": {"mean": b_mean, "sd": b_sd, "n": len(b_vals)},
-                    "mannwhitneyu_p": u_p,
-                },
-                "stability": {
-                    "values": stability_vals,
-                    "variance": stability_variance,
-                    "same_question_variance": same_question_variance,
-                },
-            },
+            summary,
             f,
             indent=2,
             default=float,  # numpy scalars (roc_auc_score, mannwhitneyu, spearmanr) aren't json-native
@@ -283,5 +445,17 @@ def main():
     print(f"\nwrote {output_path}")
 
 
+def cli():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--campaign", action="store_true",
+                         help="analyze issue 31's real campaign instead of running a fresh "
+                              "5-question check")
+    args = parser.parse_args()
+    if args.campaign:
+        main_campaign()
+    else:
+        main()
+
+
 if __name__ == "__main__":
-    main()
+    cli()
