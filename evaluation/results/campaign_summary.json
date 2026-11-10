@@ -36,17 +36,35 @@
     ],
     "verifier_naive_entropy": [
       0.3273943733178448,
-      2.123556833272388e-28
+      2.1235568332723884e-28
     ],
     "verifier_selfcheckgpt_nli": [
       0.34645747293783774,
-      8.13618252265844e-32
+      8.136182522658441e-32
     ]
   },
   "silent_failure": {
-    "degraded_runs": 803,
-    "silent_runs": 266,
-    "silent_fraction": 0.3312577833125778,
+    "degraded": {
+      "runs": 803,
+      "silent_runs": 266,
+      "silent_fraction": 0.3312577833125778
+    },
+    "fault_induced": {
+      "runs": 77,
+      "silent_runs": 32,
+      "silent_fraction": 0.4155844155844156
+    },
+    "all_faulted": {
+      "runs": 1080,
+      "silent_runs": 371,
+      "silent_fraction": 0.3435185185185185
+    },
+    "clean": {
+      "runs": 90,
+      "silent_runs": 50,
+      "silent_fraction": 0.5555555555555556
+    },
+    "faulted_runs_with_node_error": 0,
     "latency_band_ms": {
       "planner": [
         311.5527910122182,
