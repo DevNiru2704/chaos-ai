@@ -174,8 +174,13 @@ def fit_lambda(faulted: list[dict]) -> dict:
 
 
 def silent_failure(runs: list[dict], faulted: list[dict], sbr_threshold: float, lam: float) -> dict:
-    """Among faulted runs with a wrong final answer or a high sbr, the fraction showing no node
-    error and every node's latency inside the clean runs' band: the proposal's premise."""
+    """What a classical monitor (any node error, or any node's latency outside the clean runs'
+    band) would miss. Reported next to the clean runs' own rate, because the band is a percentile
+    of the clean runs, so some clean runs fall outside it by construction: a degraded run only
+    counts as evidence of invisibility if it is silent MORE often than a clean one (or than faulted
+    runs in general). `fault_induced` (correct on the clean run, wrong under the fault) is the
+    group where the fault itself caused the damage; `degraded` also counts runs the model got
+    wrong with or without the fault."""
     clean = [r for r in runs if r["kind"] == "clean"]
     band = {}
     for n in NODES:
@@ -188,12 +193,17 @@ def silent_failure(runs: list[dict], faulted: list[dict], sbr_threshold: float, 
             band[n][0] <= ms <= band[n][1] for n, ms in r["latency_ms"].items()
         )
 
-    degraded = [r for r in faulted if not r["correct"] or _sbr(r, lam) > sbr_threshold]
-    quiet = sum(silent(r) for r in degraded)
+    def group(rs):
+        quiet = sum(silent(r) for r in rs)
+        return {"runs": len(rs), "silent_runs": quiet,
+                "silent_fraction": quiet / len(rs) if rs else float("nan")}
+
     return {
-        "degraded_runs": len(degraded),
-        "silent_runs": quiet,
-        "silent_fraction": quiet / len(degraded) if degraded else float("nan"),
+        "degraded": group([r for r in faulted if not r["correct"] or _sbr(r, lam) > sbr_threshold]),
+        "fault_induced": group([r for r in faulted if r["clean_correct"] and not r["correct"]]),
+        "all_faulted": group(faulted),
+        "clean": group(clean),
+        "faulted_runs_with_node_error": sum(any(r["had_error"].values()) for r in faulted),
         "latency_band_ms": band,
     }
 
@@ -236,8 +246,13 @@ def analyze(path: str = RUNS_PATH) -> dict:
           + ", ".join(f"{k}={rho:+.3f}" for k, (rho, _) in correlations.items()))
 
     silent = silent_failure(runs, faulted, threshold, lam)
-    print(f"silent failures: {silent['silent_runs']}/{silent['degraded_runs']} degraded runs "
-          f"({silent['silent_fraction']:.1%}) had no node error and in-band latency")
+    print(f"faulted runs with a node error: {silent['faulted_runs_with_node_error']}/{len(faulted)}")
+    for name in ("degraded", "fault_induced", "all_faulted", "clean"):
+        g = silent[name]
+        print(f"looks silent to a latency+error monitor, {name:13}: "
+              f"{g['silent_runs']}/{g['runs']} ({g['silent_fraction']:.1%})")
+    print("read the degraded and fault_induced rows against the clean row, not against 0%: "
+          "the clean row is the monitor's own miss rate on healthy runs")
 
     summary = {
         "clean_runs": n_clean, "faulted_runs": len(faulted), "lambda_fit": fit,
