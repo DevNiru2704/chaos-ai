@@ -13,12 +13,14 @@ it (a stale search index, noisy embeddings, a worse paragraph ranking, or a half
 note) instead of corrupting the model's own prompts or outputs. SBR measures how far the damage
 from one of these faults actually spreads through the pipeline. A full run of 30 questions, each
 run clean and then under all 12 fault combinations 3 times (1,170 runs total), shows that SBR
-itself behaves sensibly (it goes up with fault intensity, as it should), but the cheap, no-extra-
+rises with fault intensity, as it should, but does not track the drop in answer correctness
+(section 3.2), so its validity is still the open question. The cheap, no-extra-
 generation detection signal built on top of it does <b>not</b> beat the single-agent baseline's
 detection scores, and is also less stable than first thought. The clearest real finding is
-elsewhere: classical infrastructure monitoring (error logs, response time) stayed quiet while
-these semantic faults were doing damage, which is the project's original premise, confirmed on
-the error channel but not on the latency channel.</p></div>
+elsewhere: these semantic faults damaged the intermediate node outputs without a single node
+error being raised, which is the project's original premise, confirmed on the error channel but
+not on the latency channel. The faults did not, however, lower aggregate final-answer accuracy on
+this campaign: faulted runs were correct 480/1,080 times (44.4 percent), exactly the clean rate.</p></div>
 
 ## 1. Method summary
 
@@ -58,8 +60,8 @@ flowchart TB
 ```
 
 Each of the four faults has three intensities: low, medium, high. For example,
-`stale_vector_index` drops a few trailing sentences from each paragraph before embedding it at
-low intensity, and drops most of them at high intensity.
+`stale_vector_index` drops the last sentence of each paragraph before embedding it at low
+intensity, and up to three trailing sentences (always keeping at least one) at high intensity.
 
 ### 1.2 Paired runs: how damage is actually measured
 
@@ -155,6 +157,11 @@ negative across the whole grid: on this campaign, a <i>higher</i> SBR went with 
 drop in answer correctness, the opposite of what the metric is supposed to show. This is the open
 question for SBR's own validity, not something this document resolves.</p></div>
 
+The aggregate numbers fit this. Faulted runs answered correctly 480/1,080 times (44.4 percent),
+exactly the clean runs' 40/90 (44.4 percent, both from `campaign_runs.jsonl`). On this campaign the
+faults moved intermediate node outputs (which is what SBR measures) but did not degrade the final
+answer on average, so there is little correctness drop for SBR to track in the first place.
+
 Source: `evaluation/results/campaign_summary.json`, `lambda_fit.rho_by_lambda`.
 
 ## 4. Cheap signal calibration: the headline result
@@ -234,7 +241,7 @@ monotonicity problem; it is not a fix. Source: `calibration_check_campaign.json`
 
 The project's original premise is that classical infrastructure monitoring (an error raised, or
 response time outside its normal range) would stay quiet while a semantic fault was doing real
-damage. This was checked directly on the real campaign, and corrected once during review (issue
+damage. This was checked directly on the real campaign, and corrected once during review (PR
 #46): the first version of this check compared only the degraded runs' silent rate against zero,
 without noticing that some clean, healthy runs also look "silent" by the same definition, simply
 because the normal range itself is a percentile of those same clean runs.
@@ -273,6 +280,10 @@ Faulted runs fall outside their normal latency range more often than clean runs 
 of faulted runs, against 44.4 percent of clean runs), so "semantic faults leave response time
 unchanged" is not supported by this data, at least with this definition of "normal range."</p></div>
 
+Note also what "damage" means here. Faulted runs were correct 480/1,080 times (44.4 percent),
+exactly the clean rate of 40/90, so the faults that stayed silent on the error channel were
+damaging intermediate node outputs, not the average final answer.
+
 ## 6. Comparison against Phase A
 
 This is the deliverable itself: does the multi-agent system's cheap-signal detection, calibrated
@@ -307,9 +318,10 @@ signals agreeing.</li>
 </ul></div>
 
 For context only, not as part of the detection comparison above: the Phase B pipeline's own clean-
-run accuracy was 40/90 (44.4 percent, `campaign_runs.jsonl`), lower than Phase A's accuracy on
-either dataset (0.393 and 0.190, note that NQ-Open's own accuracy was even lower). This reflects
-the harder multi-hop task and a different question set, not a property of the detection method.
+run accuracy was 40/90 (44.4 percent, `campaign_runs.jsonl`), higher than Phase A's accuracy on
+either dataset (0.393 on TriviaQA, 0.190 on NQ-Open). The tasks differ: Phase B hands the model
+retrieved paragraphs and a memory note, while Phase A is closed-book, so the accuracies are not a
+like-for-like measure of the detection method.
 
 ## 7. Limitations
 
