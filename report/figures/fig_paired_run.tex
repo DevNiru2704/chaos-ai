@@ -1,0 +1,21 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  node distance=6mm and 7mm,
+  box/.style={draw, rounded corners=2pt, minimum height=9mm, align=center, font=\small, text width=27mm},
+  flow/.style={-{Stealth[length=2mm]}, thick}
+]
+\node[box] (q) {same question\\ and same seed};
+\node[box, fill=green!8, right=of q, yshift=8mm] (clean) {clean run\\ no fault};
+\node[box, fill=red!8, right=of q, yshift=-8mm] (faulted) {faulted run\\ one fault, one intensity};
+\node[box, right=of clean, yshift=-8mm, xshift=4mm] (cmp) {compare each node's output};
+\node[box, right=of cmp] (sbr) {damage $D(v)$,\\ then SBR};
+\draw[flow] (q) -- (clean);
+\draw[flow] (q) -- (faulted);
+\draw[flow] (clean) -- (cmp);
+\draw[flow] (faulted) -- (cmp);
+\draw[flow] (cmp) -- (sbr);
+\end{tikzpicture}
+\caption{The paired design. Every faulted run is compared with a clean run of the same question under the same random seed, so the difference between the two is the fault and not sampling noise or question difficulty.}
+\label{fig:paired-run}
+\end{figure}

@@ -75,9 +75,13 @@ NQ-Open & 0.190 & 0.797\newline(0.73, 0.86) & 0.800\newline(0.74, 0.86) & 0.793\
 
 Sources: \texttt{baseline\_run\_trivia\_qa.json} and \texttt{baseline\_run\_nq\_open.json}, both in \texttt{baseline/results/}.
 
+\input{figures/fig_roc}
+
 \subsection{Discussion}
 
-Semantic entropy reached an AUROC of 0.810 on TriviaQA and 0.797 on NQ-Open. These values are close to the average of about 0.79 that the original paper reports over its thirty model and dataset combinations, obtained here with a much smaller model. The two semantic entropy figures are the benchmark numbers that the multi-agent system is compared against in Chapter~\ref{ch:results}.
+Semantic entropy reached an AUROC of 0.810 on TriviaQA and 0.797 on NQ-Open. These values are close to the average of about 0.79 that the original paper reports over its thirty model and dataset combinations, obtained here with a much smaller model. The two semantic entropy figures are the benchmark numbers that the multi-agent system is compared against in Chapter~\ref{ch:results}. Figure~\ref{fig:roc} shows the four curves and Figure~\ref{fig:entropy} the entropy distributions behind them.
+
+\input{figures/fig_entropy}
 
 The paper's second finding, that semantic entropy clearly beats naive entropy (about 0.79 against 0.69 on average), is \emph{not} reproduced. Here naive entropy is within 0.02 of semantic entropy on both datasets, and all four scores fall in the same band with confidence intervals that overlap almost completely. Increasing the run from 100 to 300 questions per dataset narrowed the intervals from about 0.2 to about 0.1 wide, but not enough to separate the scores. Two explanations are plausible but untested: the answers are short, leaving little variation in wording for meaning-based clustering to correct, and with this probability weighting semantic entropy behaves much like the entropy of cluster frequencies, which the cluster count and SelfCheckGPT score already capture in other forms. Neither is claimed as a finding.
 
