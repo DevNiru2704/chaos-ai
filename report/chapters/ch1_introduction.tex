@@ -1,10 +1,53 @@
 \chapter{INTRODUCTION}
-% TODO (issue 55)
+\label{ch:intro}
+
 \section{Overview}
+\label{sec:overview}
+
+Applications built on large language models (LLMs), neural networks trained on large amounts of text to generate text, are increasingly built as \emph{pipelines of agents}. Each agent is a separate call to a model with its own role, such as planning a search, reading retrieved documents or checking a draft answer, and the output of one agent becomes the input of the next. Many such pipelines also draw on a retrieval and memory layer: a vector index that finds relevant documents by comparing numerical embeddings of their meaning, a reranker that orders the results, and a memory store that keeps notes between steps. This design is usually called retrieval-augmented generation (RAG)~\cite{lewis2020rag}.
+
+A pipeline of this kind can fail in a way that ordinary monitoring does not see. If the vector index is stale, or the reranker puts the wrong document first, every component still answers quickly and without an error code. The damage is to \emph{meaning}: a slightly wrong document leads to a slightly wrong draft, which the next agent accepts and builds on. This project calls the extent of that spread the \emph{semantic blast radius} (SBR) of the fault, by analogy with the blast radius of an infrastructure failure, which is the set of services it takes down.
+
+ChaosAI is a testbed for studying this effect. It injects controlled faults into the retrieval and memory layer of a small three-agent question answering pipeline, records what every agent produced with and without the fault, and measures how far the damage travelled. It then asks whether a \emph{cheap} signal, one that the pipeline can compute from samples it already generates without any extra model call, can tell when such damage has happened.
+
+The project was carried out in two phases, in the order set by the project supervisor. Phase~A reproduced a published single-agent hallucination detector, semantic entropy~\cite{farquhar2024semantic}, as a benchmark (Chapter~\ref{ch:phase-a}). Phase~B built the multi-agent system and compared its detection results against that benchmark (Chapters~\ref{ch:phase-b} and~\ref{ch:results}).
 
 \section{Problem Formulation}
+\label{sec:problem}
+
+Classical infrastructure monitoring watches signals such as response time (latency), the status code of each request, and the error rate. These signals report whether a component \emph{ran}, not whether what it produced was \emph{right}. In a pipeline of LLM agents, a fault in the retrieval and memory layer can leave all three signals normal while the content passed between agents is corrupted. We call such an event a \emph{silent semantic failure}.
+
+The project addresses three questions, each tied to a measurement on the real pipeline:
+
+\begin{enumerate}
+\item \textbf{Propagation.} When a fault is injected into the retrieval and memory layer, how far does the resulting damage to meaning spread through the downstream agents, and does the spread grow with the strength of the fault? This is measured by the SBR metric defined in Chapter~\ref{ch:methodology}, computed by comparing each faulted run with a clean run of the same question.
+\item \textbf{Cheap detection.} Can a signal that needs no extra model call, computed from the samples the agents already draw, predict that damage well enough to serve as an alarm? This is measured by calibrating six such signals against SBR and against answer correctness.
+\item \textbf{Silence.} Do the classical monitoring signals, the error flag and the latency of each step, actually stay normal under these faults? This is measured against the clean runs of the same campaign.
+\end{enumerate}
+
+The answer to each question is reported in Chapter~\ref{ch:results}, including the cases where the data does not support the expected result.
 
 \section{Objectives}
+\label{sec:objectives}
+
+\begin{enumerate}
+\item Reproduce semantic entropy, a published single-agent hallucination detector, on two closed-book question answering datasets, and report its area under the receiver operating characteristic curve (AUROC), a score of how well it separates wrong answers from correct ones, as the benchmark for the rest of the project.
+\item Build a three-agent question answering pipeline (planner, researcher, verifier) over a retrieval index and a memory store.
+\item Build a fault injector for the retrieval and memory layer with four fault types and three intensities each, and a recorder of every step's output, latency and error flag.
+\item Define per-node damage and the SBR metric against a paired clean run, and fix the normalisation defect in the original proposal's formula.
+\item Calibrate the cheap signals against SBR and against answer correctness, with confidence intervals and explicit validation checks.
+\item Compare the multi-agent system's detection results directly with the Phase~A benchmark, and state the limits of that comparison.
+\end{enumerate}
 
 \section{Motivation}
+\label{sec:motivation}
 
+The first motivation is practical. If silent semantic failures are real, an operator of an agent pipeline cannot rely on latency and error dashboards to notice them, and needs a signal that tracks meaning. Detectors such as semantic entropy exist for a single model's answer, but they have not been evaluated as a running alarm inside a pipeline whose substrate has been corrupted.
+
+The second motivation comes from the state of prior work, reviewed in Chapter~2. Fault injection for multi-agent LLM systems already exists~\cite{jia2026masfire,tan2026agentchaos,seyedghorban2026llmmasotel}, and so does measurement of how errors propagate between agents~\cite{jamshidi2026cascade,xie2026sparkfire,cemri2025mast}. An independent novelty review of this project's original proposal found that these works anticipate two of its six claimed contributions, and recommended a narrower claim. This report follows that recommendation. Its main question is the cheap-signal one: whether a signal the pipeline already computes can be calibrated against an expensive measured ground truth. The SBR metric is presented as the instrument that makes that calibration possible, and the fault injector as the means of producing controlled damage at the retrieval and memory layer, which the existing frameworks do not target.
+
+The third motivation is methodological and came from the project supervisor. Before building a multi-agent detector, the group was asked to implement an existing single-agent method exactly as published and report it as a benchmark, so that any claim about the multi-agent system rests on a direct comparison and not on assertion. The structure of this report follows that instruction: benchmark first (Chapter~\ref{ch:phase-a}), then the system (Chapter~\ref{ch:phase-b}), then the comparison (Chapter~\ref{ch:results}).
+
+\section{Organisation of the Report}
+
+Chapter~2 reviews hallucination detection, chaos engineering and prior work on fault injection in multi-agent systems. Chapter~\ref{ch:methodology} defines the damage score, the SBR metric and the calibration method. Chapter~\ref{ch:phase-a} reports the single-agent benchmark. Chapter~\ref{ch:phase-b} describes the multi-agent pipeline, the fault injector and the campaign. Chapter~\ref{ch:results} reports the results and the comparison against Phase~A. Chapter~7 concludes and outlines the major project.
