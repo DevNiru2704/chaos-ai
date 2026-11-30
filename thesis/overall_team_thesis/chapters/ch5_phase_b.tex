@@ -1,0 +1,176 @@
+\chapter{PHASE B: MULTI-AGENT SYSTEM}
+\label{ch:phase-b}
+
+Phase~A (Chapter~\ref{ch:phase-a}) measured a single-agent detector as a benchmark. Phase~B builds the system that the project is about: a small pipeline of cooperating agents, a fault injector that corrupts the retrieval and memory layer beneath them, a recorder for what every step did, and a campaign that runs the pipeline with and without faults. This chapter describes how each part is built. The metric computed from the recorded runs is defined in Chapter~\ref{ch:methodology}, and the results are reported in Chapter~\ref{ch:results}. Where this chapter gives a number, it is a configuration value taken from the code or a count of runs, not a result.
+
+All code for this phase is in the \texttt{agents/}, \texttt{chaos/}, \texttt{telemetry/} and \texttt{evaluation/} packages of the project repository, and every setting listed below is read from \texttt{agents/config.py}. The packages are separate from the Phase~A \texttt{baseline/} package because Phase~B is a different system measured against that baseline and not an extension of it.
+
+\section{Three-Agent Pipeline}
+\label{sec:pipeline}
+
+\subsection{Task and Retrieval}
+
+The pipeline answers questions from HotpotQA~\cite{yang2018hotpotqa}, a multi-hop question answering dataset. It was chosen because a correct answer requires combining more than one supporting passage, so a corrupted retrieval cannot easily produce a correct answer by luck, and because each question ships with the supporting facts needed to check which evidence the system used. We use the \emph{distractor} configuration and its validation split. Each question comes with a small candidate set of about eight to ten paragraphs, some relevant and some distractors. Questions are drawn as a seeded random subset, so the same questions are used on every run.
+
+Because the candidate set per question is already small, retrieval is built per question and is deliberately simple. The retrieval index embeds each paragraph (its sentences joined together) with the \texttt{all-MiniLM-L6-v2} sentence embedding model and returns the three paragraphs with the highest cosine similarity to the embedded query. No approximate nearest neighbour library is used, since there are only a handful of paragraphs to compare. This is the retrieval layer in the sense of retrieval-augmented generation~\cite{lewis2020rag} on which the faults of Section~\ref{sec:injector} act.
+
+\subsection{The Agents}
+
+The pipeline has three agents, each a separate call to the same language model, \texttt{Qwen2.5-1.5B-Instruct}. This is the model Phase~A used, so the single-agent and multi-agent systems are not confounded by different base models. The calls go through the same model client as Phase~A, so the sampling code is shared. Table~\ref{tab:pipeline-nodes} lists the six steps that the system records.
+
+\begin{table}[htbp]
+\caption{The six nodes of the pipeline and what each produces.}
+\label{tab:pipeline-nodes}
+\vspace{0.3cm}
+\begingroup\small\linespread{1.1}\selectfont
+\begin{tabular}{|p{2.4cm}|p{5.2cm}|p{5.6cm}|}
+\hline
+\textbf{Node} & \textbf{What it does} & \textbf{What it outputs}\\
+\hline
+Planner & Rewrites the question as a short search query (one sample) & Query text\\
+\hline
+Retriever & Embeds the query and ranks the question's paragraphs & Indices of the top three paragraphs\\
+\hline
+Memory & Reads the stored note for this question & Note text\\
+\hline
+Researcher & Answers from the retrieved paragraphs and the memory note, sampled ten times & Ten sampled answers\\
+\hline
+Verifier & Checks the researcher's best answer against the paragraphs, sampled ten times & Ten sampled answers\\
+\hline
+Answer & Selects the final answer from the verifier's samples & One answer string\\
+\hline
+\end{tabular}
+\endgroup
+\end{table}
+
+The memory store is a plain dictionary keyed by question. For each question it holds one short note, the first supporting fact of the question, written once before the pipeline runs. It stands in for something the system already knows and gives the fault injector a concrete state to corrupt. The researcher and the verifier each draw ten samples at temperature 1.0 with at most 32 new tokens, the same sampling settings as Phase~A. The best answer at each stage is the sample with the highest length-normalised log-probability. Keeping all ten samples matters because the detectors of Section~\ref{sec:cheap-signals} need the full sample set at each of these two nodes.
+
+The pipeline function accepts optional hooks at the embedding, ranking and memory-read steps. With no hook it is the clean pipeline. A faulted run takes exactly the same code path and differs only in what a hook returns, so a faulted run is not a different program from a clean one.
+
+\section{Fault Injector}
+\label{sec:injector}
+
+The injector corrupts the substrate that supplies meaning to the agents, one layer below the prompts, responses and messages that the injection frameworks reviewed in Section~\ref{sec:prior-mas} work on. It provides four fault types, each with a low, medium and high intensity (Table~\ref{tab:faults}). Figure~\ref{fig:pipeline} shows where they act on the pipeline.
+
+\input{figures/fig_pipeline}
+
+\begin{table}[htbp]
+\caption{The four substrate fault types and what each intensity does.}
+\label{tab:faults}
+\vspace{0.3cm}
+\begingroup\small\linespread{1.1}\selectfont
+\begin{tabular}{|>{\raggedright\arraybackslash}p{3.1cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{2.0cm}|}
+\hline
+\textbf{Fault type} & \textbf{Target} & \textbf{Low} & \textbf{Medium} & \textbf{High}\\
+\hline
+Stale vector index & Vector index & Embed with last 1 sentence of each paragraph dropped & Last 2 dropped & Last 3 dropped\\
+\hline
+Embedding drift & Vector index & Gaussian noise, norm 0.5 of the embedding & Norm 1.0 & Norm 2.0\\
+\hline
+Reranker degradation & Reranker & Swap the top two paragraphs & Move the top paragraph to last & Reverse the order\\
+\hline
+Partial memory write & Memory & Keep first 50\% of the note & Keep first 25\% & Keep nothing\\
+\hline
+\end{tabular}
+\endgroup
+\end{table}
+
+The \emph{stale vector index} fault embeds an older, truncated version of each paragraph (always keeping at least one sentence), so the index reflects outdated content while the paragraph text itself stays correct, as with a vector database that was not re-indexed after a document changed. The \emph{embedding drift} fault adds Gaussian noise to the paragraph embeddings before the similarity search, scaled relative to each embedding's norm; the noise is fixed per question. The \emph{reranker degradation} fault changes only the order of the retrieved paragraphs, so the right paragraph can still be present but no longer ranked first. The \emph{partial memory write} fault keeps only the leading part of the stored note, as if a multi-field update had only half persisted.
+
+Each fault returns a corrupted copy and never changes its input, since the analysis needs the clean and the faulted run of the same question side by side. A fault is described by its type, its target component and its intensity, and a fault whose target does not match its type is rejected when the description is created. Running with no fault is exactly the clean pipeline of Section~\ref{sec:pipeline}.
+
+\section{Telemetry and Traces}
+\label{sec:telemetry}
+
+Before any run can be scored, its intermediate state and timing have to be recorded in one place. Every node call is wrapped by a small tracing helper that records, for each of the six nodes, the node's output, its wall-clock latency in milliseconds and an error flag. The helper is attached through the pipeline's call hook, so tracing is a separate concern and no timing code is repeated inside the nodes.
+
+The error flag stands in for an infrastructure-level failure signal such as an HTTP error code. It is set when a node raises an exception, and for the four model-generated nodes also when the output is empty. An empty memory note or retrieval is not an error, because an empty note is the legitimate effect of the partial memory write fault. If a node raises, the exception is logged and re-raised: a crashed run has no answer to score, and substituting a fallback would invent data.
+
+The latency and error records are the classical monitoring signals of the project's central question. They allow the results chapter to test, on the real pipeline, whether faults that corrupt meaning leave these signals within their normal range.
+
+\section{Damage Scoring and Cheap Signals}
+\label{sec:damage-scoring}
+
+Two further components turn a pair of recorded runs into numbers. Chapter~\ref{ch:methodology} gives the definitions; this section only states what is computed and where.
+
+\subsection{Per-Node Damage}
+
+For a faulted run and the clean run of the same question, the damage at each node is a value between 0 and 1 that says how far the faulted output has moved from the clean output. The rule depends on what the node produces. For the two single-text nodes, the planner's query and the final answer, damage is the probability that the faulted text contradicts the clean text, as judged by the natural language inference model of Phase~A (\texttt{deberta-large-mnli}). That probability is not exactly zero even when the text is identical, so the model's own score on the clean text is subtracted and the result rescaled to the range 0 to 1. For the researcher and verifier, each faulted sample is compared with the clean run's single best sample and the scores are averaged. For the retriever, damage is a rank-aware measure of how far the retrieved paragraphs have been moved or dropped. For memory, it is the fraction of the clean note that was lost. A clean run compared with itself has damage exactly zero at every node.
+
+\subsection{Cheap Signals Inside the Pipeline}
+\label{sec:cheap-signals}
+
+The researcher and the verifier already draw ten samples each, so Phase~A's detectors can be applied to them at the cost of natural language inference calls only and with no extra generation. This is what makes the signals cheap. Three scores are computed at each of the two nodes: discrete semantic entropy~\cite{farquhar2024semantic}, naive predictive entropy, and the natural language inference variant of SelfCheckGPT~\cite{manakul2023selfcheckgpt}. This gives six cheap-signal scores per run. Whether they track the damage is the headline question of Chapter~\ref{ch:results}.
+
+\section{Fault Injection Campaign}
+\label{sec:campaign}
+
+The campaign runs the pipeline over a fixed set of questions with and without every fault, following a paired design: every faulted run is compared with the clean run of the identical input. Pairing controls for question difficulty, the largest single source of variance in question answering. Table~\ref{tab:campaign-setup} gives the setup.
+
+\begin{table}[htbp]
+\caption{Setup of the Phase B campaign.}
+\label{tab:campaign-setup}
+\vspace{0.3cm}
+\begingroup\small\linespread{1.1}\selectfont
+\begin{tabular}{|p{5.4cm}|p{7.8cm}|}
+\hline
+\textbf{Item} & \textbf{Value}\\
+\hline
+Dataset & HotpotQA, distractor configuration, validation split\\
+\hline
+Questions & 30 (seeded random subset)\\
+\hline
+Agent model & \texttt{Qwen2.5-1.5B-Instruct}\\
+\hline
+Embedding model & \texttt{all-MiniLM-L6-v2}\\
+\hline
+Entailment model & \texttt{deberta-large-mnli}\\
+\hline
+Samples per researcher and verifier call & 10, temperature 1.0, at most 32 new tokens\\
+\hline
+Fault configurations & 4 fault types $\times$ 3 intensities = 12\\
+\hline
+Repeats & 3\\
+\hline
+Clean runs & 30 questions $\times$ 3 repeats = 90\\
+\hline
+Faulted runs & 30 $\times$ 3 $\times$ 12 = 1,080\\
+\hline
+Base random seed & 20260922 (same as Phase A)\\
+\hline
+\end{tabular}
+\endgroup
+\end{table}
+
+For each question and repeat, the campaign runs one clean pass and then one faulted pass for each of the 12 fault configurations. Each pass is reseeded with the same value, the base seed plus a checksum of the question identifier plus the repeat number, so that a faulted run and its clean run share their sampling randomness, and a difference between them comes from the fault and not from sampling noise. Repeats differ from each other in sampling noise only, which is what allows the stability check in Chapter~\ref{ch:results}. Before the first question an untimed warm-up run is made so that one-time start-up costs do not distort the first recorded latencies.
+
+For every run the campaign records the trace of Section~\ref{sec:telemetry}, whether the final answer matched the dataset's reference answer, and, for faulted runs, the damage at every node and the six cheap-signal scores of Section~\ref{sec:damage-scoring}. Per-node damages are stored and not only the final metric, so the weighting parameter of the metric can be refitted later without rerunning the pipeline. Each run is appended to a line-delimited JSON file as soon as it finishes, so an interruption loses one run and not the campaign, and rerunning the same command skips runs already recorded. The campaign ran to completion: the results file holds 90 clean runs and 1,080 faulted runs, matching the design above. Table~\ref{tab:repo-map} lists where each component of this chapter lives in the repository.
+
+\begin{table}[htbp]
+\caption{Where each Phase B component lives in the repository.}
+\label{tab:repo-map}
+\vspace{0.3cm}
+\begingroup\small\linespread{1.1}\selectfont
+\begin{tabular}{|p{4.2cm}|p{9.0cm}|}
+\hline
+\textbf{Component} & \textbf{File}\\
+\hline
+Shared configuration & \texttt{agents/config.py}\\
+\hline
+Dataset and retrieval index & \texttt{agents/dataset.py}, \texttt{agents/retrieval.py}\\
+\hline
+Three-agent pipeline & \texttt{agents/pipeline.py}\\
+\hline
+Fault injector & \texttt{chaos/injector.py}\\
+\hline
+Tracing & \texttt{telemetry/trace.py}\\
+\hline
+Damage scoring and cheap signals & \texttt{evaluation/damage.py}, \texttt{evaluation/cheap\_signal.py}\\
+\hline
+Metric and calibration & \texttt{evaluation/sbr.py}, \texttt{evaluation/calibration.py}\\
+\hline
+Campaign runner and raw results & \texttt{evaluation/campaign.py}, \texttt{evaluation/results/}\\
+\hline
+\end{tabular}
+\endgroup
+\end{table}

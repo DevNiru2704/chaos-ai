@@ -1,0 +1,81 @@
+\chapter{BACKGROUND AND RELATED WORK}
+\label{ch:background}
+
+This chapter covers the work that Project Ananke builds on and the work it has to be distinguished from. Section~\ref{sec:semantic-entropy} introduces the single-agent hallucination detectors that the Phase~A baseline reproduces. Section~\ref{sec:chaos} introduces chaos engineering, the practice of injecting faults to test a system. Section~\ref{sec:prior-mas} covers recent work on fault injection and error propagation in multi-agent systems built from large language models (LLMs), which is the closest prior art. Section~\ref{sec:gap} states the gap this project addresses, in the narrower form that this prior art supports.
+
+\section{Semantic Entropy and Hallucination Detection}
+\label{sec:semantic-entropy}
+
+An LLM can produce a fluent answer that is wrong. Detecting such answers without an external source of facts is a standard problem, and the methods that matter here are \emph{zero-resource}: they sample the same model several times and treat disagreement between the samples as a warning sign.
+
+\subsection{Semantic Entropy}
+
+The naive way to measure disagreement is the entropy of the model's output distribution. It treats ``Paris'' and ``It is Paris'' as different outcomes, so it confuses uncertainty about wording with uncertainty about meaning. Kuhn, Gal and Farquhar~\cite{kuhn2023semantic} address this by grouping sampled answers into classes of equal meaning. Two answers belong to the same class if each entails the other, as judged by a natural language inference (NLI) model, a classifier that decides whether one sentence implies another. The entropy is then computed over these meaning classes rather than over strings.
+
+Farquhar et al.~\cite{farquhar2024semantic} extend this in \emph{Nature} and target \emph{confabulations}: answers that are fluent, wrong and arbitrary, so that they change with irrelevant details such as the random seed. For each question the method samples several answers, clusters them by bidirectional entailment, and scores the question by the entropy of the probability mass over clusters. A high score means the answers scatter across different meanings. The paper reports an average area under the receiver operating characteristic curve (AUROC) of 0.790 over 30 task and model pairs, against 0.691 for naive entropy. AUROC measures how well a score separates wrong answers from correct ones: 0.5 is chance and 1.0 is perfect. A discrete variant needs only the sampled text and no token probabilities. The authors state the main limit themselves: the method detects confabulation, not errors that the model repeats every time.
+
+Kossen et al.~\cite{kossen2024probes} target the cost. Semantic entropy needs five to ten extra generations per question, so they train a linear probe on the model's hidden states to approximate it from a single generation, at a reported five to ten point AUROC loss against the full method. This is the line of work on cheap detection signals that our calibration experiments in Chapters~\ref{ch:phase-b} and~\ref{ch:results} follow.
+
+\subsection{SelfCheckGPT}
+
+SelfCheckGPT~\cite{manakul2023selfcheckgpt} scores each sentence of a long generated passage rather than each question. It draws a main response plus additional samples and checks how well each sentence of the main response is supported by the samples. Its variants use BERTScore similarity, question answering, n-gram overlap, NLI, and prompting a language model to judge support. Sentences that the samples fail to support receive a high hallucination score.
+
+\subsection{Why the Baseline Uses Semantic Entropy}
+
+The two methods answer different questions: semantic entropy gives one score per question, SelfCheckGPT one score per sentence. They were also evaluated on different tasks, data and metrics, so their published numbers cannot be compared directly. The Phase~A baseline uses semantic entropy because it fits closed-book short-answer question answering, where each question has a correct or incorrect label and AUROC is well defined, and because it gives a published number to reproduce. The NLI variant of SelfCheckGPT is also implemented as a second detector, since it reuses the entailment model that the clustering step already loads. Chapter~\ref{ch:phase-a} gives the details.
+
+\section{Chaos Engineering and Fault Injection}
+\label{sec:chaos}
+
+Chaos engineering was named and defined by Basiri et al.~\cite{basiri2016chaos} of Netflix. The motivation is that a large distributed system cannot be verified against a complete specification, so engineers observe its aggregate behaviour at its boundary instead. The paper gives four principles for an experiment: build a hypothesis around a measurable steady-state metric, vary real-world events, run experiments in production, and automate them to run continuously. The best-known tool of this lineage, Chaos Monkey, randomly terminates production instances so that failures surface while engineers are available to fix them. The practice is described at length in the accompanying book~\cite{basiri2017chaosbook}, and later work automated the selection and execution of experiments in production~\cite{basiri2019automating,alvaro2016automating}.
+
+Random fault injection gives no guarantee of covering the space of failures and wastes effort on faults that do not matter. Alvaro, Rosen and Hellerstein~\cite{alvaro2015lineage} propose \emph{lineage-driven fault injection}: given a good outcome, trace the data and computation that produced it, and inject faults only where removing a supporting step could break the outcome. Choosing where to inject by tracing what supported an outcome is directly relevant to a pipeline of agents, where a corrupted intermediate result can reach the final answer along some paths and not others. Owotogbe et al.~\cite{owotogbe2025mlr} survey the field and identify 96 academic and grey-literature sources between January 2016 and April 2024.
+
+A separate line of work uses LLMs to \emph{perform} chaos engineering on conventional software. ChaosEater~\cite{kikuta2025chaoseater}, for example, automates the chaos engineering cycle with LLMs. This is adjacent to Project Ananke and not competing with it: there the LLM is the tool, while here the LLM system is the target.
+
+\section{Prior Work on Multi-Agent Failure Analysis}
+\label{sec:prior-mas}
+
+\subsection{Retrieval-Augmented Systems}
+
+Retrieval-augmented generation (RAG)~\cite{lewis2020rag} lets a model answer from retrieved documents, and this retrieval and memory layer is what supplies meaning to the agents in our testbed. Barnett et al.~\cite{barnett2024sevenfailure} catalogue seven failure points of RAG systems from three case studies, among them correct documents that are not ranked highly enough, retrieved but dropped during context consolidation, or present in the context but not extracted. These are failures of the retrieval substrate, and the fault types we inject in Chapter~\ref{ch:phase-b} correspond to this layer. Our task benchmark is HotpotQA~\cite{yang2018hotpotqa}, a multi-hop question answering dataset.
+
+\subsection{Fault Injection for Agent Systems}
+
+Three recent frameworks inject faults into agent systems, summarised in Table~\ref{tab:strand-c}.
+
+\emph{MAS-FIRE}~\cite{jia2026masfire} injects 15 fault types into prompts, responses and message routing, and reports a robustness score per fault type. \emph{AgentChaos}~\cite{tan2026agentchaos} injects crash, omission and value faults into the HTTP responses between an agent and its LLM provider, across 65 configurations, and judges task pass rate, silent-failure share and diagnosis accuracy. \emph{llmmas-otel}~\cite{seyedghorban2026llmmasotel} injects at agent messages, tool calls and LLM calls, and records the effect as OpenTelemetry traces that are compared against a clean baseline run of the same input.
+
+\begin{table}[htbp]
+\caption{Fault injection frameworks for agent systems and where they inject.}
+\label{tab:strand-c}
+\vspace{0.3cm}
+\begingroup\small\linespread{1.1}\selectfont
+\begin{tabular}{|p{2.6cm}|p{4.6cm}|p{6.4cm}|}
+\hline
+\textbf{Work} & \textbf{Where it injects} & \textbf{What it judges}\\
+\hline
+MAS-FIRE~\cite{jia2026masfire} & Prompts, responses, message routing (15 fault types) & Robustness score per fault type\\
+\hline
+AgentChaos~\cite{tan2026agentchaos} & HTTP responses from the LLM provider (65 configurations) & Task pass rate, silent-failure share, diagnosis accuracy\\
+\hline
+llmmas-otel~\cite{seyedghorban2026llmmasotel} & Agent messages, tool calls, LLM calls & Faulty and clean traces, compared by inspection\\
+\hline
+\end{tabular}
+\endgroup
+\end{table}
+
+Two ideas from this work are adopted here. llmmas-otel pairs each faulty run with a clean run of the same input, and our campaign does the same. AgentChaos also measures silent failure on real agent systems, which is better evidence for the premise of this project than our own simulations.
+
+\subsection{Semantic Error Propagation}
+
+A second group of papers measures how errors travel between agents. Cemri et al.~\cite{cemri2025mast} contribute MAST, a taxonomy of fourteen failure modes of multi-agent LLM systems derived from real execution traces, with inter-annotator agreement of 0.88 (Cohen's kappa, a chance-corrected agreement score); nothing is injected. Xie et al.~\cite{xie2026sparkfire} model error cascades as spread over a directed dependency graph of agents, with an amplification condition based on the spectral radius of the adjacency matrix, and propose a mitigation. Jamshidi et al.~\cite{jamshidi2026cascade} score claim-level hallucination at each position of a three-agent chain.
+
+The last result matters for the design of our metric. Jamshidi et al.\ found net \emph{attenuation} of their hallucination score along the chain, from 0.422 at the first agent to 0.272 at the last, while factual accuracy still declined, from 0.789 to 0.769. A hallucination rate alone can therefore look as if it is healing while the answer gets worse. This is the reason the semantic blast radius (Chapter~\ref{ch:methodology}) is built from per-node damage between a clean and a faulted run of the same question, and not from a hallucination rate. This is a design argument. Whether the metric tracks answer quality is tested in Chapter~\ref{ch:results}, not assumed here.
+
+\section{Research Gap}
+\label{sec:gap}
+
+The phenomenon of semantic error propagation is already measured~\cite{jamshidi2026cascade,xie2026sparkfire,cemri2025mast}, so this project does not claim to have discovered it. The three injection frameworks in Table~\ref{tab:strand-c}~\cite{jia2026masfire,tan2026agentchaos,seyedghorban2026llmmasotel} work at the prompt, message and LLM interface layers and judge impact through end-of-run task success. None of them injects into the retrieval and memory substrate that supplies meaning to the model: the vector index, the embeddings, the reranker and the memory store. In addition, the llmmas-otel authors state that memory-related faults are outside their scope.
+
+Project Ananke injects faults at that substrate layer and measures the effect as a continuous propagation quantity, the semantic blast radius (SBR), computed against a clean paired run, instead of a pass or fail label. This is a narrower claim than saying that no existing framework addresses the space, and it is the claim the independent novelty review of this project recommends. The operational half of the idea, using a cheap signal as an abort criterion for a running pipeline, depends on results reported in Chapter~\ref{ch:results}, where it is evaluated and its limits are stated.

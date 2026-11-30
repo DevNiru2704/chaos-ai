@@ -11,7 +11,7 @@ The project's working name during the proposal stage was ChaosAI. Some file name
 | Research proposal and feasibility simulator | Complete | `docs/chaosai_proposal.md`, `feasibility/` |
 | Phase A: single-agent baseline | Complete, 300 questions on each of two datasets | `baseline/`, `docs/baseline_results.md` |
 | Phase B: multi-agent system and campaign | Complete, 90 clean and 1,080 faulted runs | `agents/`, `chaos/`, `telemetry/`, `evaluation/`, `docs/phase_b_results.md` |
-| Minor project report (LaTeX) | Written, final review in progress | `report/` |
+| Minor project report (LaTeX) | Complete: team thesis and one individual thesis per student | `thesis/` |
 
 ---
 
@@ -216,7 +216,7 @@ Semantic entropy was reproduced on two closed-book question answering datasets, 
 
 *AUROC for detecting a wrong answer, with 95% bootstrap confidence intervals. Source: `baseline/results/baseline_run_trivia_qa.json`, `baseline/results/baseline_run_nq_open.json`.*
 
-![ROC curves of the four Phase A detectors on TriviaQA and NQ-Open](report/figures/fig_roc_curves.png)
+![ROC curves of the four Phase A detectors on TriviaQA and NQ-Open](thesis/overall_team_thesis/figures/fig_roc_curves.png)
 
 The semantic entropy values are close to the average of about 0.79 reported in the original paper. The paper's second result, that semantic entropy clearly beats naive entropy, is not reproduced: all four scores fall in the same band with overlapping intervals. Three problems were found and fixed during review before these numbers were produced: a naive entropy formula that was nearly constant (issue #15, pull request #16), a SelfCheckGPT score that used a three-class instead of a two-class softmax (pull request #19), and a cross-GPU re-run that reproduced every AUROC within its interval but not the ranking of the detectors.
 
@@ -229,7 +229,7 @@ The semantic entropy values are close to the average of about 0.79 reported in t
 
 *Mean SBR. Source: pull request #42; `evaluation/results/campaign_summary.json`.*
 
-![Mean SBR by fault intensity for each fault type](report/figures/phase_b_sbr_by_intensity.png)
+![Mean SBR by fault intensity for each fault type](thesis/overall_team_thesis/figures/phase_b_sbr_by_intensity.png)
 
 Mean SBR rises with intensity overall, though not for every fault type: reranker degradation is lower at high than at medium intensity. The decay rate `lambda` was fitted over the grid {0, 0.15, 0.35, 0.6, 1.0} by correlation with the drop in correctness. Every value gave a correlation between -0.014 and -0.019, so the fit does not constrain `lambda`, and the sign is the opposite of what the metric is meant to show. Faulted runs were correct 480 times out of 1,080 (44.4%), exactly the clean rate of 40 out of 90, so the faults changed intermediate outputs but not average final-answer accuracy.
 
@@ -242,7 +242,7 @@ Mean SBR rises with intensity overall, though not for every fault type: reranker
 
 *Spearman correlation with SBR over 1,080 faulted runs. Source: `evaluation/results/calibration_check_campaign.json`.*
 
-![Researcher semantic entropy against SBR for the 1,080 faulted runs](report/figures/phase_b_cheap_signal_vs_sbr.png)
+![Researcher semantic entropy against SBR for the 1,080 faulted runs](thesis/overall_team_thesis/figures/phase_b_cheap_signal_vs_sbr.png)
 
 | Check | Small check (5 questions) | Full campaign (30 questions) |
 |---|---|---|
@@ -262,7 +262,7 @@ Mean SBR rises with intensity overall, though not for every fault type: reranker
 
 *A run looks silent if no node raised an error and every node's latency is inside the 5th to 95th percentile of the clean runs. Source: `evaluation/results/campaign_summary.json`.*
 
-![Share of runs that look silent, by group](report/figures/phase_b_silent_failures.png)
+![Share of runs that look silent, by group](thesis/overall_team_thesis/figures/phase_b_silent_failures.png)
 
 The rows have to be read against the clean runs, not against zero, because the latency band is a percentile of the clean runs themselves. No faulted run raised an error, so the error channel was blind to every fault. The latency channel was not: faulted runs fell outside the normal band more often than clean runs (65.6% against 44.4%).
 
@@ -276,7 +276,7 @@ The rows have to be read against the clean runs, not against zero, because the l
 | Phase B, best cheap signal | Wrong answer | 0.634 | 0.533 to 0.740 |
 | Phase B, best cheap signal | Fault-induced wrong answer | 0.608 | 0.419 to 0.732 |
 
-![AUROC of the best detector in each phase, with confidence intervals](report/figures/phase_b_auroc.png)
+![AUROC of the best detector in each phase, with confidence intervals](thesis/overall_team_thesis/figures/phase_b_auroc.png)
 
 The multi-agent system's cheap-signal detection does not outperform the Phase A benchmark on this data. The comparison is limited: the datasets differ (multi-hop questions with retrieved paragraphs against closed-book questions), the tasks differ (detecting fault damage against detecting a wrong answer), the campaign is smaller (30 questions against 300), and the 0.679 figure is partly circular because SBR and the signal use the same samples.
 
@@ -313,17 +313,17 @@ chaosai/
 │   │                       SelfCheckGPT, evaluation and figures
 │   ├── results/            per-question results for TriviaQA and NQ-Open
 │   └── figures/            entropy distributions and ROC curves
-├── report/                 LaTeX source of the minor project report
-│   ├── chapters/           one file per chapter, front matter and appendices
-│   ├── figures/            report figures (TikZ diagrams and 300 dpi plots)
-│   ├── references.bib      bibliography
-│   └── make_report_figures.py
+├── thesis/                 LaTeX source of the minor project report
+│   ├── overall_team_thesis/   team report: chapters/, figures/, references.bib,
+│   │                          make_report_figures.py
+│   ├── nirmalya_thesis/       individual thesis of Nirmalya Mandal
+│   ├── ariyan_thesis/         individual thesis of MD Ariyan Mondal
+│   └── template/              Amity report template the theses follow
 ├── docs/                   proposal, results write-ups, related-work notes, references, novelty review
 ├── feasibility/            pre-implementation simulator of the SBR metric (synthetic, no LLM)
 ├── scripts/                proposal build: SVG diagram builder and Markdown to PDF
 ├── diagrams/, mermaid/     proposal figures (SVG) and their Mermaid sources
 ├── figures/                feasibility study result figures
-├── BTech_Minor_Major_Project_Template/   Amity report template the report follows
 ├── requirements.txt        pinned Python dependencies
 └── build.sh                rebuilds the proposal PDF
 ```
@@ -369,12 +369,14 @@ Sampling is seeded, so a run repeats exactly on the same machine. On different G
 ### Report
 
 ```bash
-python report/make_report_figures.py        # regenerates the data figures from the result files
-cd report
+python thesis/overall_team_thesis/make_report_figures.py   # regenerates the data figures from the result files
+cd thesis/overall_team_thesis      # or thesis/nirmalya_thesis, thesis/ariyan_thesis
 pdflatex main && bibtex main && pdflatex main && pdflatex main
 ```
 
-The report needs a TeX distribution with `tikz`, `tocloft`, `xpatch`, `cite` and the Times font package (`mathptmx`). On Arch Linux: `texlive-basic texlive-latex texlive-latexrecommended texlive-latexextra texlive-fontsrecommended texlive-pictures`. It can also be compiled on Overleaf by uploading the `report/` folder.
+The report needs a TeX distribution with `tikz`, `tocloft`, `xpatch`, `cite` and the Times font package (`mathptmx`). On Arch Linux: `texlive-basic texlive-latex texlive-latexrecommended texlive-latexextra texlive-fontsrecommended texlive-pictures`. Each thesis folder is self-contained and can also be compiled on Overleaf by uploading that folder as a project.
+
+The individual theses have the same chapters, appendices and references as the team thesis. Only the title page, declaration, certificate and acknowledgement differ, naming one student. A change to the body text has to be made in all three folders; the data figures are regenerated into the team folder and copied to the other two.
 
 ### Proposal PDF
 
@@ -438,7 +440,8 @@ At the time of writing (30 November 2026) the history holds 114 commits on `main
 
 | Document | Contents |
 |---|---|
-| `report/` (build with the commands above) | The minor project report: seven chapters, appendices and references |
+| `thesis/overall_team_thesis/` (build with the commands above) | The minor project report: seven chapters, appendices and references |
+| `thesis/nirmalya_thesis/`, `thesis/ariyan_thesis/` | Individual theses: the same report with a single-student title page, declaration, certificate and acknowledgement |
 | `docs/phase_b_results.md` | Phase B results and the comparison against Phase A, with the source of every number |
 | `docs/baseline_results.md` | Phase A results, discussion and limitations |
 | `docs/related_work_strands_c_d.md` | Positioning against MAS-FIRE, AgentChaos, llmmas-otel and error-propagation studies |

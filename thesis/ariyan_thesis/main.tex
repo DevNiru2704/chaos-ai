@@ -1,0 +1,125 @@
+\documentclass[12pt,a4paper]{report}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{amsmath}
+\usepackage{cite}
+\usepackage{url}
+\usepackage{array}
+\usepackage{float}
+\usepackage{xpatch}
+\usepackage{mathptmx}
+\usepackage[right=25mm,left=35mm,top=25mm,bottom=25mm]{geometry}
+\usepackage{tocloft}
+
+% ---- Project details: edit here, used on every front matter page ----
+\newcommand{\projecttitle}{Project Ananke: Fault Injection and Cheap-Signal Detection of Semantic Failures in Multi-Agent LLM Pipelines}
+\newcommand{\deptname}{Computer Science \& Engineering}
+\newcommand{\supervisor}{Mr.\ Tamoghna Mukherjee}
+\newcommand{\supervisordesig}{Assistant Professor}
+\newcommand{\hodname}{Dr.\ Pronaya Bhattacharya}
+\newcommand{\hoddesig}{Associate Professor}
+\newcommand{\submitdate}{December 2026}
+\newcommand{\studentname}{MD Ariyan Mondal}
+\newcommand{\enrolno}{A91005223213}
+\newcommand{\signatures}{%
+  \begin{tabular}{c}
+    \textbf{\studentname}\\
+    \textbf{(\enrolno)}
+  \end{tabular}}
+\newcommand{\universityblock}{%
+  \begin{center}
+    \textbf{DEPT.\ OF \MakeUppercase{\deptname}}\\
+    Amity University Kolkata\\
+    Newtown, Kadampukur, West Bengal 700135
+  \end{center}}
+
+% ---- Table of contents / list styling (from the Amity template) ----
+\makeatletter
+\renewcommand{\cftdot}{}
+\renewcommand{\cftchappresnum}{CHAPTER }
+\renewcommand{\cftchapaftersnum}{:}
+\renewcommand{\cftchapnumwidth}{6.5em}
+\renewcommand\cftfigindent{0pt}
+\renewcommand\cftfigpresnum{Figure\ }
+\renewcommand\cftfigaftersnum{ : }
+\renewcommand{\cftfignumwidth}{5.5em}
+\renewcommand{\cfttabpresnum}{Table\ }
+\renewcommand\cfttabaftersnum{ : }
+\renewcommand{\cfttabnumwidth}{5em}
+
+% Centre chapter headings (template behaviour)
+\xpatchcmd{\@makeschapterhead}{%
+  \Huge \bfseries  #1\par\nobreak%
+}{%
+  \Huge \bfseries\centering #1\par\nobreak%
+}{}{\typeout{patching of @makeschapterhead failed}}
+\xpatchcmd{\@makechapterhead}{%
+  \huge\bfseries \@chapapp\space \thechapter
+}{%
+  \huge\bfseries\centering \@chapapp\space \thechapter
+}{}{\typeout{Patching of @makechapterhead failed}}
+\makeatother
+
+\linespread{1.5}
+\emergencystretch=3em
+
+\begin{document}
+
+% ---- Title page ----
+\begin{center}
+{\Large \textbf{\projecttitle}}\\
+\vspace{0.5cm}
+A PROJECT REPORT\\
+SUBMITTED IN PARTIAL FULFILLMENT OF THE REQUIREMENTS\\
+FOR THE AWARD OF THE DEGREE\\
+OF\\
+BACHELOR OF TECHNOLOGY \\
+IN\\
+\textbf{\deptname} \\
+\vspace{1cm}
+Submitted by: \\
+\textbf{\studentname\ (\enrolno)}\\
+\vspace{1cm}
+Under the supervision of\\
+\supervisor\\
+\end{center}
+\begin{center}
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.4]{amity.jpg}
+\end{figure}
+\textbf{DEPT.\ OF \MakeUppercase{\deptname}}\\
+Amity University Kolkata \\
+Newtown, Kadampukur, West Bengal 700135\\
+\textbf{\submitdate}\\
+\end{center}
+\thispagestyle{empty}
+\newpage
+
+\pagenumbering{roman}
+\input{chapters/frontmatter}
+
+\tableofcontents
+\newpage
+\addcontentsline{toc}{chapter}{List of Tables}
+\listoftables
+\newpage
+\addcontentsline{toc}{chapter}{List of Figures}
+\listoffigures
+\newpage
+\input{chapters/abbreviations}
+
+\newpage
+\pagenumbering{arabic}
+\input{chapters/ch1_introduction}
+\input{chapters/ch2_background}
+\input{chapters/ch3_methodology}
+\input{chapters/ch4_phase_a}
+\input{chapters/ch5_phase_b}
+\input{chapters/ch6_results}
+\input{chapters/ch7_conclusion}
+\input{chapters/appendices}
+\input{chapters/references}
+
+\end{document}

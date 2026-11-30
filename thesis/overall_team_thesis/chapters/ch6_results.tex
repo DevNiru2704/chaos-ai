@@ -1,0 +1,227 @@
+\chapter{RESULTS AND DISCUSSION}
+\label{ch:results}
+
+This chapter reports what the Phase~B campaign of Section~\ref{sec:campaign} measured: 30 HotpotQA questions, each run clean and under all 12 fault configurations, three times, for 90 clean and 1,080 faulted runs. The measurements are those defined in Chapter~\ref{ch:methodology}. Every number is taken from a results file in \texttt{evaluation/results/} or \texttt{baseline/results/}, or from the pull request named under the table, and the same results are written up in \texttt{docs/phase\_b\_results.md}.
+
+In summary: the semantic blast radius (SBR) rises with fault intensity, but it does not track the loss of answer correctness. The cheap signals correlate moderately with SBR, but their detection performance is below the Phase~A benchmark, and one of the validation checks reverses at full scale. The clearest finding is about monitoring: no faulted run raised an error, but the latency signal was not silent.
+
+\section{SBR Results}
+\label{sec:sbr-results}
+
+\subsection{Separation by Fault Intensity}
+
+The acceptance check for the metric was that a stronger fault should produce a larger mean SBR. It does, both in the small check run while the metric was implemented (5 questions) and in the full campaign (Table~\ref{tab:sbr-intensity}). Every SBR value stayed within $[0,1]$ at both scales.
+
+\begin{table}[htbp]
+\caption{Mean SBR by fault intensity.}
+\label{tab:sbr-intensity}
+\vspace{0.3cm}
+\begingroup\small\linespread{1.1}\selectfont
+\begin{tabular}{|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{1.4cm}|>{\raggedright\arraybackslash}p{1.4cm}|>{\raggedright\arraybackslash}p{1.4cm}|>{\raggedright\arraybackslash}p{4.6cm}|}
+\hline
+\textbf{Scale} & \textbf{Low} & \textbf{Medium} & \textbf{High} & \textbf{Source}\\
+\hline
+Small check, 5 questions & 0.153 & 0.161 & 0.192 & Pull request \#42\\
+\hline
+Full campaign, 30 questions & 0.099 & 0.125 & 0.148 & \texttt{campaign\_summary.json}\\
+\hline
+\end{tabular}
+\endgroup
+\end{table}
+
+Figure~\ref{fig:sbr-intensity} gives the same campaign means for each fault type. The mean rises with intensity overall, but not for every fault type: reranker degradation is lower at high than at medium intensity.
+
+\input{figures/fig_sbr_intensity}
+
+\subsection{Fitting the Decay Rate}
+
+The decay rate $\lambda$ was fitted by Spearman correlation between SBR and the drop in answer correctness over the grid $\{0, 0.15, 0.35, 0.6, 1.0\}$. Every value in the grid gave a correlation between $-0.014$ and $-0.019$. The value $\lambda = 0.35$ was selected only because it is the least negative of five nearly identical numbers, so the fit does not meaningfully constrain $\lambda$. The sign is also negative across the whole grid: on this campaign a higher SBR went with a slightly \emph{smaller} drop in correctness, the opposite of what the metric is meant to show. Source: \texttt{campaign\_summary.json}, \texttt{lambda\_fit}.
+
+The aggregate accuracy explains part of this. Faulted runs answered correctly 480 times out of 1,080 (44.4 percent), exactly the clean runs' 40 out of 90 (44.4 percent, \texttt{campaign\_runs.jsonl}). On this campaign the faults changed intermediate node outputs, which is what SBR measures, but did not lower final-answer accuracy on average, so there was little correctness drop for SBR to track. Whether SBR measures damage that matters to the final answer therefore remains open.
+
+\section{Cheap-Signal Calibration}
+\label{sec:calibration-results}
+
+\subsection{Correlation with SBR}
+
+Table~\ref{tab:correlations} gives the Spearman correlation of each of the six cheap signals with SBR over the 1,080 faulted runs. All six are positive and moderate, between 0.28 and 0.40. The best is semantic entropy at the researcher.
+
+\begin{table}[htbp]
+\caption{Spearman correlation of each cheap signal with SBR, full campaign.}
+\label{tab:correlations}
+\vspace{0.3cm}
+\begingroup\small\linespread{1.1}\selectfont
+\begin{tabular}{|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{3.0cm}|}
+\hline
+\textbf{Node} & \textbf{Semantic entropy} & \textbf{Naive entropy} & \textbf{SelfCheckGPT NLI}\\
+\hline
+Researcher & 0.403 & 0.281 & 0.374\\
+\hline
+Verifier & 0.374 & 0.327 & 0.346\\
+\hline
+\end{tabular}
+\endgroup
+\end{table}
+
+Source: \texttt{calibration\_check\_campaign.json}, \texttt{correlations}.
+
+Figure~\ref{fig:scatter} plots the best signal against SBR for every faulted run.
+
+\input{figures/fig_scatter}
+
+This picture is not stable across scales. In the small calibration check (5 questions, 60 runs), the best signal was semantic entropy at the \emph{verifier}, with a \emph{negative} correlation of $-0.409$ (\texttt{calibration\_check.json}). The best signal therefore changed, and its sign reversed, between the two scales. The $p$-values (for example $2.5 \times 10^{-43}$ for the best signal at full scale) treat every run as independent although the runs come from only 30 questions, so they overstate the certainty and are not interpreted.
+
+\subsection{Detection Performance}
+
+Table~\ref{tab:auroc} gives the area under the receiver operating characteristic curve (AUROC) of the best signal against the three labels of Chapter~\ref{ch:methodology}, with 95 percent cluster bootstrap confidence intervals over questions. The SBR threshold is the median SBR of the faulted runs, 0.098.
+
+\begin{table}[htbp]
+\caption{AUROC of the best cheap signal against each label.}
+\label{tab:auroc}
+\vspace{0.3cm}
+\begingroup\small\linespread{1.1}\selectfont
+\begin{tabular}{|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{3.6cm}|}
+\hline
+\textbf{Label} & \textbf{Small check (5 questions)} & \textbf{Full campaign (30 questions)} & \textbf{Note}\\
+\hline
+SBR above threshold & 0.345\newline(0.215, 0.437) & 0.679\newline(0.604, 0.744) & Shares samples with the signal, not independent\\
+\hline
+Final answer wrong & 0.497\newline(0.322, 0.756) & 0.634\newline(0.533, 0.740) & Independent, but reflects question difficulty\\
+\hline
+Fault-induced error & 0.580\newline(0.236, 0.982) & 0.608\newline(0.419, 0.732) & Most targeted; interval includes 0.5\\
+\hline
+\end{tabular}
+\endgroup
+\end{table}
+
+Source: \texttt{calibration\_check.json} and \texttt{calibration\_check\_campaign.json}.
+
+Figure~\ref{fig:auroc} sets the Phase B values beside the Phase A benchmark.
+
+\input{figures/fig_auroc}
+
+The small check's 0.345 against SBR is a sign flip and not weak discrimination: its correlation was negative, and the flipped signal would score 0.655. At full scale the sign is positive and 0.679 is read directly. That figure is the strongest in the table but also the least independent, since SBR's researcher and verifier damage and the cheap signal are computed from the same samples. Against the most targeted independent label, a correct answer turned wrong by the fault, the AUROC is 0.608 and its interval includes chance.
+
+\subsection{Validation Checks}
+
+\begin{table}[htbp]
+\caption{The three validation checks at both scales.}
+\label{tab:validation}
+\vspace{0.3cm}
+\begingroup\small\linespread{1.1}\selectfont
+\begin{tabular}{|>{\raggedright\arraybackslash}p{4.0cm}|>{\raggedright\arraybackslash}p{4.6cm}|>{\raggedright\arraybackslash}p{4.6cm}|}
+\hline
+\textbf{Check} & \textbf{Small check (5 questions)} & \textbf{Full campaign (30 questions)}\\
+\hline
+Monotonic by intensity & Holds, decreasing (0.884, 0.797, 0.688) & Holds, increasing (0.299, 0.302, 0.324)\\
+\hline
+Discrimination, stale index vs reranker at high intensity & Not significant (Mann-Whitney $p = 0.142$, $n = 5$ each) & Not significant ($p = 0.623$, $n = 90$ each)\\
+\hline
+Stability, within-configuration vs across-configuration variance & Stable (0.00298 vs 0.11127) & \textbf{Fails} (0.049 vs 0.030)\\
+\hline
+\end{tabular}
+\endgroup
+\end{table}
+
+Table~\ref{tab:validation} gives the three checks. At full scale, the best signal varies \emph{more} across three repeats of the same question, fault and intensity (mean variance 0.049) than across the same question's different fault configurations (0.030). This suggests that per-run sampling noise is comparable to, or larger than, the effect of changing the fault, the opposite of the small-scale result. The check is indicative only: as noted in Chapter~\ref{ch:methodology}, the within-configuration variance is over single runs and the across-configuration variance over means of three repeats, which biases the comparison towards finding the signal unstable.
+
+A repeat-averaged version of the analysis, averaging each configuration's three repeats before scoring, raises the AUROC against the SBR threshold to 0.740\newline(0.651, 0.817). It also selects yet another best signal, SelfCheckGPT NLI at the researcher ($\rho = 0.466$), and that signal fails the monotonicity check (0.167, 0.170, 0.156, falling at high intensity). Averaging exchanges the stability problem for a monotonicity problem, so there is no version of this analysis in which every check holds. Source: \texttt{calibration\_check\_campaign.json}, \texttt{averaged}.
+
+\section{Silent Failure Check}
+\label{sec:silent-results}
+
+Table~\ref{tab:silent} shows how many runs would look normal to a classical monitor: no node error and every node's latency inside its normal band (the 5th to 95th percentile of the clean runs). A degraded run is one with a wrong final answer or an SBR above the threshold.
+
+\begin{table}[htbp]
+\caption{Runs that look silent to an error and latency monitor.}
+\label{tab:silent}
+\vspace{0.3cm}
+\begingroup\small\linespread{1.1}\selectfont
+\begin{tabular}{|>{\raggedright\arraybackslash}p{7.4cm}|>{\raggedright\arraybackslash}p{5.8cm}|}
+\hline
+\textbf{Group} & \textbf{Silent runs}\\
+\hline
+Degraded faulted runs & 266 / 803 (33.1\%)\\
+\hline
+Fault-induced errors (correct clean, wrong faulted) & 32 / 77 (41.6\%)\\
+\hline
+All faulted runs & 371 / 1,080 (34.4\%)\\
+\hline
+Clean runs (reference) & 50 / 90 (55.6\%)\\
+\hline
+Faulted runs with any node error & 0 / 1,080\\
+\hline
+\end{tabular}
+\endgroup
+\end{table}
+
+Source: \texttt{campaign\_summary.json}, \texttt{silent\_failure}.
+
+Figure~\ref{fig:silent} shows the same shares as a chart.
+
+\input{figures/fig_silent}
+
+The rows must be read against the clean runs, not against zero. Because the normal band is a percentile of the clean runs, 44.4 percent of healthy clean runs already fall outside it on at least one node, so only 55.6 percent look silent. Faulted runs look silent less often than that (34.4 percent), which means the 33.1 percent for degraded runs is not, on its own, evidence that monitoring is blind to degradation.
+
+Two findings follow. First, the error channel was completely silent: none of the 1,080 faulted runs raised a node error, for any fault type or intensity. This supports the project's premise on that channel. Second, the latency channel was not silent: faulted runs fell outside the normal latency band more often than clean runs (65.6 percent against 44.4 percent). The claim that semantic faults leave response time unchanged is therefore not supported by this data, at least with this definition of the normal band. As noted in Section~\ref{sec:sbr-results}, the damage that went unnoticed by the error channel was damage to intermediate outputs, not to average final-answer accuracy.
+
+\section{Comparison Against Phase A}
+\label{sec:comparison}
+
+This comparison is the minor project's deliverable: does the multi-agent system's cheap-signal detection, calibrated against measured SBR, outperform the single-agent benchmark of Chapter~\ref{ch:phase-a}?
+
+\begin{table}[htbp]
+\caption{Phase A benchmark against Phase B cheap-signal detection.}
+\label{tab:comparison}
+\vspace{0.3cm}
+\begingroup\small\linespread{1.1}\selectfont
+\begin{tabular}{|>{\raggedright\arraybackslash}p{5.2cm}|>{\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{2.2cm}|}
+\hline
+\textbf{System} & \textbf{Detection task} & \textbf{AUROC} & \textbf{95\% CI}\\
+\hline
+Phase A, semantic entropy, TriviaQA & Wrong answer & 0.810 & 0.76, 0.86\\
+\hline
+Phase A, semantic entropy, NQ-Open & Wrong answer & 0.797 & 0.73, 0.86\\
+\hline
+Phase B, best signal & SBR above the median & 0.679 & 0.604, 0.744\\
+\hline
+Phase B, best signal & Wrong answer & 0.634 & 0.533, 0.740\\
+\hline
+Phase B, best signal & Fault-induced wrong answer & 0.608 & 0.419, 0.732\\
+\hline
+\end{tabular}
+\endgroup
+\end{table}
+
+\textbf{The multi-agent system's cheap-signal detection does not outperform the Phase~A benchmark on this data.} Every Phase~B AUROC in Table~\ref{tab:comparison} is below both Phase~A values, and the most targeted independent Phase~B result (0.608) has a confidence interval that includes chance. The comparison has limits that make it suggestive rather than definitive:
+\begin{itemize}
+\item \textbf{Different data}: HotpotQA multi-hop questions with retrieved paragraphs, against closed-book TriviaQA and NQ-Open.
+\item \textbf{Different task}: detecting damage caused by a fault injected into a pipeline, against detecting whether a single model's own answer is wrong.
+\item \textbf{Smaller campaign}: 30 questions against 300 per dataset.
+\item \textbf{Circularity}: the strongest Phase~B figure (0.679) is partly agreement between two measurements of the same samples.
+\end{itemize}
+
+For context only, and not as part of the detection comparison: Phase~B's clean-run accuracy of 44.4 percent is higher than Phase~A's 0.393 and 0.190, because Phase~B gives the model retrieved paragraphs and a memory note while Phase~A is closed-book. The accuracies are not a like-for-like measure of the detectors.
+
+\section{Limitations}
+\label{sec:limitations}
+
+Carried over from Phase~A:
+\begin{itemize}
+\item Correctness is a loose substring match, not a full evaluation.
+\item One model only (\texttt{Qwen2.5-1.5B-Instruct}).
+\item Sampling is seeded and repeatable on one machine but not guaranteed identical across GPUs.
+\end{itemize}
+
+New in Phase~B:
+\begin{itemize}
+\item The fitted decay rate $\lambda$ is not constrained by the data and its correlation has the wrong sign.
+\item The best-correlating signal differs between the small check, the full campaign and the repeat-averaged analysis, so any one of them should be read as one candidate among several similar signals.
+\item The stability check fails at full scale, though the check itself is biased towards that result; the averaged analysis that passes it breaks monotonicity instead.
+\item The latency band is fitted on the same 90 clean runs it is compared against, an in-sample comparison.
+\item The campaign ran once; unlike Phase~A, none of its numbers has an independent re-run.
+\end{itemize}
+
+\section{Discussion}
+
+The results do not support the strongest version of the project's hypotheses, and they are reported as measured. Three points stand out. First, the error channel of classical monitoring was blind to every fault, which is consistent with the idea of silent semantic failure, but the latency channel was not, so a combined monitor would have flagged many faulted runs. Second, SBR behaves as designed with respect to fault intensity, but on this campaign the faults did not change average final-answer accuracy, so whether SBR measures damage that matters to the user is still open. Third, the cheap signals carry some information about SBR, but they are less accurate than the single-agent detector they were taken from and possibly less stable, and the comparison between the two is limited by differences in task and data. These open questions shape the major project, outlined in Chapter~\ref{ch:conclusion}.

@@ -1,0 +1,34 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  node distance=3mm and 6mm,
+  box/.style={draw, rounded corners=2pt, minimum height=9mm, minimum width=24mm, align=center, font=\footnotesize},
+  flow/.style={-{Stealth[length=2mm]}, thick},
+  muted/.style={draw=gray!60, text=gray!70, dashed}
+]
+\node[box, fill=red!15] (ret) {\textbf{retriever}\\[-1pt] source, $d=0$\\[-1pt] $D=0.5$};
+\node[box, fill=red!10, right=of ret] (res) {\textbf{researcher}\\[-1pt] $d=1$\\[-1pt] $D=0.4$};
+\node[box, fill=red!6, right=of res] (ver) {\textbf{verifier}\\[-1pt] $d=2$\\[-1pt] $D=0.2$};
+\node[box, fill=red!3, right=of ver] (ans) {\textbf{answer}\\[-1pt] $d=3$\\[-1pt] $D=0.1$};
+\node[box, muted, above=6mm of res] (mem) {memory\\ unaffected};
+\node[box, muted, left=of mem] (pl) {planner\\ upstream};
+\draw[flow] (ret) -- (res);
+\draw[flow] (res) -- (ver);
+\draw[flow] (ver) -- (ans);
+\draw[flow, gray!60] (mem) -- (res);
+\node[font=\footnotesize, below=2mm of ret] {$\tilde w=0.132$};
+\node[font=\footnotesize, below=2mm of res] {$\tilde w=0.157$};
+\node[font=\footnotesize, below=2mm of ver] {$\tilde w=0.182$};
+\node[font=\footnotesize, below=2mm of ans] {$\tilde w=0.207$};
+\node[font=\footnotesize, below=7mm of ret] {$e^{-\lambda d}=1.000$};
+\node[font=\footnotesize, below=7mm of res] {$0.705$};
+\node[font=\footnotesize, below=7mm of ver] {$0.497$};
+\node[font=\footnotesize, below=7mm of ans] {$0.350$};
+\node[font=\footnotesize, below=12mm of ret] {term $=0.0661$};
+\node[font=\footnotesize, below=12mm of res] {$0.0443$};
+\node[font=\footnotesize, below=12mm of ver] {$0.0181$};
+\node[font=\footnotesize, below=12mm of ans] {$0.0072$};
+\end{tikzpicture}
+\caption[Worked example of SBR]{A worked example of SBR, with illustrative damages that are not measured values. A fault at the retriever damages the nodes downstream of it; the planner is upstream and the memory node is not a descendant of the retriever, so neither counts. Each term is $\tilde w(v)\,D(v)\,e^{-\lambda d}$ with $\lambda = 0.35$, and the terms add to $\mathrm{SBR} = 0.136$ (checked against \texttt{evaluation/sbr.py}). Node weights are from Section~\ref{sec:sbr}.}
+\label{fig:sbr-example}
+\end{figure}
