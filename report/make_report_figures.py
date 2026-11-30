@@ -133,7 +133,7 @@ def phase_b_scatter():
     cal = _json(RESULTS, "calibration_check_campaign.json")
     best = cal["best_score"]
     rho = cal["correlations"][best][0]
-    rng = np.random.default_rng(0)  # jitter only, so identical SBR values stay visible
+    rng = np.random.default_rng(0)  # jitter on y only (the signal value, sd 0.01), so the many exact zeros stay visible
     colours = {"low": mf.GOOD, "medium": mf.ACCENT, "high": mf.WARN}
     fig, ax = plt.subplots(figsize=(4.6, 3.3))
     for level in INTENSITIES:
