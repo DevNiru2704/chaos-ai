@@ -1,7 +1,7 @@
 \chapter{RESULTS AND DISCUSSION}
 \label{ch:results}
 
-This chapter reports what the Phase~B campaign of Section~\ref{sec:campaign} measured: 30 HotpotQA questions, each run clean and under all 12 fault configurations, three times, for 90 clean and 1,080 faulted runs. The measurements are those defined in Chapter~\ref{ch:methodology}. Every number is taken from a results file in \texttt{evaluation/results/}, named under each table, and the same results are written up in \texttt{docs/phase\_b\_results.md}.
+This chapter reports what the Phase~B campaign of Section~\ref{sec:campaign} measured: 30 HotpotQA questions, each run clean and under all 12 fault configurations, three times, for 90 clean and 1,080 faulted runs. The measurements are those defined in Chapter~\ref{ch:methodology}. Every number is taken from a results file in \texttt{evaluation/results/} or \texttt{baseline/results/}, or from the pull request named under the table, and the same results are written up in \texttt{docs/phase\_b\_results.md}.
 
 In summary: the semantic blast radius (SBR) rises with fault intensity, but it does not track the loss of answer correctness. The cheap signals correlate moderately with SBR, but their detection performance is below the Phase~A benchmark, and one of the validation checks reverses at full scale. The clearest finding is about monitoring: no faulted run raised an error, but the latency signal was not silent.
 
@@ -111,7 +111,7 @@ Stability, within-configuration vs across-configuration variance & Stable (0.002
 \endgroup
 \end{table}
 
-Table~\ref{tab:validation} gives the three checks. At full scale, the best signal varies \emph{more} across three repeats of the same question, fault and intensity (mean variance 0.049) than across the same question's different fault configurations (0.030). Per-run sampling noise therefore outweighs the effect of changing the fault, which is the opposite of what an alarm needs and the opposite of the small-scale result.
+Table~\ref{tab:validation} gives the three checks. At full scale, the best signal varies \emph{more} across three repeats of the same question, fault and intensity (mean variance 0.049) than across the same question's different fault configurations (0.030). This suggests that per-run sampling noise is comparable to, or larger than, the effect of changing the fault, the opposite of the small-scale result. The check is indicative only: as noted in Chapter~\ref{ch:methodology}, the within-configuration variance is over single runs and the across-configuration variance over means of three repeats, which biases the comparison towards finding the signal unstable.
 
 A repeat-averaged version of the analysis, averaging each configuration's three repeats before scoring, raises the AUROC against the SBR threshold to 0.740\newline(0.651, 0.817). It also selects yet another best signal, SelfCheckGPT NLI at the researcher ($\rho = 0.466$), and that signal fails the monotonicity check (0.167, 0.170, 0.156, falling at high intensity). Averaging exchanges the stability problem for a monotonicity problem, so there is no version of this analysis in which every check holds. Source: \texttt{calibration\_check\_campaign.json}, \texttt{averaged}.
 
@@ -201,11 +201,11 @@ New in Phase~B:
 \begin{itemize}
 \item The fitted decay rate $\lambda$ is not constrained by the data and its correlation has the wrong sign.
 \item The best-correlating signal differs between the small check, the full campaign and the repeat-averaged analysis, so any one of them should be read as one candidate among several similar signals.
-\item Stability fails at full scale, and the averaged analysis that fixes it breaks monotonicity instead.
+\item The stability check fails at full scale, though the check itself is biased towards that result; the averaged analysis that passes it breaks monotonicity instead.
 \item The latency band is fitted on the same 90 clean runs it is compared against, an in-sample comparison.
 \item The campaign ran once; unlike Phase~A, none of its numbers has an independent re-run.
 \end{itemize}
 
 \section{Discussion}
 
-The results do not support the strongest version of the project's hypotheses, and they are reported as measured. Three points stand out. First, the error channel of classical monitoring was blind to every fault, which is consistent with the idea of silent semantic failure, but the latency channel was not, so a combined monitor would have flagged many faulted runs. Second, SBR behaves as designed with respect to fault intensity, but on this campaign the faults did not change average final-answer accuracy, so whether SBR measures damage that matters to the user is still open. Third, the cheap signals carry some information about SBR, but they are less stable and less accurate than the single-agent detector they were taken from, and the comparison between the two is limited by differences in task and data. These open questions shape the major project, outlined in Chapter~7.
+The results do not support the strongest version of the project's hypotheses, and they are reported as measured. Three points stand out. First, the error channel of classical monitoring was blind to every fault, which is consistent with the idea of silent semantic failure, but the latency channel was not, so a combined monitor would have flagged many faulted runs. Second, SBR behaves as designed with respect to fault intensity, but on this campaign the faults did not change average final-answer accuracy, so whether SBR measures damage that matters to the user is still open. Third, the cheap signals carry some information about SBR, but they are less accurate than the single-agent detector they were taken from and possibly less stable, and the comparison between the two is limited by differences in task and data. These open questions shape the major project, outlined in Chapter~7.
