@@ -65,10 +65,10 @@ Sampling is seeded (seed 20260922), so a run repeats exactly on the same machine
 \section*{Appendix B: Issue and Pull Request Log}
 \addcontentsline{toc}{section}{Appendix B: Issue and Pull Request Log}
 
-Work was divided through GitHub issues, each assigned to one author, solved on its own branch and merged through a pull request reviewed by the other author. Tables~\ref{tab:pr-log}, \ref{tab:pr-log-b} and~\ref{tab:pr-log-report} list the merged pull requests authored by Nirmalya Mandal in Phase~A, Phase~B and the report, in order of merging; dates are merge dates. The pull requests of the other team member are listed in the team report.
+Work was divided through GitHub issues, each assigned to one author, solved on its own branch and merged through a pull request reviewed by the other author. Tables~\ref{tab:pr-log}, \ref{tab:pr-log-b} and~\ref{tab:pr-log-report} list every merged pull request of Phase~A, Phase~B and the report, in order of merging; dates are merge dates.
 
 \begin{table}[H]
-\caption{Merged pull requests by Nirmalya, Phase A (single-agent baseline).}
+\caption{Merged pull requests, Phase A (single-agent baseline).}
 \label{tab:pr-log}
 \vspace{0.3cm}
 \begingroup\footnotesize\linespread{1.0}\selectfont
@@ -86,6 +86,14 @@ Work was divided through GitHub issues, each assigned to one author, solved on i
 \hline
 14 & 2026-10-08 & Nirmalya & Seed sampling for reproducible baseline runs\\
 \hline
+13 & 2026-10-10 & Ariyan & Add semantic entropy vs.\ SelfCheckGPT comparison note\\
+\hline
+16 & 2026-10-10 & Ariyan & Fix naive predictive entropy baseline and re-run both datasets\\
+\hline
+17 & 2026-10-10 & Ariyan & Add baseline result figures: entropy distributions and ROC curves\\
+\hline
+18 & 2026-10-10 & Ariyan & Add setup instructions to the baseline README\\
+\hline
 19 & 2026-10-10 & Nirmalya & Add SelfCheckGPT NLI-variant detector as a second comparison score\\
 \hline
 20 & 2026-10-10 & Nirmalya & Scale baseline to 300 questions per dataset for the mid-October deliverable\\
@@ -97,7 +105,7 @@ Work was divided through GitHub issues, each assigned to one author, solved on i
 \end{table}
 
 \begin{table}[H]
-\caption{Merged pull requests by Nirmalya, Phase B (multi-agent system).}
+\caption{Merged pull requests, Phase B (multi-agent system).}
 \label{tab:pr-log-b}
 \vspace{0.3cm}
 \begingroup\footnotesize\linespread{1.0}\selectfont
@@ -107,7 +115,15 @@ Work was divided through GitHub issues, each assigned to one author, solved on i
 \hline
 35 & 2026-11-05 & Nirmalya & Scaffold the Phase B package layout and shared config\\
 \hline
+36 & 2026-11-05 & Ariyan & Load HotpotQA and build the per-question retrieval index\\
+\hline
 37 & 2026-11-05 & Nirmalya & Wire the three-agent pipeline (planner, researcher, verifier)\\
+\hline
+38 & 2026-11-05 & Ariyan & Build the retrieval and memory substrate fault injector\\
+\hline
+39 & 2026-11-05 & Ariyan & Record per-run execution traces and telemetry\\
+\hline
+40 & 2026-11-07 & Ariyan & Apply the Phase A cheap-signal detectors inside the pipeline\\
 \hline
 41 & 2026-11-07 & Nirmalya & Score per-node semantic damage against the clean run\\
 \hline
@@ -115,7 +131,13 @@ Work was divided through GitHub issues, each assigned to one author, solved on i
 \hline
 43 & 2026-11-07 & Nirmalya & Calibrate the cheap signal against measured SBR\\
 \hline
+44 & 2026-11-08 & Ariyan & Add the paired fault injection campaign runner\\
+\hline
 45 & 2026-11-10 & Nirmalya & Rerun issue 30's calibration against the real campaign\\
+\hline
+46 & 2026-11-10 & Ariyan & Report silent failures against the clean-run baseline\\
+\hline
+47 & 2026-11-10 & Ariyan & Add related-work note positioning ChaosAI against Strands C and D\\
 \hline
 48 & 2026-11-26 & Nirmalya & Write the Phase B results and baseline comparison document\\
 \hline
@@ -124,13 +146,21 @@ Work was divided through GitHub issues, each assigned to one author, solved on i
 \end{table}
 
 \begin{table}[H]
-\caption{Merged pull requests by Nirmalya, report.}
+\caption{Merged pull requests, report.}
 \label{tab:pr-log-report}
 \vspace{0.3cm}
 \begingroup\footnotesize\linespread{1.0}\selectfont
 \begin{tabular}{|>{\raggedright\arraybackslash}p{0.9cm}|>{\raggedright\arraybackslash}p{1.9cm}|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{8.8cm}|}
 \hline
 \textbf{PR} & \textbf{Merged} & \textbf{Author} & \textbf{Title}\\
+\hline
+61 & 2026-11-26 & Ariyan & Add LaTeX report skeleton from the Amity B.Tech template\\
+\hline
+62 & 2026-11-26 & Ariyan & Add BibTeX bibliography for the report\\
+\hline
+63 & 2026-11-26 & Ariyan & Write Chapter 2: Background and Related Work\\
+\hline
+64 & 2026-11-26 & Ariyan & Write Chapter 5: Phase B multi-agent system and campaign\\
 \hline
 65 & 2026-11-28 & Nirmalya & Write Chapter 1: Introduction\\
 \hline
@@ -142,7 +172,11 @@ Work was divided through GitHub issues, each assigned to one author, solved on i
 \hline
 68 & 2026-11-30 & Nirmalya & Write Chapter 6: Results, comparison and discussion\\
 \hline
+70 & 2026-11-30 & Ariyan & Write the abstract, Chapter 7 and the list of symbols and abbreviations\\
+\hline
 72 & 2026-11-30 & Nirmalya & Address review nits from PRs \#65 and \#69\\
+\hline
+71 & 2026-11-30 & Ariyan & Add the report figures and place them in Chapters 3 to 6\\
 \hline
 \end{tabular}
 \endgroup
