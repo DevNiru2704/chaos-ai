@@ -3,7 +3,7 @@
 
 Phase~A (Chapter~\ref{ch:phase-a}) measured a single-agent detector as a benchmark. Phase~B builds the system that the project is about: a small pipeline of cooperating agents, a fault injector that corrupts the retrieval and memory layer beneath them, a recorder for what every step did, and a campaign that runs the pipeline with and without faults. This chapter describes how each part is built. The metric computed from the recorded runs is defined in Chapter~\ref{ch:methodology}, and the results are reported in Chapter~\ref{ch:results}. Where this chapter gives a number, it is a configuration value taken from the code or a count of runs, not a result.
 
-All code for this phase is in the \texttt{agents/}, \texttt{chaos/}, \texttt{telemetry/} and \texttt{evaluation/} packages of the project repository, and every setting listed below is read from \texttt{agents/config.py}. The packages are separate from the Phase~A \texttt{baseline/} package because Phase~B is a different system measured against that baseline and not an extension of it.
+All code for this phase is in the \texttt{agents/}, \texttt{chaos/}, \texttt{telemetry/} and \texttt{evaluation/} packages of the project repository~\cite{ananke2026repo}, and every setting listed below is read from \texttt{agents/config.py}. The packages are separate from the Phase~A \texttt{baseline/} package because Phase~B is a different system measured against that baseline and not an extension of it.
 
 \section{Three-Agent Pipeline}
 \label{sec:pipeline}
