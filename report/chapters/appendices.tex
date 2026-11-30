@@ -1,12 +1,15 @@
-\addcontentsline{toc}{chapter}{Appendices}
 \chapter*{\centering \large Appendices}
+\addcontentsline{toc}{chapter}{Appendices}
+% Appendix tables are numbered A.1, A.2, ..., not as part of Chapter 7.
+\setcounter{table}{0}
+\renewcommand{\thetable}{A.\arabic{table}}
 
 \section*{Appendix A: Repository Layout and Reproduction}
 \addcontentsline{toc}{section}{Appendix A: Repository Layout and Reproduction}
 
 All code and results are in the project's Git repository. Table~\ref{tab:repo-layout} lists the directories that matter for this report.
 
-\begin{table}[htbp]
+\begin{table}[H]
 \caption{Repository layout.}
 \label{tab:repo-layout}
 \vspace{0.3cm}
@@ -62,18 +65,16 @@ Sampling is seeded (seed 20260922), so a run repeats exactly on the same machine
 \section*{Appendix B: Issue and Pull Request Log}
 \addcontentsline{toc}{section}{Appendix B: Issue and Pull Request Log}
 
-Work was divided through GitHub issues, each assigned to one author, solved on its own branch and merged through a pull request reviewed by the other author. Table~\ref{tab:pr-log} lists every merged pull request up to the start of report writing. Dates are merge dates.
+Work was divided through GitHub issues, each assigned to one author, solved on its own branch and merged through a pull request reviewed by the other author. Tables~\ref{tab:pr-log}, \ref{tab:pr-log-b} and~\ref{tab:pr-log-report} list every merged pull request of Phase~A, Phase~B and the report, in order of merging; dates are merge dates.
 
-\begin{table}[htbp]
-\caption{Merged pull requests.}
+\begin{table}[H]
+\caption{Merged pull requests, Phase A (single-agent baseline).}
 \label{tab:pr-log}
 \vspace{0.3cm}
 \begingroup\footnotesize\linespread{1.0}\selectfont
-\begin{tabular}{|>{\raggedright\arraybackslash}p{0.9cm}|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{1.7cm}|>{\raggedright\arraybackslash}p{9.0cm}|}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{0.9cm}|>{\raggedright\arraybackslash}p{1.9cm}|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{8.8cm}|}
 \hline
 \textbf{PR} & \textbf{Merged} & \textbf{Author} & \textbf{Title}\\
-\hline
-\multicolumn{4}{|l|}{\textit{Phase A: single-agent baseline}}\\
 \hline
 9 & 2026-10-07 & Nirmalya & Scale baseline to 100 questions, add entropy comparison report\\
 \hline
@@ -99,7 +100,18 @@ Work was divided through GitHub issues, each assigned to one author, solved on i
 \hline
 21 & 2026-10-11 & Nirmalya & Add section D handoff to \texttt{docs/baseline\_results.md}\\
 \hline
-\multicolumn{4}{|l|}{\textit{Phase B: multi-agent system}}\\
+\end{tabular}
+\endgroup
+\end{table}
+
+\begin{table}[H]
+\caption{Merged pull requests, Phase B (multi-agent system).}
+\label{tab:pr-log-b}
+\vspace{0.3cm}
+\begingroup\footnotesize\linespread{1.0}\selectfont
+\begin{tabular}{|>{\raggedright\arraybackslash}p{0.9cm}|>{\raggedright\arraybackslash}p{1.9cm}|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{8.8cm}|}
+\hline
+\textbf{PR} & \textbf{Merged} & \textbf{Author} & \textbf{Title}\\
 \hline
 35 & 2026-11-05 & Nirmalya & Scaffold the Phase B package layout and shared config\\
 \hline
@@ -129,7 +141,18 @@ Work was divided through GitHub issues, each assigned to one author, solved on i
 \hline
 48 & 2026-11-26 & Nirmalya & Write the Phase B results and baseline comparison document\\
 \hline
-\multicolumn{4}{|l|}{\textit{Report}}\\
+\end{tabular}
+\endgroup
+\end{table}
+
+\begin{table}[H]
+\caption{Merged pull requests, report.}
+\label{tab:pr-log-report}
+\vspace{0.3cm}
+\begingroup\footnotesize\linespread{1.0}\selectfont
+\begin{tabular}{|>{\raggedright\arraybackslash}p{0.9cm}|>{\raggedright\arraybackslash}p{1.9cm}|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{8.8cm}|}
+\hline
+\textbf{PR} & \textbf{Merged} & \textbf{Author} & \textbf{Title}\\
 \hline
 61 & 2026-11-26 & Ariyan & Add LaTeX report skeleton from the Amity B.Tech template\\
 \hline
@@ -139,6 +162,22 @@ Work was divided through GitHub issues, each assigned to one author, solved on i
 \hline
 64 & 2026-11-26 & Ariyan & Write Chapter 5: Phase B multi-agent system and campaign\\
 \hline
+65 & 2026-11-28 & Nirmalya & Write Chapter 1: Introduction\\
+\hline
+67 & 2026-11-28 & Nirmalya & Write Chapter 4: Phase A single-agent baseline\\
+\hline
+69 & 2026-11-28 & Nirmalya & Write the appendices: repository layout, PR log, timeline\\
+\hline
+66 & 2026-11-30 & Nirmalya & Write Chapter 3: Methodology and the SBR metric\\
+\hline
+68 & 2026-11-30 & Nirmalya & Write Chapter 6: Results, comparison and discussion\\
+\hline
+70 & 2026-11-30 & Ariyan & Write the abstract, Chapter 7 and the list of symbols and abbreviations\\
+\hline
+72 & 2026-11-30 & Nirmalya & Address review nits from PRs \#65 and \#69\\
+\hline
+71 & 2026-11-30 & Ariyan & Add the report figures and place them in Chapters 3 to 6\\
+\hline
 \end{tabular}
 \endgroup
 \end{table}
@@ -146,9 +185,9 @@ Work was divided through GitHub issues, each assigned to one author, solved on i
 \section*{Appendix C: Project Timeline}
 \addcontentsline{toc}{section}{Appendix C: Project Timeline}
 
-The timeline below is taken from the repository's commit and pull request history. The two deadlines were set by the project supervisor: the single-agent benchmark by mid-October, and the multi-agent comparison in November.
+The timeline in Table~\ref{tab:timeline} is taken from the repository's commit and pull request history. The two deadlines were set by the project supervisor: the single-agent benchmark by mid-October, and the multi-agent comparison in November.
 
-\begin{table}[htbp]
+\begin{table}[H]
 \caption{Project timeline.}
 \label{tab:timeline}
 \vspace{0.3cm}
@@ -165,7 +204,9 @@ The timeline below is taken from the repository's commit and pull request histor
 \hline
 2026-11-10 & Phase B campaign analysed: calibration rerun, silent failure check, related-work positioning (pull requests 45 to 47)\\
 \hline
-2026-11-26 & Phase B results and comparison against Phase A written up (pull request 48); report skeleton, bibliography, Chapters 2 and 5 merged\\
+2026-11-26 & Phase B results and comparison against Phase A written up (pull request 48)\\
+\hline
+2026-11-26 to 11-30 & Report written: skeleton and bibliography, Chapters 1 to 7, abstract, appendices and figures, each reviewed by the other author (pull requests 61 to 72)\\
 \hline
 \end{tabular}
 \endgroup
