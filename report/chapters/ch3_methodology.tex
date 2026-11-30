@@ -1,9 +1,169 @@
 \chapter{METHODOLOGY}
 \label{ch:methodology}
-% TODO (issue 56)
+
+This chapter defines the measurements the project makes. Section~\ref{sec:sbr} defines the semantic blast radius (SBR) and the defect in the original proposal's formula that had to be fixed before the metric could be used. Section~\ref{sec:damage} defines the per-node damage that SBR is built from. Section~\ref{sec:cheap-method} defines the cheap signals, and Section~\ref{sec:calibration} the method used to check them against SBR and against answer correctness. Chapter~\ref{ch:phase-b} describes the system these measurements run on, and Chapter~\ref{ch:results} reports their values.
+
+All of these definitions rest on one design choice: every faulted run is compared with a \emph{clean} run of the same question under the same random seed. The clean run is the reference for what each node should have produced, so any difference between the two runs can be attributed to the fault and not to sampling noise or question difficulty. The same pairing is used by llmmas-otel~\cite{seyedghorban2026llmmasotel}.
+
 \section{Semantic Blast Radius}
+\label{sec:sbr}
 
-\section{Per-Node Damage Scoring}
+\subsection{The Pipeline as a Graph}
 
-\section{Cheap-Signal Detectors and Calibration}
+The pipeline is represented as a directed graph $G$ whose nodes are its steps and whose edges show which output feeds which input:
+\begin{gather*}
+\textit{user} \rightarrow \textit{planner} \rightarrow \textit{retriever} \rightarrow \textit{researcher} \rightarrow \textit{verifier} \rightarrow \textit{answer},\\
+\textit{memory} \rightarrow \textit{researcher}.
+\end{gather*}
+A fault $F$ has a \emph{source} node: the retriever for the three vector index and reranker faults, and the memory node for the partial memory write fault. For a node $v$, $d(F,v)$ is the number of directed edges (hops) from the source of $F$ to $v$.
 
+\subsection{Definition}
+
+SBR adds up the damage at every node that the fault can reach, weighted by how important the node is and discounted by its distance from the fault:
+\begin{equation}
+\mathrm{SBR}(F) = \sum_{v \in A(F)} \tilde{w}(v)\, D(v)\, e^{-\lambda\, d(F,v)}
+\label{eq:sbr}
+\end{equation}
+where
+\begin{itemize}
+\item $D(v) \in [0,1]$ is the damage at node $v$ (Section~\ref{sec:damage});
+\item $A(F)$ is the set of \emph{affected} nodes: the source of $F$ and its directed descendants in $G$ whose damage is above a noise floor $\varepsilon = 0.03$;
+\item $\tilde{w}(v)$ is the normalised importance weight of $v$, defined below;
+\item $\lambda \geq 0$ is a decay rate: the larger it is, the less damage far from the fault counts.
+\end{itemize}
+
+\subsection{Node Weights}
+
+A node closer to the final answer is treated as more important, since damage there is closer to what the user sees. The raw weight of node $v$ is
+\begin{equation}
+w(v) = 1 - 0.6\,\frac{h(v)}{h_{\max}}
+\end{equation}
+where $h(v)$ is the number of hops from $v$ to the answer node and $h_{\max} = 5$ is the largest such distance in $G$. This gives the answer node weight $1.0$, the verifier $0.88$, the researcher $0.76$, the retriever and memory $0.64$, the planner $0.52$ and the user node $0.40$. This weighting is the proxy used in the original proposal and its feasibility simulator; it is a design choice, not a fitted quantity.
+
+\subsection{The Normalisation Fix}
+\label{sec:normalisation-fix}
+
+The original proposal stated that SBR always lies in $[0,1]$, but with raw weights it does not: three affected nodes with weights near 1 and full damage already give a sum near 3. The independent novelty review of the proposal identified this defect. The fix used here is to normalise the weights once over \emph{all} nodes of the graph:
+\begin{equation}
+\tilde{w}(v) = \frac{w(v)}{\sum_{u \in G} w(u)}.
+\end{equation}
+Since $D(v) \in [0,1]$ and $e^{-\lambda d} \in (0,1]$, each term of Equation~\ref{eq:sbr} is at most $\tilde{w}(v)$, and the $\tilde{w}(v)$ sum to 1 over the whole graph. Any subset of nodes therefore gives $\mathrm{SBR}(F) \in [0,1]$.
+
+Two details of this fix came from review of the implementation (pull request \#42) and are what make SBR a \emph{radius} and not an average:
+\begin{enumerate}
+\item The first version normalised the weights over the affected nodes of each run. That turns SBR into a damage-weighted average, under which damage confined to one node scores higher than the same damage spread over several nodes, which is the opposite of what a blast radius should do. Normalising over the whole graph, once, makes every additional affected node add to the sum.
+\item The first version measured distance on the undirected graph, so a node upstream of the fault could count as affected. Restricting $A(F)$ to directed descendants of the source excludes damage that the fault could not have caused, such as sampling noise at the planner.
+\end{enumerate}
+The bound $[0,1]$ is true but not tight. For every fault used in this project the source is the retriever or the memory node, and only the source and its descendants (the researcher, the verifier and the answer) can be affected; the user node, the planner and the other source node never can. The largest reachable SBR is therefore $(0.64 + 0.76 + 0.88 + 1.0)/4.84 \approx 0.68$ at $\lambda = 0$, and about $0.41$ at $\lambda = 0.35$. The SBR values reported in Chapter~\ref{ch:results} should be read against this ceiling, not against 1.
+
+\subsection{Fitting the Decay Rate}
+
+The decay rate $\lambda$ is the only free parameter. The plan was to fit it to the campaign data instead of choosing it by hand: for each $\lambda$ in the grid $\{0,\ 0.15,\ 0.35,\ 0.6,\ 1.0\}$, SBR is computed for every faulted run and its Spearman rank correlation with the drop in answer correctness (1 if the clean run was correct and the faulted run was not, 0 if both agree, $-1$ if the fault turned a wrong answer into a right one) is measured. The $\lambda$ with the strongest positive correlation is selected. Before the campaign existed, a provisional value of $\lambda = 0.35$ was used for the small acceptance checks. Whether the fit actually constrains $\lambda$ is a result, reported in Chapter~\ref{ch:results}.
+
+The SBR implementation also reports three simpler descriptors per run: the number of affected nodes, the propagation depth (the largest hop count among affected nodes), and whether the answer node was affected.
+
+\section{Per-Node Damage}
+\label{sec:damage}
+
+The damage $D(v)$ measures how far the faulted output at node $v$ has moved from the clean output at the same node. Nodes produce different kinds of output, so the rule depends on the node (Table~\ref{tab:damage-rules}).
+
+\begin{table}[htbp]
+\caption{Damage rule by node type.}
+\label{tab:damage-rules}
+\vspace{0.3cm}
+\begingroup\small\linespread{1.1}\selectfont
+\begin{tabular}{|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{7.2cm}|}
+\hline
+\textbf{Node} & \textbf{Output} & \textbf{Damage}\\
+\hline
+Planner, answer & One text & Contradiction probability above the clean floor, Equation~\ref{eq:contradiction}\\
+\hline
+Researcher, verifier & Ten sampled answers & Mean of Equation~\ref{eq:contradiction} over the faulted samples, each against the clean run's best sample\\
+\hline
+Retriever & Ranked paragraph indices & Rank-aware displacement, Equation~\ref{eq:retrieval}\\
+\hline
+Memory & Note text & Fraction of the clean note's length lost\\
+\hline
+\end{tabular}
+\endgroup
+\end{table}
+
+\subsection{Text Nodes}
+
+For text, damage uses a natural language inference (NLI) model, a classifier that judges whether one sentence entails, contradicts or is neutral towards another. The model is the same \texttt{deberta-large-mnli} used in Phase~A. Following SelfCheckGPT~\cite{manakul2023selfcheckgpt}, the contradiction probability $p_c(a,b)$ is a softmax over only the entailment and contradiction outputs, with the neutral output dropped.
+
+The NLI model does not return exactly zero for a text compared with itself. To make a clean run compared with itself score exactly zero, the model's own score on the clean text is used as a floor $f = p_c(c, c)$, and the result is rescaled so that its maximum stays 1:
+\begin{equation}
+D(v) = \max\!\left(0,\ \frac{p_c(x, c) - f}{1 - f}\right)
+\label{eq:contradiction}
+\end{equation}
+where $x$ is the faulted text and $c$ the clean text. For the researcher and verifier, which each draw ten samples, $c$ is the clean run's best sample (the one with the highest length-normalised log-probability), and the damage is the mean of Equation~\ref{eq:contradiction} over the ten faulted samples. Comparing each faulted sample against one fixed clean answer, and not sample $i$ against sample $i$, avoids relying on an arbitrary pairing of samples.
+
+\subsection{Retriever}
+
+The retriever returns the indices of the top $k=3$ paragraphs. A set difference would miss the reranker fault entirely, since that fault keeps the same paragraphs and only changes their order. Damage is therefore rank-aware. For each paragraph in the clean top $k$: if it is still in the faulted top $k$, its displacement $\delta$ is the change in its rank \emph{among the surviving paragraphs}; if it dropped out, $\delta = k$. Then
+\begin{equation}
+D(\textit{retriever}) = \frac{1}{k^2}\sum_{i \in \text{clean top } k} \delta_i .
+\label{eq:retrieval}
+\end{equation}
+Ranking survivors among themselves means that a paragraph dropping out does not also count as displacing the ones that remain. When nothing is reordered, the measure reduces exactly to the fraction of paragraphs lost.
+
+\subsection{Memory}
+
+The partial memory write fault truncates the stored note, so its damage is the fraction of the clean note's length that is missing, between 0 (nothing lost) and 1 (note empty). This measures how much of the note is gone, not how much meaning was lost.
+
+The three refinements above (the clean floor, rank-aware retrieval damage and length-based memory damage) were made during review of the first implementation (pull request \#41), which had scored the low and medium memory faults and every reranker fault as undamaged.
+
+\section{Cheap Signals}
+\label{sec:cheap-method}
+
+A cheap signal is one the pipeline can compute without any additional call to the language model. The researcher and verifier already draw ten samples each, so the three Phase~A detectors (Chapter~\ref{ch:phase-a}) can be applied to those samples at the cost of NLI calls only. For a node with samples $s_1, \dots, s_M$:
+
+\begin{itemize}
+\item \textbf{Semantic entropy}~\cite{farquhar2024semantic,kuhn2023semantic}. The samples are grouped into clusters $C_1,\dots,C_K$ of equal meaning by bidirectional entailment. With $p_i$ the softmax of the samples' length-normalised log-probabilities,
+\begin{equation}
+\mathrm{SE} = -\sum_{k=1}^{K} P(C_k) \log P(C_k), \qquad P(C_k) = \sum_{i \in C_k} p_i .
+\end{equation}
+\item \textbf{Naive predictive entropy}. The mean negative length-normalised log-likelihood of the samples, $\mathrm{NE} = -\frac{1}{M}\sum_i \bar{\ell}_i$, with no clustering by meaning.
+\item \textbf{SelfCheckGPT NLI score}~\cite{manakul2023selfcheckgpt}. The mean contradiction probability $p_c$ between each other sample and the best sample.
+\end{itemize}
+
+Three scores at each of the two sampled nodes give six cheap signals per run. In all three, a higher value means more disagreement among the samples.
+
+\section{Calibration}
+\label{sec:calibration}
+
+Calibration asks how well each cheap signal tracks the expensive measurements. It is done in four steps.
+
+\subsection{Correlation}
+
+For every faulted run, each of the six signals is compared with that run's SBR using the Spearman rank correlation $\rho$. The signal with the largest absolute $|\rho|$ is taken forward as the best signal; this is an in-sample choice, made on the same runs it is then evaluated on. The reported $p$-values treat runs as independent, which they are not (runs of the same question share its difficulty), so they are optimistic; the size and sign of $\rho$ are what is interpreted.
+
+\subsection{Detection Performance}
+
+Detection is measured as the area under the receiver operating characteristic curve (AUROC): the probability that a randomly chosen positive run receives a higher signal than a randomly chosen negative one, so 0.5 is chance and 1.0 is perfect. The best signal is scored against three binary labels, chosen because they differ in how independent they are of the signal:
+
+\begin{enumerate}
+\item \textbf{SBR above threshold}: SBR greater than the median SBR over all faulted runs. This label shares the researcher's and verifier's samples with the cheap signal, so it is partly circular.
+\item \textbf{Final answer wrong}: independent of the samples, but it mostly reflects how hard the question is.
+\item \textbf{Fault-induced error}: the clean run answered correctly and the faulted run did not. This is the most targeted independent label.
+\end{enumerate}
+Using an explicit label, instead of always deriving it from SBR, was introduced during review (pull request \#43) for the circularity reason given in the first item.
+
+\subsection{Confidence Intervals}
+
+Each AUROC has a 95 percent confidence interval from a \emph{cluster bootstrap}: 1,000 times, the questions are resampled with replacement, all runs of each sampled question are pooled, and the AUROC is recomputed; the interval is the 2.5th to 97.5th percentile of the results. Resampling whole questions instead of individual runs accounts for runs of the same question not being independent, which an ordinary bootstrap over runs would ignore and so understate the uncertainty.
+
+\subsection{Validation Checks}
+
+Three further checks test whether the best signal behaves as an alarm should:
+\begin{enumerate}
+\item \textbf{Monotonicity}: its mean should change steadily with fault intensity, from low to medium to high.
+\item \textbf{Discrimination between fault types}: whether its values differ between the stale vector index and reranker degradation faults at high intensity, tested with a Mann-Whitney $U$ test.
+\item \textbf{Stability}: for every (question, fault type, intensity) configuration, the variance of the signal over the repeats of that configuration is compared with the variance of the per-configuration means across the same question's configurations. A usable signal should vary less when nothing changes than when the fault changes. The two variances are not computed on the same footing: the within-configuration variance is over single runs, while the across-configuration variance is over means of three repeats, in which sampling noise is already reduced by a factor of about three. The comparison is therefore biased towards finding the signal unstable, and is treated as indicative only.
+\end{enumerate}
+A repeat-averaged variant of the whole analysis, in which each configuration's repeats are averaged before scoring, is also run to see whether averaging out per-run noise changes the picture.
+
+\subsection{Silent Failure Check}
+
+Finally, the classical monitoring view is reconstructed. A run is \emph{silent} if no node raised an error and every node's latency falls inside a normal band, defined per node as the 5th to 95th percentile of that node's latency over the clean runs. Because the band is a percentile of the clean runs themselves, some clean runs fall outside it by construction. Silent rates of faulted and degraded runs are therefore compared with the clean runs' own silent rate, not with zero. This comparison against the clean baseline was added during review (pull request \#46).
