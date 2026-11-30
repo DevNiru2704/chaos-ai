@@ -54,7 +54,7 @@ Two details of this fix came from review of the implementation (pull request \#4
 \item The first version normalised the weights over the affected nodes of each run. That turns SBR into a damage-weighted average, under which damage confined to one node scores higher than the same damage spread over several nodes, which is the opposite of what a blast radius should do. Normalising over the whole graph, once, makes every additional affected node add to the sum.
 \item The first version measured distance on the undirected graph, so a node upstream of the fault could count as affected. Restricting $A(F)$ to directed descendants of the source excludes damage that the fault could not have caused, such as sampling noise at the planner.
 \end{enumerate}
-The bound $[0,1]$ is true but not tight: the user node can never be affected, since nothing feeds into it, so the largest reachable SBR is below 1.
+The bound $[0,1]$ is true but not tight. For every fault used in this project the source is the retriever or the memory node, and only the source and its descendants (the researcher, the verifier and the answer) can be affected; the user node, the planner and the other source node never can. The largest reachable SBR is therefore $(0.64 + 0.76 + 0.88 + 1.0)/4.84 \approx 0.68$ at $\lambda = 0$, and about $0.41$ at $\lambda = 0.35$. The SBR values reported in Chapter~\ref{ch:results} should be read against this ceiling, not against 1.
 
 \subsection{Fitting the Decay Rate}
 
@@ -160,7 +160,7 @@ Three further checks test whether the best signal behaves as an alarm should:
 \begin{enumerate}
 \item \textbf{Monotonicity}: its mean should change steadily with fault intensity, from low to medium to high.
 \item \textbf{Discrimination between fault types}: whether its values differ between the stale vector index and reranker degradation faults at high intensity, tested with a Mann-Whitney $U$ test.
-\item \textbf{Stability}: for every (question, fault type, intensity) configuration, the variance of the signal over the repeats of that configuration is compared with the variance of the per-configuration means across the same question's configurations. A usable signal should vary less when nothing changes than when the fault changes.
+\item \textbf{Stability}: for every (question, fault type, intensity) configuration, the variance of the signal over the repeats of that configuration is compared with the variance of the per-configuration means across the same question's configurations. A usable signal should vary less when nothing changes than when the fault changes. The two variances are not computed on the same footing: the within-configuration variance is over single runs, while the across-configuration variance is over means of three repeats, in which sampling noise is already reduced by a factor of about three. The comparison is therefore biased towards finding the signal unstable, and is treated as indicative only.
 \end{enumerate}
 A repeat-averaged variant of the whole analysis, in which each configuration's repeats are averaged before scoring, is also run to see whether averaging out per-run noise changes the picture.
 
