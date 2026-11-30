@@ -50,7 +50,9 @@ The pipeline function accepts optional hooks at the embedding, ranking and memor
 \section{Fault Injector}
 \label{sec:injector}
 
-The injector corrupts the substrate that supplies meaning to the agents, one layer below the prompts, responses and messages that the injection frameworks reviewed in Section~\ref{sec:prior-mas} work on. It provides four fault types, each with a low, medium and high intensity (Table~\ref{tab:faults}).
+The injector corrupts the substrate that supplies meaning to the agents, one layer below the prompts, responses and messages that the injection frameworks reviewed in Section~\ref{sec:prior-mas} work on. It provides four fault types, each with a low, medium and high intensity (Table~\ref{tab:faults}). Figure~\ref{fig:pipeline} shows where they act on the pipeline.
+
+\input{figures/fig_pipeline}
 
 \begin{table}[htbp]
 \caption{The four substrate fault types and what each intensity does.}

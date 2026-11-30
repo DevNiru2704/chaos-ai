@@ -1,0 +1,36 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  node distance=5mm and 7mm,
+  box/.style={draw, rounded corners=2pt, minimum height=8mm, minimum width=19mm, align=center, font=\small},
+  agent/.style={box, fill=blue!8},
+  store/.style={box, fill=gray!12},
+  fault/.style={draw=red!70!black, fill=red!8, rounded corners=2pt, font=\scriptsize, align=center, minimum width=26mm},
+  flow/.style={-{Stealth[length=2mm]}, thick},
+  inj/.style={-{Stealth[length=2mm]}, dashed, red!70!black, thick}
+]
+\node[box] (user) {question};
+\node[agent, right=of user] (planner) {planner};
+\node[store, right=of planner] (retriever) {retriever};
+\node[agent, right=of retriever] (researcher) {researcher};
+\node[agent, right=of researcher] (verifier) {verifier};
+\node[box, right=of verifier] (answer) {answer};
+\node[store, below=11mm of researcher] (memory) {memory\\store};
+\draw[flow] (user) -- (planner);
+\draw[flow] (planner) -- (retriever);
+\draw[flow] (retriever) -- (researcher);
+\draw[flow] (researcher) -- (verifier);
+\draw[flow] (verifier) -- (answer);
+\draw[flow] (memory) -- (researcher);
+\node[fault, above=9mm of planner, xshift=-4mm] (f1) {stale vector index};
+\node[fault, above=9mm of retriever, xshift=2mm] (f2) {embedding drift};
+\node[fault, above=9mm of researcher, xshift=8mm] (f3) {reranker degradation};
+\node[fault, below=11mm of retriever, xshift=-6mm] (f4) {partial memory write};
+\draw[inj] (f1.south) -- (retriever.north west);
+\draw[inj] (f2.south) -- (retriever.north);
+\draw[inj] (f3.south) -- (retriever.north east);
+\draw[inj] (f4.east) -- (memory.west);
+\end{tikzpicture}
+\caption[The pipeline and the four fault injection points]{The three-agent pipeline and where the four faults act. Solid arrows are data flow; dashed red arrows are the injected faults, three on the retriever and one on the memory store. Source: \texttt{agents/pipeline.py} and \texttt{chaos/injector.py}.}
+\label{fig:pipeline}
+\end{figure}

@@ -29,6 +29,10 @@ Full campaign, 30 questions & 0.099 & 0.125 & 0.148 & \texttt{campaign\_summary.
 \endgroup
 \end{table}
 
+Figure~\ref{fig:sbr-intensity} gives the same campaign means for each fault type. The mean rises with intensity overall, but not for every fault type: reranker degradation is lower at high than at medium intensity.
+
+\input{figures/fig_sbr_intensity}
+
 \subsection{Fitting the Decay Rate}
 
 The decay rate $\lambda$ was fitted by Spearman correlation between SBR and the drop in answer correctness over the grid $\{0, 0.15, 0.35, 0.6, 1.0\}$. Every value in the grid gave a correlation between $-0.014$ and $-0.019$. The value $\lambda = 0.35$ was selected only because it is the least negative of five nearly identical numbers, so the fit does not meaningfully constrain $\lambda$. The sign is also negative across the whole grid: on this campaign a higher SBR went with a slightly \emph{smaller} drop in correctness, the opposite of what the metric is meant to show. Source: \texttt{campaign\_summary.json}, \texttt{lambda\_fit}.
@@ -61,6 +65,10 @@ Verifier & 0.374 & 0.327 & 0.346\\
 
 Source: \texttt{calibration\_check\_campaign.json}, \texttt{correlations}.
 
+Figure~\ref{fig:scatter} plots the best signal against SBR for every faulted run.
+
+\input{figures/fig_scatter}
+
 This picture is not stable across scales. In the small calibration check (5 questions, 60 runs), the best signal was semantic entropy at the \emph{verifier}, with a \emph{negative} correlation of $-0.409$ (\texttt{calibration\_check.json}). The best signal therefore changed, and its sign reversed, between the two scales. The $p$-values (for example $2.5 \times 10^{-43}$ for the best signal at full scale) treat every run as independent although the runs come from only 30 questions, so they overstate the certainty and are not interpreted.
 
 \subsection{Detection Performance}
@@ -87,6 +95,10 @@ Fault-induced error & 0.580\newline(0.236, 0.982) & 0.608\newline(0.419, 0.732) 
 \end{table}
 
 Source: \texttt{calibration\_check.json} and \texttt{calibration\_check\_campaign.json}.
+
+Figure~\ref{fig:auroc} sets the Phase B values beside the Phase A benchmark.
+
+\input{figures/fig_auroc}
 
 The small check's 0.345 against SBR is a sign flip and not weak discrimination: its correlation was negative, and the flipped signal would score 0.655. At full scale the sign is positive and 0.679 is read directly. That figure is the strongest in the table but also the least independent, since SBR's researcher and verifier damage and the cheap signal are computed from the same samples. Against the most targeted independent label, a correct answer turned wrong by the fault, the AUROC is 0.608 and its interval includes chance.
 
@@ -144,6 +156,10 @@ Faulted runs with any node error & 0 / 1,080\\
 \end{table}
 
 Source: \texttt{campaign\_summary.json}, \texttt{silent\_failure}.
+
+Figure~\ref{fig:silent} shows the same shares as a chart.
+
+\input{figures/fig_silent}
 
 The rows must be read against the clean runs, not against zero. Because the normal band is a percentile of the clean runs, 44.4 percent of healthy clean runs already fall outside it on at least one node, so only 55.6 percent look silent. Faulted runs look silent less often than that (34.4 percent), which means the 33.1 percent for degraded runs is not, on its own, evidence that monitoring is blind to degradation.
 
