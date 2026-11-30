@@ -1,4 +1,4 @@
-"""Minimal declarative SVG builder for the ChaosAI proposal diagrams.
+"""Minimal declarative SVG builder for the Project Ananke proposal diagrams.
 
 Used instead of mermaid-cli because the container has no Chrome/Chromium and
 the Puppeteer download host is outside the allowed network. The equivalent

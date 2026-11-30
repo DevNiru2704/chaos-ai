@@ -6,9 +6,9 @@
   flow/.style={-{Stealth[length=2mm]}, thick}
 ]
 \node[box] (q) {same question\\ and same seed};
-\node[box, fill=green!8, right=of q, yshift=8mm] (clean) {clean run\\ no fault};
-\node[box, fill=red!8, right=of q, yshift=-8mm] (faulted) {faulted run\\ one fault, one intensity};
-\node[box, right=of clean, yshift=-8mm, xshift=4mm] (cmp) {compare each node's output};
+\node[box, fill=green!8, right=of q, yshift=12mm] (clean) {clean run\\ no fault};
+\node[box, fill=red!8, right=of q, yshift=-12mm] (faulted) {faulted run\\ one fault, one intensity};
+\node[box, right=of clean, yshift=-12mm, xshift=4mm] (cmp) {compare each node's output};
 \node[box, right=of cmp] (sbr) {damage $D(v)$,\\ then SBR};
 \draw[flow] (q) -- (clean);
 \draw[flow] (q) -- (faulted);

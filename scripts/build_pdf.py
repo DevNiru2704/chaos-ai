@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the ChaosAI proposal PDF.
+"""Build the Project Ananke proposal PDF.
 
 Pipeline:  Markdown source  ->  HTML (styled template)  ->  PDF (WeasyPrint)
 Diagrams are pre-rendered SVGs (scripts/make_diagrams.py) and figures are
@@ -30,7 +30,7 @@ CSS = r"""
     font-size: 8.5pt; color: #8494a5;
   }
   @bottom-right {
-    content: "ChaosAI  -  Research Proposal";
+    content: "Project Ananke  -  Research Proposal";
     font-family: "Source Sans 3", "DejaVu Sans", sans-serif;
     font-size: 7.5pt; color: #aab6c2; letter-spacing: .4px;
   }
@@ -180,9 +180,8 @@ COVER = """
 <div class="cover">
   <div class="rule"></div>
   <div class="kicker">Research proposal and technical design &nbsp;&middot;&nbsp; v0.1</div>
-  <h1>ChaosAI</h1>
-  <h2>Semantic Blast Radius and Automated Resilience Testing
-      for Agentic AI Systems</h2>
+  <h1>Project Ananke</h1>
+  <h2>Fault Injection and Cheap-Signal Detection of Semantic Failures in Multi-Agent LLM Pipelines</h2>
   <div>
     <span class="tag">chaos engineering</span>
     <span class="tag">agentic AI reliability</span>
@@ -250,8 +249,7 @@ def build():
     cover = COVER.replace("__DATE__", datetime.date.today().strftime("%d %B %Y"))
     doc = (
         "<!DOCTYPE html><html><head><meta charset='utf-8'>"
-        "<title>ChaosAI: Semantic Blast Radius and Automated Resilience Testing "
-        "for Agentic AI Systems</title>"
+        "<title>Project Ananke: Fault Injection and Cheap-Signal Detection of Semantic Failures in Multi-Agent LLM Pipelines</title>"
         f"<style>{CSS}</style></head><body>"
         + cover + toc_html + html_body + "</body></html>"
     )

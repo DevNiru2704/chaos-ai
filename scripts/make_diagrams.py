@@ -1,4 +1,4 @@
-"""Generate every diagram in the ChaosAI proposal as a self-contained SVG."""
+"""Generate every diagram in the Project Ananke proposal as a self-contained SVG."""
 import math
 import os
 import sys
@@ -528,7 +528,7 @@ def fig10():
         ("MAS-FIRE\n(15 MAS fault types)", 0.55, 0.62, PANEL, LINE),
         ("AgentChaosBench\n(fault localisation)", 0.60, 0.36, PANEL, LINE),
         ("MAST\n(observational taxonomy,\nno injection)", 0.30, 0.22, PANEL, LINE),
-        ("ChaosAI\n(this proposal)", 0.86, 0.17, FAULT_BG, FAULT),
+        ("Project Ananke\n(this proposal)", 0.86, 0.17, FAULT_BG, FAULT),
     ]
     for label, fx, fy, fill, stroke in works:
         cx = ox + w * fx
