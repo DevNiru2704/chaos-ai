@@ -8,7 +8,7 @@ Systems built out of large language models do not fail that way. Consider a rese
 
 <div class="simple"><p><b>In simple terms:</b> a <i>large language model</i> (LLM) is an AI system trained to produce text, such as ChatGPT or Claude. An <i>agent</i> is an LLM given a job, a set of tools, and the ability to decide what to do next. A <i>vector database</i> stores documents in a numerical form so that the system can find text with a similar meaning rather than matching exact words. <i>HTTP 200</i> is the code a web service returns to say "your request succeeded". <i>Latency</i> is how long a request takes.</p></div>
 
-This document proposes **ChaosAI**, a research programme that treats this class of failure as a first-class object of study. The programme has one organising idea:
+This document proposes **Project Ananke**, a research programme that treats this class of failure as a first-class object of study. The programme has one organising idea:
 
 <div class="keyidea"><p><b>Semantic Blast Radius.</b> When a piece of corrupted meaning is injected into one component of an agentic AI system, how far does that corruption travel through the rest of the system before something rejects it, corrects it, or lets it reach the user? Can that distance be defined precisely, measured reproducibly, predicted in advance, and cut short automatically?</p></div>
 
@@ -146,7 +146,7 @@ Reading the above honestly, three things are *not* covered by the work listed, a
 
 ## 3.3 Relationship to the closest prior work
 
-| Prior work | Where it injects | What it measures | What ChaosAI adds |
+| Prior work | Where it injects | What it measures | What Project Ananke adds |
 |---|---|---|---|
 | Chaos Mesh, LitmusChaos, ChAP | Pods, network, CPU | Availability, latency, error rate | A fault class those tools cannot express |
 | ChaosEater | Infrastructure, via LLM-written experiments | Whether the steady state held | Faults the steady state cannot see |
@@ -271,8 +271,8 @@ Imagine a laboratory bench. On the bench sits a small but complete AI research a
 ## 7.1 The whole system
 
 <figure>
-<img src="../diagrams/fig01_architecture.svg" alt="ChaosAI system architecture">
-<figcaption><b>Figure 1.</b> ChaosAI architecture. Blue elements are the control and analysis plane, rust elements perform fault injection and containment, green elements perform measurement against ground truth. The fault injector sits as a transparent interception layer between the agents and the services that supply them with meaning, so no application code changes. Every request produces one row in the experiment dataset, which in turn trains the analysis layer, which in turn steers the next experiment.</figcaption>
+<img src="../diagrams/fig01_architecture.svg" alt="Project Ananke system architecture">
+<figcaption><b>Figure 1.</b> Project Ananke architecture. Blue elements are the control and analysis plane, rust elements perform fault injection and containment, green elements perform measurement against ground truth. The fault injector sits as a transparent interception layer between the agents and the services that supply them with meaning, so no application code changes. Every request produces one row in the experiment dataset, which in turn trains the analysis layer, which in turn steers the next experiment.</figcaption>
 </figure>
 
 Reading the figure from the top: a user request enters the agent orchestrator, which dispatches work to the planner, research, and verifier agents. Those agents call the retriever, tool server, and memory store, and those in turn call the vector database, external APIs, and state store. The **semantic fault injector** sits on the wires between the agents and their services. To the agents it looks like the service; to the service it looks like the agent. It can pass a payload through untouched, or it can rewrite it according to a fault specification.
@@ -909,7 +909,7 @@ A contribution is only as strong as what it is compared against. Seven baselines
 | **B6** | **Single-signal detectors.** Each circuit-breaker signal used alone. | That combining signals is worth the complexity. | If one signal does almost as well, the combination is not a contribution. |
 | **B7** | **LLM-judge oracle.** A strong model judging every response. | The upper bound on detection quality, and the cost the cheap breaker is trying to avoid. | This defines the accuracy ceiling; the cheap breaker's job is to approach it at a fraction of the cost. |
 
-<div class="warn"><p><b>Status: no comparative claim is made.</b> The proposal does not assert that ChaosAI will beat any of B1 to B7. The purpose of listing them is to fix in advance what would count as evidence, so that the comparisons cannot be chosen after the fact to flatter the result.</p></div>
+<div class="warn"><p><b>Status: no comparative claim is made.</b> The proposal does not assert that Project Ananke will beat any of B1 to B7. The purpose of listing them is to fix in advance what would count as evidence, so that the comparisons cannot be chosen after the fact to flatter the result.</p></div>
 
 ## 19.1 On baseline B3, which deserves a paragraph
 
@@ -1099,7 +1099,7 @@ POST /faults
 
 **Tasks.** Connect prediction, selection, injection, execution, telemetry, evaluation, causal analysis, explanation, containment and model update into a continuously running system.
 
-**Deliverable.** The complete ChaosAI prototype, running unattended.
+**Deliverable.** The complete Project Ananke prototype, running unattended.
 
 ## Phase 11 - Ablation studies (2 weeks)
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Regenerate every ChaosAI proposal deliverable from source.
+# Regenerate every Project Ananke proposal deliverable from source.
 set -euo pipefail
 cd "$(dirname "$0")"
 

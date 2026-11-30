@@ -1,5 +1,5 @@
 """
-ChaosAI feasibility study (pre-implementation sanity check).
+Project Ananke feasibility study (pre-implementation sanity check).
 
 PURPOSE
 -------
@@ -217,7 +217,7 @@ def semantic_blast_radius(baseline_fidelity, run_fidelity, source, lam=0.35,
 # 3. Experiment campaign
 # ----------------------------------------------------------------------------
 print("=" * 78)
-print("ChaosAI feasibility study - SIMULATED pipeline, not a real agent system")
+print("Project Ananke feasibility study - SIMULATED pipeline, not a real agent system")
 print("=" * 78)
 
 N_BASELINE = 400

@@ -1,4 +1,4 @@
-"""Render the feasibility figures used in the ChaosAI proposal PDF."""
+"""Render the feasibility figures used in the Project Ananke proposal PDF."""
 import json
 import csv
 import numpy as np

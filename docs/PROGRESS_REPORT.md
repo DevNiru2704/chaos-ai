@@ -1,4 +1,4 @@
-# Progress Report: ChaosAI Phase 1 (Single-Agent Baseline)
+# Progress Report: Project Ananke Phase 1 (Single-Agent Baseline)
 
 Written as a plain-language explainer of what has been built so far, what the metrics mean, and
 what the plan is through the supervisor's mid-October checkpoint. See `PLAN.md` for the full

@@ -1,8 +1,10 @@
-# ChaosAI: Semantic Blast Radius in Multi-Agent LLM Pipelines
+# Project Ananke: Fault Injection and Cheap-Signal Detection of Semantic Failures in Multi-Agent LLM Pipelines
 
-ChaosAI is a B.Tech minor project at Amity University Kolkata. It studies a failure mode of applications built from several large language model (LLM) agents: a fault in the retrieval and memory layer underneath the agents corrupts the *meaning* of what they pass to each other, while the usual infrastructure signals (error codes, response time) can stay normal. The project builds a testbed for this failure, measures how far the damage spreads, and tests whether a cheap signal that the pipeline already computes can detect it.
+Project Ananke is a B.Tech minor project at Amity University Kolkata. It studies a failure mode of applications built from several large language model (LLM) agents: a fault in the retrieval and memory layer underneath the agents corrupts the *meaning* of what they pass to each other, while the usual infrastructure signals (error codes, response time) can stay normal. The project builds a testbed for this failure, measures how far the damage spreads, and tests whether a cheap signal that the pipeline already computes can detect it.
 
 The work was done in two phases, in the order set by the project supervisor. Phase A reproduced a published single-agent hallucination detector as a benchmark. Phase B built the multi-agent system, ran a fault injection campaign of 1,170 runs, and compared its detection results against the Phase A benchmark.
+
+The project's working name during the proposal stage was ChaosAI. Some file names, the GitHub repository name and the independent novelty review still use it.
 
 | Part | Status | Where |
 |---|---|---|
@@ -65,7 +67,7 @@ Classical monitoring watches latency, request status and error rate. These signa
 An independent novelty review of the original proposal (`docs/Novelty report ChaosAI.pdf`) found that recent work already injects faults into multi-agent LLM systems (MAS-FIRE, AgentChaos, llmmas-otel) and already measures how errors propagate between agents (MAST and others). This project therefore makes a narrower claim, set out in `docs/related_work_strands_c_d.md` and Chapter 2 of the report:
 
 - The existing frameworks inject faults at the prompt, message and model interface layers and judge the result by end-of-run task success. None of them injects into the **retrieval and memory substrate**: the vector index, the embeddings, the reranker and the memory store.
-- ChaosAI injects at that layer, measures the effect as a continuous quantity against a paired clean run, and tests whether a **cheap signal** can be calibrated against that expensive ground truth. The cheap-signal calibration is the main question; SBR is the instrument that makes it measurable.
+- Project Ananke injects at that layer, measures the effect as a continuous quantity against a paired clean run, and tests whether a **cheap signal** can be calibrated against that expensive ground truth. The cheap-signal calibration is the main question; SBR is the instrument that makes it measurable.
 
 ---
 
@@ -390,7 +392,7 @@ The supervisor set two deadlines: the single-agent benchmark by mid-October, and
 
 ```mermaid
 gantt
-    title ChaosAI timeline (from the commit and pull request history)
+    title Project Ananke timeline (from the commit and pull request history)
     dateFormat YYYY-MM-DD
     axisFormat %d %b
 
@@ -484,7 +486,7 @@ The authors thank their supervisor, **Mr. Tamoghna Mukherjee**, Assistant Profes
 To refer to this work:
 
 ```
-N. Mandal and M. A. Mondal, "ChaosAI: Semantic Blast Radius in Multi-Agent LLM Pipelines,"
+N. Mandal and M. A. Mondal, "Project Ananke: Fault Injection and Cheap-Signal Detection of Semantic Failures in Multi-Agent LLM Pipelines,"
 B.Tech minor project report, Department of Computer Science and Engineering,
 Amity University Kolkata, December 2026.
 ```
