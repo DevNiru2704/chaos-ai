@@ -6,7 +6,7 @@ Before building the multi-agent system, the project supervisor asked for an exis
 \section{Method}
 \label{sec:phase-a-method}
 
-The method reproduced is semantic entropy~\cite{farquhar2024semantic}, introduced in Chapter~2. For each question, a language model is sampled ten times at temperature 1.0, so that its answers can vary. The ten answers are grouped into clusters of equal meaning by bidirectional entailment: two answers join the same cluster if a natural language inference (NLI) model judges that each implies the other. Each cluster's probability is the sum of the length-normalised sequence probabilities of its members, and semantic entropy is the entropy of that distribution over clusters. A high value means the model's answers scatter across different meanings, which is taken as a sign that the answer is unreliable. The exact formulas are given in Chapter~\ref{ch:methodology}.
+The method reproduced is semantic entropy~\cite{farquhar2024semantic}, introduced in Chapter~\ref{ch:background}. For each question, a language model is sampled ten times at temperature 1.0, so that its answers can vary. The ten answers are grouped into clusters of equal meaning by bidirectional entailment: two answers join the same cluster if a natural language inference (NLI) model judges that each implies the other. Each cluster's probability is the sum of the length-normalised sequence probabilities of its members, and semantic entropy is the entropy of that distribution over clusters. A high value means the model's answers scatter across different meanings, which is taken as a sign that the answer is unreliable. The exact formulas are given in Chapter~\ref{ch:methodology}.
 
 Three further scores are computed from the same samples for comparison:
 \begin{itemize}
