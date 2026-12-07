@@ -6,11 +6,11 @@
 \addcontentsline{toc}{chapter}{Candidate's Declaration}
 \end{center}
 \vspace{1cm}
-We, \studentone\ (\enrolone) and \studenttwo\ (\enroltwo), students of B.Tech (CSE), hereby declare that the Project Dissertation titled ``\projecttitle'', which is submitted by us to the Department of \deptname, Amity University Kolkata, in fulfillment of the requirement for the award of the Bachelor of Technology degree, is not copied from any source without proper citation. This work has not previously formed the basis for the award of any Degree, Diploma, Fellowship or other similar title or recognition.
+We, \studentone\ (\enrolone) and \studenttwo\ (\enroltwo), students of B.Tech (CSE), hereby declare that the Project Dissertation titled ``\projecttitle'', which is submitted by us to the Department of \deptname, Amity University Kolkata, in fulfillment of the requirement for the award of the Bachelor of Technology degree, is not copied from any source without proper citation. The work has not formed the basis for the award of any Degree, Diploma, Fellowship or other similar title or recognition.
 
 \vspace{3cm}
 \noindent Place: Kolkata\hfill\signatures\\
-Date: \submitdate
+Date:
 \newpage
 
 % ---- Certificate ----
@@ -44,7 +44,9 @@ Newtown, Kadampukur, West Bengal 700135
 \addcontentsline{toc}{chapter}{Abstract}
 \end{center}
 \vspace{0.8cm}
-\noindent Applications built from several language model agents, each reading the previous agent's output and often a retrieval and memory layer, can fail silently: a stale index or a worse ranking corrupts the meaning of what is passed on, while error codes and response times look normal. This project builds a testbed for that failure and asks whether a cheap signal, computed from samples the pipeline already generates, can detect it. The testbed is a three-agent question answering pipeline (planner, researcher, verifier) over HotpotQA, a fault injector for the retrieval and memory layer with four fault types at three intensities, and a metric, the semantic blast radius (SBR), that measures how far a fault's damage spreads from a paired clean run. The proposal's SBR formula did not keep its stated range of 0 to 1; it was corrected by normalising the node weights over the whole graph. A single-agent semantic entropy detector was first reproduced as a benchmark (area under the receiver operating characteristic curve, AUROC, 0.810 on TriviaQA and 0.797 on NQ-Open). A campaign of 90 clean and 1,080 faulted runs then showed that SBR rises with fault intensity but does not track loss of answer correctness, which the faults did not change on average; that no faulted run raised an error, while latency was not silent; and that the best cheap signal reached AUROC 0.608 to 0.679, below the benchmark and with an interval that includes chance against the most targeted label, and an indicative stability check, which is biased towards finding instability, suggested it was less stable than a smaller check had. The results are limited to one small model and 30 questions, and the report states them as measured.
+\noindent Applications built from several language model agents pass each agent's output to the next and often draw on a retrieval and memory layer. A stale index or a degraded ranking in that layer can corrupt the meaning passed between agents while error codes and response times stay normal. Project Ananke builds a testbed for such silent semantic failures and asks whether a cheap signal, computed from samples the pipeline already draws, can detect them. The testbed consists of a three-agent question answering pipeline (planner, researcher, verifier) over HotpotQA, a fault injector for the retrieval and memory layer with four fault types at three intensities, and a metric, the semantic blast radius (SBR), which measures how far the damage of a fault spreads relative to a paired clean run. The SBR formula of the original proposal did not keep its stated range of 0 to 1. It was corrected by normalising the node weights over the whole pipeline graph.
+
+Phase~A reproduced a single-agent semantic entropy detector as the benchmark. With \texttt{Qwen2.5-1.5B-Instruct} it reached an area under the receiver operating characteristic curve (AUROC) of 0.810 on TriviaQA and 0.797 on NQ-Open. The Phase~B campaign of 90 clean and 1,080 faulted runs on 30 questions gave four results. Mean SBR rose with fault intensity (0.099, 0.125 and 0.148) but did not track the loss of answer correctness, which the faults left at 44.4 percent. No faulted run raised a node error, while 65.6 percent of faulted runs left the normal latency band against 44.4 percent of clean runs. The best cheap signal reached an AUROC between 0.608 and 0.679 depending on the label, below the benchmark, and its interval against the most targeted label includes chance. An indicative stability check, biased towards finding instability, found the signal less stable at campaign scale than in a smaller check. The results hold for one small model and 30 questions and are reported as measured.
 
 \vspace{0.4cm}
 \noindent\textbf{Keywords}: semantic blast radius, multi-agent language model pipelines, fault injection, retrieval-augmented generation, semantic entropy, silent failure, hallucination detection
@@ -53,11 +55,11 @@ Newtown, Kadampukur, West Bengal 700135
 % ---- Acknowledgement ----
 \addcontentsline{toc}{chapter}{Acknowledgement}
 \chapter*{\centering \large ACKNOWLEDGEMENT}
-The successful completion of any task is incomplete without giving due credit to the people who made it possible.
+The completion of any project depends on the people who make it possible, and we wish to acknowledge them here.
 
-First and foremost, we are grateful to \textbf{\hodname}, \hoddesig\ and Head of the Department of \deptname, Amity University Kolkata, and all other faculty members of our department for their constant guidance, motivation and support. We owe a great deal of thanks to our supervisor, \textbf{\supervisor}, \supervisordesig, Department of \deptname, Amity University Kolkata, for motivating us and guiding us throughout this project, and for being there whenever we needed his guidance or assistance.
+We are grateful to \textbf{\hodname}, \hoddesig\ and Head of the Department of \deptname, Amity University Kolkata, and to all faculty members of the department for their guidance, motivation and support. We owe a great deal of thanks to our supervisor, \textbf{\supervisor}, \supervisordesig, Department of \deptname, Amity University Kolkata, for guiding us through this project and for being available whenever we needed guidance or assistance.
 
-We would also like to thank everyone who directly or indirectly helped us in this work. Last, but never least, we thank our well-wishers and parents for always being with us and supporting us in every possible way.
+We thank everyone who helped us in this work, in person or through their feedback. We also thank our well-wishers and parents for their support at every stage of the work.
 
 \vspace{2cm}
 \begin{center}\signatures\end{center}
