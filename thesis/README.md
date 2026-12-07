@@ -5,7 +5,7 @@ LaTeX source of the minor project report, formatted per the Amity template in `t
 | Folder | Contents |
 |---|---|
 | `overall_team_thesis/` | Team report, submitted by both students, with its compiled PDF `Project_Ananke_Team_Thesis.pdf` |
-| `template/` | Blank Amity B.Tech project report template |
+| `template/` | Blank Amity B.Tech project report template, with its compiled PDF `Amity_Thesis_Template.pdf` |
 
 Rebuild and replace the PDF after any change to the sources.
 
