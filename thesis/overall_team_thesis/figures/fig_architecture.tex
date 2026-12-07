@@ -1,0 +1,62 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  font=\sffamily\scriptsize,
+  every node/.append style={execute at begin node=\linespread{1}\selectfont},
+  node distance=3.5mm and 3.5mm,
+  box/.style={draw, rounded corners=3pt, fill=white, align=center, inner sep=2pt, minimum height=8mm},
+  fault/.style={box, draw=red!60!black, text=red!40!black},
+  group/.style={draw=gray!70, dashed, rounded corners=2pt, inner sep=2.5mm},
+  glabel/.style={font=\sffamily\scriptsize, fill=white, inner sep=1pt},
+  flow/.style={-{Stealth[length=1.6mm]}, semithick},
+  inj/.style={-{Stealth[length=1.6mm]}, semithick, dashed, red!60!black},
+  rec/.style={-{Stealth[length=1.6mm]}, semithick, dotted}
+]
+% ---- Pipeline ----
+\node[box] (q) {question\\HotpotQA};
+\node[box, right=of q] (pl) {planner\\query};
+\node[box, right=of pl] (re) {retriever\\top 3 paragraphs};
+\node[box, right=6mm of re] (rs) {researcher\\10 samples};
+\node[box, right=of rs] (ve) {verifier\\10 samples};
+\node[box, right=of ve] (an) {answer\\one string};
+\node[box, above=5mm of rs] (me) {memory store\\one note};
+\draw[flow] (q) -- (pl);
+\draw[flow] (pl) -- (re);
+\draw[flow] (re) -- (rs);
+\draw[flow] (rs) -- (ve);
+\draw[flow] (ve) -- (an);
+\draw[flow] (me) -- (rs);
+\node[group, fit=(q)(pl)(re)(rs)(ve)(an)(me)] (gp) {};
+\node[glabel, anchor=east] at ([xshift=-3mm]gp.south east) {Three-agent pipeline (agents/), Qwen2.5-1.5B-Instruct};
+
+% ---- Fault injector ----
+\node[fault, anchor=south] (f3) at ([yshift=8mm]gp.north -| re) {reranker\\degradation};
+\node[fault, left=2mm of f3] (f2) {embedding\\drift};
+\node[fault, left=2mm of f2] (f1) {stale vector\\index};
+\node[fault, anchor=south] (f4) at ([yshift=8mm]gp.north -| me) {partial memory\\write};
+\node[group, fit=(f1)(f2)(f3)(f4)] (gf) {};
+\node[glabel] at (gf.north) {Fault injector (chaos/): 4 types $\times$ 3 intensities};
+\draw[inj] (f1.south) -- (re.north west);
+\draw[inj] (f2.south) -- (re.north);
+\draw[inj] (f3.south) -- (re.north east);
+\draw[inj] (f4.south) -- (me.north);
+
+% ---- Telemetry and evaluation ----
+\node[box, below=10mm of gp.south west, anchor=north west, xshift=2.5mm] (tr) {trace recorder\\output, latency,\\error flag};
+\node[box, right=8mm of tr] (dm) {per-node damage\\vs clean run};
+\node[box, right=of dm] (sb) {SBR\\Eq.~\ref{eq:sbr}};
+\node[box, right=5mm of sb] (cs) {cheap signals\\SE, NE, SelfCheckGPT};
+\node[box, right=of cs] (ca) {calibration\\Spearman, AUROC,\\bootstrap CI};
+\node[box, below=of dm, xshift=6mm] (si) {silent failure check\\error flag, latency band};
+\draw[flow] (tr) -- node[above, font=\sffamily\tiny] {JSON} (dm);
+\draw[flow] (dm) -- (sb);
+\draw[flow] (sb) -- (cs);
+\draw[flow] (cs) -- (ca);
+\draw[flow] (tr.south) |- (si.west);
+\node[group, fit=(tr)(dm)(sb)(cs)(ca)(si)] (ge) {};
+\node[glabel, anchor=west] at ([xshift=3mm]ge.south west) {Telemetry and evaluation (telemetry/, evaluation/)};
+\draw[rec] (q.south) -- node[right, font=\sffamily\tiny] {every node call} (tr.north -| q.south);
+\end{tikzpicture}
+\caption[System architecture]{System architecture. The fault injector corrupts the retrieval and memory layer of the three-agent pipeline. The trace recorder stores every node call, and each faulted run is scored against the clean run of the same question and seed. Dashed red arrows are injected faults, solid arrows are data flow and the dotted arrow is the recording path.}
+\label{fig:architecture}
+\end{figure}

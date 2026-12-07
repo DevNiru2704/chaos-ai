@@ -1,13 +1,15 @@
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[
+  font=\sffamily\scriptsize,
+  every node/.append style={execute at begin node=\linespread{1}\selectfont},
   node distance=6mm and 7mm,
-  box/.style={draw, rounded corners=2pt, minimum height=9mm, align=center, font=\small, text width=27mm},
-  flow/.style={-{Stealth[length=2mm]}, thick}
+  box/.style={draw, rounded corners=3pt, minimum height=9mm, align=center, text width=27mm},
+  flow/.style={-{Stealth[length=1.6mm]}, semithick}
 ]
 \node[box] (q) {same question\\ and same seed};
-\node[box, fill=green!8, right=of q, yshift=12mm] (clean) {clean run\\ no fault};
-\node[box, fill=red!8, right=of q, yshift=-12mm] (faulted) {faulted run\\ one fault, one intensity};
+\node[box, draw=green!40!black, right=of q, yshift=12mm] (clean) {clean run\\ no fault};
+\node[box, draw=red!60!black, right=of q, yshift=-12mm] (faulted) {faulted run\\ one fault, one intensity};
 \node[box, right=of clean, yshift=-12mm, xshift=4mm] (cmp) {compare each node's output};
 \node[box, right=of cmp] (sbr) {damage $D(v)$,\\ then SBR};
 \draw[flow] (q) -- (clean);

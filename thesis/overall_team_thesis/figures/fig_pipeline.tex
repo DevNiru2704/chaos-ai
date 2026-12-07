@@ -1,13 +1,15 @@
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[
+  font=\sffamily\scriptsize,
+  every node/.append style={execute at begin node=\linespread{1}\selectfont},
   node distance=5mm and 7mm,
-  box/.style={draw, rounded corners=2pt, minimum height=8mm, minimum width=19mm, align=center, font=\small},
-  agent/.style={box, fill=blue!8},
-  store/.style={box, fill=gray!12},
-  fault/.style={draw=red!70!black, fill=red!8, rounded corners=2pt, font=\scriptsize, align=center, minimum width=26mm},
-  flow/.style={-{Stealth[length=2mm]}, thick},
-  inj/.style={-{Stealth[length=2mm]}, dashed, red!70!black, thick}
+  box/.style={draw, rounded corners=3pt, minimum height=8mm, minimum width=19mm, align=center},
+  agent/.style={box, fill=white},
+  store/.style={box, fill=white},
+  fault/.style={draw=red!60!black, text=red!40!black, fill=white, rounded corners=3pt, align=center, minimum width=26mm},
+  flow/.style={-{Stealth[length=1.6mm]}, semithick},
+  inj/.style={-{Stealth[length=1.6mm]}, dashed, red!60!black, semithick}
 ]
 \node[box] (user) {question};
 \node[agent, right=of user] (planner) {planner};
