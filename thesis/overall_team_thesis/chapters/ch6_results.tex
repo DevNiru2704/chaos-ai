@@ -17,14 +17,13 @@ The acceptance check for the metric was that a stronger fault should produce a l
 \label{tab:sbr-intensity}
 \vspace{0.3cm}
 \begingroup\small\linespread{1.1}\selectfont
-\begin{tabular}{|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{1.4cm}|>{\raggedright\arraybackslash}p{1.4cm}|>{\raggedright\arraybackslash}p{1.4cm}|>{\raggedright\arraybackslash}p{4.6cm}|}
-\hline
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{1.4cm}>{\raggedright\arraybackslash}p{1.4cm}>{\raggedright\arraybackslash}p{1.4cm}>{\raggedright\arraybackslash}p{4.6cm}}
+\toprule
 \textbf{Scale} & \textbf{Low} & \textbf{Medium} & \textbf{High} & \textbf{Source}\\
-\hline
+\midrule
 Small check, 5 questions & 0.153 & 0.161 & 0.192 & Pull request \#42\\
-\hline
 Full campaign, 30 questions & 0.099 & 0.125 & 0.148 & \texttt{campaign\_summary.json}\\
-\hline
+\bottomrule
 \end{tabular}
 \endgroup
 \end{table}
@@ -51,14 +50,13 @@ Table~\ref{tab:correlations} gives the Spearman correlation of each of the six c
 \label{tab:correlations}
 \vspace{0.3cm}
 \begingroup\small\linespread{1.1}\selectfont
-\begin{tabular}{|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{3.0cm}|}
-\hline
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{3.0cm}}
+\toprule
 \textbf{Node} & \textbf{Semantic entropy} & \textbf{Naive entropy} & \textbf{SelfCheckGPT NLI}\\
-\hline
+\midrule
 Researcher & 0.403 & 0.281 & 0.374\\
-\hline
 Verifier & 0.374 & 0.327 & 0.346\\
-\hline
+\bottomrule
 \end{tabular}
 \endgroup
 \end{table}
@@ -80,16 +78,14 @@ Table~\ref{tab:auroc} gives the area under the receiver operating characteristic
 \label{tab:auroc}
 \vspace{0.3cm}
 \begingroup\small\linespread{1.1}\selectfont
-\begin{tabular}{|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{3.6cm}|}
-\hline
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{3.6cm}}
+\toprule
 \textbf{Label} & \textbf{Small check (5 questions)} & \textbf{Full campaign (30 questions)} & \textbf{Note}\\
-\hline
+\midrule
 SBR above threshold & 0.345\newline(0.215, 0.437) & 0.679\newline(0.604, 0.744) & Shares samples with the signal, not independent\\
-\hline
 Final answer wrong & 0.497\newline(0.322, 0.756) & 0.634\newline(0.533, 0.740) & Independent, but reflects question difficulty\\
-\hline
 Fault-induced error & 0.580\newline(0.236, 0.982) & 0.608\newline(0.419, 0.732) & Most targeted; interval includes 0.5\\
-\hline
+\bottomrule
 \end{tabular}
 \endgroup
 \end{table}
@@ -109,16 +105,14 @@ The small check's 0.345 against SBR is a sign flip and not weak discrimination: 
 \label{tab:validation}
 \vspace{0.3cm}
 \begingroup\small\linespread{1.1}\selectfont
-\begin{tabular}{|>{\raggedright\arraybackslash}p{4.0cm}|>{\raggedright\arraybackslash}p{4.6cm}|>{\raggedright\arraybackslash}p{4.6cm}|}
-\hline
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.6cm}}
+\toprule
 \textbf{Check} & \textbf{Small check (5 questions)} & \textbf{Full campaign (30 questions)}\\
-\hline
+\midrule
 Monotonic by intensity & Holds, decreasing (0.884, 0.797, 0.688) & Holds, increasing (0.299, 0.302, 0.324)\\
-\hline
 Discrimination, stale index vs reranker at high intensity & Not significant (Mann-Whitney $p = 0.142$, $n = 5$ each) & Not significant ($p = 0.623$, $n = 90$ each)\\
-\hline
 Stability, within-configuration vs across-configuration variance & Stable (0.00298 vs 0.11127) & \textbf{Fails} (0.049 vs 0.030)\\
-\hline
+\bottomrule
 \end{tabular}
 \endgroup
 \end{table}
@@ -137,20 +131,16 @@ Table~\ref{tab:silent} shows how many runs would look normal to a classical moni
 \label{tab:silent}
 \vspace{0.3cm}
 \begingroup\small\linespread{1.1}\selectfont
-\begin{tabular}{|>{\raggedright\arraybackslash}p{7.4cm}|>{\raggedright\arraybackslash}p{5.8cm}|}
-\hline
+\begin{tabular}{>{\raggedright\arraybackslash}p{7.4cm}>{\raggedright\arraybackslash}p{5.8cm}}
+\toprule
 \textbf{Group} & \textbf{Silent runs}\\
-\hline
+\midrule
 Degraded faulted runs & 266 / 803 (33.1\%)\\
-\hline
 Fault-induced errors (correct clean, wrong faulted) & 32 / 77 (41.6\%)\\
-\hline
 All faulted runs & 371 / 1,080 (34.4\%)\\
-\hline
 Clean runs (reference) & 50 / 90 (55.6\%)\\
-\hline
 Faulted runs with any node error & 0 / 1,080\\
-\hline
+\bottomrule
 \end{tabular}
 \endgroup
 \end{table}
@@ -175,20 +165,16 @@ This comparison is the minor project's deliverable: does the multi-agent system'
 \label{tab:comparison}
 \vspace{0.3cm}
 \begingroup\small\linespread{1.1}\selectfont
-\begin{tabular}{|>{\raggedright\arraybackslash}p{5.2cm}|>{\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{2.2cm}|}
-\hline
+\begin{tabular}{>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{2.2cm}}
+\toprule
 \textbf{System} & \textbf{Detection task} & \textbf{AUROC} & \textbf{95\% CI}\\
-\hline
+\midrule
 Phase A, semantic entropy, TriviaQA & Wrong answer & 0.810 & 0.76, 0.86\\
-\hline
 Phase A, semantic entropy, NQ-Open & Wrong answer & 0.797 & 0.73, 0.86\\
-\hline
 Phase B, best signal & SBR above the median & 0.679 & 0.604, 0.744\\
-\hline
 Phase B, best signal & Wrong answer & 0.634 & 0.533, 0.740\\
-\hline
 Phase B, best signal & Fault-induced wrong answer & 0.608 & 0.419, 0.732\\
-\hline
+\bottomrule
 \end{tabular}
 \endgroup
 \end{table}

@@ -76,18 +76,15 @@ The damage $D(v)$ measures how far the faulted output at node $v$ has moved from
 \label{tab:damage-rules}
 \vspace{0.3cm}
 \begingroup\small\linespread{1.1}\selectfont
-\begin{tabular}{|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{7.2cm}|}
-\hline
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{7.2cm}}
+\toprule
 \textbf{Node} & \textbf{Output} & \textbf{Damage}\\
-\hline
+\midrule
 Planner, answer & One text & Contradiction probability above the clean floor, Equation~\ref{eq:contradiction}\\
-\hline
 Researcher, verifier & Ten sampled answers & Mean of Equation~\ref{eq:contradiction} over the faulted samples, each against the clean run's best sample\\
-\hline
 Retriever & Ranked paragraph indices & Rank-aware displacement, Equation~\ref{eq:retrieval}\\
-\hline
 Memory & Note text & Fraction of the clean note's length lost\\
-\hline
+\bottomrule
 \end{tabular}
 \endgroup
 \end{table}

@@ -23,22 +23,17 @@ The pipeline has three agents, each a separate call to the same language model, 
 \label{tab:pipeline-nodes}
 \vspace{0.3cm}
 \begingroup\small\linespread{1.1}\selectfont
-\begin{tabular}{|p{2.4cm}|p{5.2cm}|p{5.6cm}|}
-\hline
+\begin{tabular}{p{2.4cm}p{5.2cm}p{5.6cm}}
+\toprule
 \textbf{Node} & \textbf{What it does} & \textbf{What it outputs}\\
-\hline
+\midrule
 Planner & Rewrites the question as a short search query (one sample) & Query text\\
-\hline
 Retriever & Embeds the query and ranks the question's paragraphs & Indices of the top three paragraphs\\
-\hline
 Memory & Reads the stored note for this question & Note text\\
-\hline
 Researcher & Answers from the retrieved paragraphs and the memory note, sampled ten times & Ten sampled answers\\
-\hline
 Verifier & Checks the researcher's best answer against the paragraphs, sampled ten times & Ten sampled answers\\
-\hline
 Answer & Selects the final answer from the verifier's samples & One answer string\\
-\hline
+\bottomrule
 \end{tabular}
 \endgroup
 \end{table}
@@ -59,18 +54,15 @@ The injector corrupts the substrate that supplies meaning to the agents, one lay
 \label{tab:faults}
 \vspace{0.3cm}
 \begingroup\small\linespread{1.1}\selectfont
-\begin{tabular}{|>{\raggedright\arraybackslash}p{3.1cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{2.0cm}|}
-\hline
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{2.0cm}}
+\toprule
 \textbf{Fault type} & \textbf{Target} & \textbf{Low} & \textbf{Medium} & \textbf{High}\\
-\hline
+\midrule
 Stale vector index & Vector index & Embed with last 1 sentence of each paragraph dropped & Last 2 dropped & Last 3 dropped\\
-\hline
 Embedding drift & Vector index & Gaussian noise, norm 0.5 of the embedding & Norm 1.0 & Norm 2.0\\
-\hline
 Reranker degradation & Reranker & Swap the top two paragraphs & Move the top paragraph to last & Reverse the order\\
-\hline
 Partial memory write & Memory & Keep first 50\% of the note & Keep first 25\% & Keep nothing\\
-\hline
+\bottomrule
 \end{tabular}
 \endgroup
 \end{table}
@@ -112,32 +104,22 @@ The campaign runs the pipeline over a fixed set of questions with and without ev
 \label{tab:campaign-setup}
 \vspace{0.3cm}
 \begingroup\small\linespread{1.1}\selectfont
-\begin{tabular}{|p{5.4cm}|p{7.8cm}|}
-\hline
+\begin{tabular}{p{5.4cm}p{7.8cm}}
+\toprule
 \textbf{Item} & \textbf{Value}\\
-\hline
+\midrule
 Dataset & HotpotQA, distractor configuration, validation split\\
-\hline
 Questions & 30 (seeded random subset)\\
-\hline
 Agent model & \texttt{Qwen2.5-1.5B-Instruct}\\
-\hline
 Embedding model & \texttt{all-MiniLM-L6-v2}\\
-\hline
 Entailment model & \texttt{deberta-large-mnli}\\
-\hline
 Samples per researcher and verifier call & 10, temperature 1.0, at most 32 new tokens\\
-\hline
 Fault configurations & 4 fault types $\times$ 3 intensities = 12\\
-\hline
 Repeats & 3\\
-\hline
 Clean runs & 30 questions $\times$ 3 repeats = 90\\
-\hline
 Faulted runs & 30 $\times$ 3 $\times$ 12 = 1,080\\
-\hline
 Base random seed & 20260922 (same as Phase A)\\
-\hline
+\bottomrule
 \end{tabular}
 \endgroup
 \end{table}
@@ -151,26 +133,19 @@ For every run the campaign records the trace of Section~\ref{sec:telemetry}, whe
 \label{tab:repo-map}
 \vspace{0.3cm}
 \begingroup\small\linespread{1.1}\selectfont
-\begin{tabular}{|p{4.2cm}|p{9.0cm}|}
-\hline
+\begin{tabular}{p{4.2cm}p{9.0cm}}
+\toprule
 \textbf{Component} & \textbf{File}\\
-\hline
+\midrule
 Shared configuration & \texttt{agents/config.py}\\
-\hline
 Dataset and retrieval index & \texttt{agents/dataset.py}, \texttt{agents/retrieval.py}\\
-\hline
 Three-agent pipeline & \texttt{agents/pipeline.py}\\
-\hline
 Fault injector & \texttt{chaos/injector.py}\\
-\hline
 Tracing & \texttt{telemetry/trace.py}\\
-\hline
 Damage scoring and cheap signals & \texttt{evaluation/damage.py}, \texttt{evaluation/cheap\_signal.py}\\
-\hline
 Metric and calibration & \texttt{evaluation/sbr.py}, \texttt{evaluation/calibration.py}\\
-\hline
 Campaign runner and raw results & \texttt{evaluation/campaign.py}, \texttt{evaluation/results/}\\
-\hline
+\bottomrule
 \end{tabular}
 \endgroup
 \end{table}
