@@ -27,7 +27,7 @@ All code and results are in the project's GitHub repository~\cite{ananke2026repo
 \texttt{evaluation/results/} & Phase B campaign runs, summary and calibration results\\
 \texttt{docs/} & Research proposal, results write-ups, related-work notes, references\\
 \texttt{feasibility/} & Pre-implementation simulator of the SBR metric (synthetic, no language model)\\
-\texttt{thesis/} & LaTeX source of this report, the individual theses and the Amity template\\
+\texttt{thesis/} & LaTeX source of this report and the Amity template\\
 \bottomrule
 \end{tabular}
 \endgroup
@@ -35,7 +35,7 @@ All code and results are in the project's GitHub repository~\cite{ananke2026repo
 
 \subsection*{Reproducing the Results}
 
-Every command is run from the repository root, after installing the dependencies in \texttt{requirements.txt} (with a PyTorch build matching the local GPU, as described in \texttt{baseline/README.md}). The first run downloads the language, embedding and NLI models.
+Every command runs from the repository root, after installing the dependencies in \texttt{requirements.txt} (with a PyTorch build matching the local GPU, as described in \texttt{baseline/README.md}). The first run downloads the language, embedding and NLI models.
 
 \begin{itemize}
 \item Phase A, TriviaQA, 300 questions:\\
@@ -43,7 +43,7 @@ Every command is run from the repository root, after installing the dependencies
 \item Phase A, NQ-Open, 300 questions:\\
 \texttt{BASELINE\_DATASET=nq\_open BASELINE\_NUM\_QUESTIONS=300 python -m baseline.evaluate}
 \item Phase A figures: \texttt{python -m baseline.make\_figures}
-\item Phase B campaign (90 clean and 1,080 faulted runs; resumes if interrupted):\\
+\item Phase B campaign (90 clean and 1,080 faulted runs, resumes after an interruption):\\
 \texttt{python -m evaluation.campaign --questions 30 --repeats 3}
 \item Phase B analysis only (decay-rate fit and silent failure check):\\
 \texttt{python -m evaluation.campaign --analyze-only}
@@ -51,22 +51,112 @@ Every command is run from the repository root, after installing the dependencies
 \texttt{python -m evaluation.check\_calibration --campaign}
 \end{itemize}
 
-Sampling is seeded (seed 20260922), so a run repeats exactly on the same machine; results on a different GPU agree within the reported confidence intervals but are not bit-identical (Chapter~\ref{ch:phase-a}).
+Sampling is seeded (seed 20260922), so a run repeats on the same machine. Results on a different GPU agree within the reported confidence intervals but are not bit-identical (Chapter~\ref{ch:phase-a}).
 
-\section*{Appendix B: Issue and Pull Request Log}
-\addcontentsline{toc}{section}{Appendix B: Issue and Pull Request Log}
+\section*{Appendix B: Sample Result Records}
+\addcontentsline{toc}{section}{Appendix B: Sample Result Records}
 
-Work was divided through GitHub issues, each assigned to one author, solved on its own branch and merged through a pull request reviewed by the other author. Tables~\ref{tab:pr-log}, \ref{tab:pr-log-b} and~\ref{tab:pr-log-report} list every merged pull request of Phase~A, Phase~B and the report, in order of merging; dates are merge dates.
+The extracts below come from the committed result files. Long lists are cut to their first entries and numbers are rounded. Field names and structure are as the code writes them.
+
+\subsection*{Phase A record}
+
+Extract of \texttt{baseline/results/baseline\_run\_nq\_open.json}. The \texttt{summary} block holds the values of Table~\ref{tab:phase-a-results}. The record that follows is one question: the ten samples fall into ten meaning clusters, so semantic entropy is high (2.293), and the answer is wrong. A high score on a wrong answer is the behaviour the detector relies on.
+
+{\footnotesize\linespread{1}\selectfont
+\begin{verbatim}
+"summary": { "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "nli_model": "microsoft/deberta-large-mnli", "dataset": "nq_open",
+  "num_questions": 300, "num_samples_per_question": 10, "accuracy": 0.19,
+  "semantic_entropy_auroc": 0.797, "naive_entropy_auroc": 0.800,
+  "cluster_count_auroc": 0.793, "selfcheckgpt_nli_auroc": 0.826,
+  "auroc_95ci": { "semantic_entropy": [0.732, 0.860], ... } }
+"records": [ {
+  "question": "when does season 13 of america's got talent premiere",
+  "reference_answers": ["May 29, 2018"],
+  "sampled_answers": ["January 7, 2018", "september 2018",
+                      "september 29, 2016", ...],
+  "num_clusters": 10, "semantic_entropy": 2.293,
+  "naive_predictive_entropy": 0.440, "selfcheckgpt_nli_score": 0.996,
+  "top_answer": "season 13 of America's Got Talent premiered on April 29, 2018.",
+  "correct": false }, ... ]
+\end{verbatim}
+}
+
+\subsection*{Phase B clean and faulted runs}
+
+Two consecutive lines of \texttt{evaluation/results/campaign\_runs.jsonl}: the clean run of one HotpotQA question and its faulted run under the stale vector index fault at low intensity, with the same seed. Latencies are in milliseconds.
+
+{\footnotesize\linespread{1}\selectfont
+\begin{verbatim}
+{ "kind": "clean", "question_id": "5adc3aff5542996e685252eb", "repeat": 0,
+  "correct": false, "final_answer": "Kristin Scott Thomas",
+  "latency_ms": { "planner": 544.9, "retriever": 51.5, "memory": 0.004,
+                  "researcher": 4173.9, "verifier": 4955.2, "answer": 0.006 },
+  "had_error": { "planner": false, "retriever": false, "memory": false,
+                 "researcher": false, "verifier": false, "answer": false } }
+{ "kind": "faulted", "question_id": "5adc3aff5542996e685252eb", "repeat": 0,
+  "fault_type": "stale_vector_index", "intensity": "low",
+  "damages": { "planner": 0.0, "retriever": 0.0, "memory": 0.0,
+               "researcher": 0.200, "verifier": 0.305, "answer": 0.0 },
+  "researcher_semantic_entropy": 0.444, "researcher_naive_entropy": 0.100,
+  "researcher_selfcheckgpt_nli": 0.236, "verifier_semantic_entropy": 0.981,
+  "verifier_naive_entropy": 0.438, "verifier_selfcheckgpt_nli": 0.350,
+  "correct": false, "clean_correct": false,
+  "final_answer": "Kristin Scott Thomas",
+  "latency_ms": { "planner": 500.4, "retriever": 45.0, "memory": 0.001,
+                  "researcher": 3813.4, "verifier": 4925.6, "answer": 0.006 },
+  "had_error": { "planner": false, "retriever": false, "memory": false,
+                 "researcher": false, "verifier": false, "answer": false } }
+\end{verbatim}
+}
+
+The faulted run shows a silent semantic failure in small form. The fault left the top three paragraphs in place (retriever damage 0.0), but the samples of the researcher and the verifier moved away from the clean samples (damage 0.200 and 0.305). With $\lambda = 0.35$ the run has $\mathrm{SBR} = 0.050$ over two affected nodes, below the median threshold of 0.098. No node raised an error, and every latency lies inside the normal band of its node. The final answer is the same wrong answer as in the clean run, so the run is not a fault-induced error. The six cheap-signal fields are the inputs to Table~\ref{tab:correlations}.
+
+\subsection*{Phase B summary and calibration}
+
+The two files below sit in \texttt{evaluation/results/}. The first is the campaign summary, \texttt{campaign\_summary.json}, and the second is the calibration result, \texttt{calibration\_check\_campaign.json}. Each pair in \texttt{correlations} is Spearman $\rho$ and its $p$-value, and each AUROC carries its cluster bootstrap interval.
+
+{\footnotesize\linespread{1}\selectfont
+\begin{verbatim}
+campaign_summary.json
+{ "clean_runs": 90, "faulted_runs": 1080,
+  "lambda_fit": { "best_lambda": 0.35, "rho_by_lambda": { "0.0": -0.014,
+      "0.15": -0.014, "0.35": -0.014, "0.6": -0.017, "1.0": -0.019 } },
+  "mean_sbr_by_intensity": { "low": 0.099, "medium": 0.125, "high": 0.148 },
+  "sbr_threshold": 0.098,
+  "silent_failure": {
+    "degraded": { "runs": 803, "silent_runs": 266, "silent_fraction": 0.331 },
+    "clean": { "runs": 90, "silent_runs": 50, "silent_fraction": 0.556 },
+    "faulted_runs_with_node_error": 0, ... } }
+
+calibration_check_campaign.json
+{ "correlations": { "researcher_semantic_entropy": [0.403, 2.5e-43],
+      "verifier_semantic_entropy": [0.374, 3.7e-37], ... },
+  "best_score": "researcher_semantic_entropy",
+  "sbr_auroc": { "auroc": 0.679, "ci": [0.604, 0.744] },
+  "correctness_auroc": { "auroc": 0.634, "ci": [0.533, 0.740] },
+  "fault_induced_auroc": { "auroc": 0.608, "ci": [0.419, 0.732] },
+  "stability": { "mean_within_config_variance": 0.049,
+      "mean_across_config_variance": 0.030, "n_configs": 360,
+      "stable": false } }
+\end{verbatim}
+}
+
+\section*{Appendix C: Issue and Pull Request Log}
+\addcontentsline{toc}{section}{Appendix C: Issue and Pull Request Log}
+
+Work was divided through GitHub issues, each assigned to one author, solved on its own branch and merged through a pull request reviewed by the other author. Table~\ref{tab:pr-log} lists every merged pull request of Phase~A, Phase~B and the report, in order of merging, with merge dates.
 
 \begin{table}[H]
-\caption{Merged pull requests, Phase A (single-agent baseline).}
+\caption{Merged pull requests, in order of merging.}
 \label{tab:pr-log}
-\vspace{0.3cm}
+\vspace{0.2cm}
 \begingroup\footnotesize\linespread{1.0}\selectfont
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.9cm}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{8.8cm}}
 \toprule
 \textbf{PR} & \textbf{Merged} & \textbf{Author} & \textbf{Title}\\
 \midrule
+\multicolumn{4}{l}{\textit{Phase A, single-agent baseline}}\\
 9 & 2026-10-07 & Nirmalya & Scale baseline to 100 questions, add entropy comparison report\\
 10 & 2026-10-07 & Nirmalya & Add second QA dataset (NQ-Open) for cross-dataset validation\\
 11 & 2026-10-07 & Nirmalya & Draft the single-agent baseline results section\\
@@ -79,20 +169,8 @@ Work was divided through GitHub issues, each assigned to one author, solved on i
 19 & 2026-10-10 & Nirmalya & Add SelfCheckGPT NLI-variant detector as a second comparison score\\
 20 & 2026-10-10 & Nirmalya & Scale baseline to 300 questions per dataset for the mid-October deliverable\\
 21 & 2026-10-11 & Nirmalya & Add section D handoff to \texttt{docs/baseline\_results.md}\\
-\bottomrule
-\end{tabular}
-\endgroup
-\end{table}
-
-\begin{table}[H]
-\caption{Merged pull requests, Phase B (multi-agent system).}
-\label{tab:pr-log-b}
-\vspace{0.3cm}
-\begingroup\footnotesize\linespread{1.0}\selectfont
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.9cm}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{8.8cm}}
-\toprule
-\textbf{PR} & \textbf{Merged} & \textbf{Author} & \textbf{Title}\\
 \midrule
+\multicolumn{4}{l}{\textit{Phase B, multi-agent system}}\\
 35 & 2026-11-05 & Nirmalya & Scaffold the Phase B package layout and shared config\\
 36 & 2026-11-05 & Ariyan & Load HotpotQA and build the per-question retrieval index\\
 37 & 2026-11-05 & Nirmalya & Wire the three-agent pipeline (planner, researcher, verifier)\\
@@ -107,20 +185,8 @@ Work was divided through GitHub issues, each assigned to one author, solved on i
 46 & 2026-11-10 & Ariyan & Report silent failures against the clean-run baseline\\
 47 & 2026-11-10 & Ariyan & Add related-work note positioning ChaosAI against Strands C and D\\
 48 & 2026-11-26 & Nirmalya & Write the Phase B results and baseline comparison document\\
-\bottomrule
-\end{tabular}
-\endgroup
-\end{table}
-
-\begin{table}[H]
-\caption{Merged pull requests, report.}
-\label{tab:pr-log-report}
-\vspace{0.3cm}
-\begingroup\footnotesize\linespread{1.0}\selectfont
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.9cm}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{8.8cm}}
-\toprule
-\textbf{PR} & \textbf{Merged} & \textbf{Author} & \textbf{Title}\\
 \midrule
+\multicolumn{4}{l}{\textit{Report}}\\
 61 & 2026-11-26 & Ariyan & Add LaTeX report skeleton from the Amity B.Tech template\\
 62 & 2026-11-26 & Ariyan & Add BibTeX bibliography for the report\\
 63 & 2026-11-26 & Ariyan & Write Chapter 2: Background and Related Work\\
@@ -138,8 +204,8 @@ Work was divided through GitHub issues, each assigned to one author, solved on i
 \endgroup
 \end{table}
 
-\section*{Appendix C: Project Timeline}
-\addcontentsline{toc}{section}{Appendix C: Project Timeline}
+\section*{Appendix D: Project Timeline}
+\addcontentsline{toc}{section}{Appendix D: Project Timeline}
 
 The timeline in Table~\ref{tab:timeline} is taken from the repository's commit and pull request history. The two deadlines were set by the project supervisor: the single-agent benchmark by mid-October, and the multi-agent comparison in November.
 
