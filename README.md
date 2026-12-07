@@ -11,7 +11,7 @@ The project's working name during the proposal stage was ChaosAI. Some file name
 | Research proposal and feasibility simulator | Complete | `docs/chaosai_proposal.md`, `feasibility/` |
 | Phase A: single-agent baseline | Complete, 300 questions on each of two datasets | `baseline/`, `docs/baseline_results.md` |
 | Phase B: multi-agent system and campaign | Complete, 90 clean and 1,080 faulted runs | `agents/`, `chaos/`, `telemetry/`, `evaluation/`, `docs/phase_b_results.md` |
-| Minor project report (LaTeX) | Complete: team thesis and one individual thesis per student | `thesis/` |
+| Minor project report (LaTeX) | Complete: team thesis | `thesis/` |
 
 ---
 
@@ -316,8 +316,6 @@ chaosai/
 ├── thesis/                 LaTeX source of the minor project report
 │   ├── overall_team_thesis/   team report: chapters/, figures/, references.bib,
 │   │                          make_report_figures.py
-│   ├── nirmalya_thesis/       individual thesis of Nirmalya Mandal
-│   ├── ariyan_thesis/         individual thesis of MD Ariyan Mondal
 │   └── template/              Amity report template the theses follow
 ├── docs/                   proposal, results write-ups, related-work notes, references, novelty review
 ├── feasibility/            pre-implementation simulator of the SBR metric (synthetic, no LLM)
@@ -370,13 +368,11 @@ Sampling is seeded, so a run repeats exactly on the same machine. On different G
 
 ```bash
 python thesis/overall_team_thesis/make_report_figures.py   # regenerates the data figures from the result files
-cd thesis/overall_team_thesis      # or thesis/nirmalya_thesis, thesis/ariyan_thesis
+cd thesis/overall_team_thesis
 pdflatex main && bibtex main && pdflatex main && pdflatex main
 ```
 
-The report needs a TeX distribution with `tikz`, `tocloft`, `xpatch`, `cite` and the Times font package (`mathptmx`). On Arch Linux: `texlive-basic texlive-latex texlive-latexrecommended texlive-latexextra texlive-fontsrecommended texlive-pictures`. Each thesis folder is self-contained and can also be compiled on Overleaf by uploading that folder as a project.
-
-The individual theses have the same chapters, appendices and references as the team thesis. Only the title page, declaration, certificate and acknowledgement differ, naming one student. A change to the body text has to be made in all three folders; the data figures are regenerated into the team folder and copied to the other two.
+The report needs a TeX distribution with `tikz`, `tocloft`, `xpatch`, `cite` and the Times font package (`mathptmx`). On Arch Linux: `texlive-basic texlive-latex texlive-latexrecommended texlive-latexextra texlive-fontsrecommended texlive-pictures`. The thesis folder is self-contained and can also be compiled on Overleaf by uploading that folder as a project.
 
 ### Proposal PDF
 
@@ -441,7 +437,6 @@ At the time of writing (30 November 2026) the history holds 114 commits on `main
 | Document | Contents |
 |---|---|
 | `thesis/overall_team_thesis/` (build with the commands above) | The minor project report: seven chapters, appendices and references |
-| `thesis/nirmalya_thesis/`, `thesis/ariyan_thesis/` | Individual theses: the same report with a single-student title page, declaration, certificate and acknowledgement |
 | `docs/phase_b_results.md` | Phase B results and the comparison against Phase A, with the source of every number |
 | `docs/baseline_results.md` | Phase A results, discussion and limitations |
 | `docs/related_work_strands_c_d.md` | Positioning against MAS-FIRE, AgentChaos, llmmas-otel and error-propagation studies |
